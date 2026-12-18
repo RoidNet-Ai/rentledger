@@ -1,0 +1,316 @@
+{
+ "id": "rentledger",
+ "package": "com.roidnet.rentledger",
+ "nameEn": "Rent Ledger: Landlord Records",
+ "nameAr": "دفتر الإيجار: سجلات المالك",
+ "taglineEn": "Rent, deposits and expenses for small landlords",
+ "taglineAr": "الإيجار والتأمينات والمصروفات لمالك العقارات الصغير",
+ "descriptionEn": "A rent ledger for landlords with one to ten units: payments, deposits, repairs and a statement per unit. Offline, no account, Arabic and English.",
+ "readmeEn": "Records rent payments, deposits, repairs and fees per unit, with a due date on each one, a monthly total, a per-unit total, and a PDF or CSV you can hand to an accountant. Built for the landlord with a handful of flats, not for a property company: no tenant screening, no bank connection, no monthly fee.",
+ "motif": "ledger",
+ "homeVariant": "hero",
+ "defaultCurrency": "USD",
+ "freeLimit": 10,
+ "private": true,
+ "palette": {
+  "paper": "#F7F4EC",
+  "ink": "#1B1A17",
+  "primary": "#0E5A4A",
+  "accent": "#B8862F"
+ },
+ "record": {
+  "oneEn": "Payment",
+  "oneAr": "دفعة",
+  "manyEn": "Payments",
+  "manyAr": "دفعات",
+  "titleField": "tenant",
+  "amountField": "amount",
+  "dateField": "due",
+  "groupField": "unit",
+  "doneField": "paid"
+ },
+ "fields": [
+  {
+   "id": "tenant",
+   "type": "text",
+   "labelEn": "Tenant",
+   "labelAr": "المستأجر",
+   "required": true,
+   "hintEn": "Name on the lease",
+   "hintAr": "الاسم في العقد"
+  },
+  {
+   "id": "unit",
+   "type": "text",
+   "labelEn": "Unit",
+   "labelAr": "الوحدة",
+   "hintEn": "Flat 2, shop A",
+   "hintAr": "شقة 2، محل أ"
+  },
+  {
+   "id": "kind",
+   "type": "choice",
+   "labelEn": "Type",
+   "labelAr": "النوع",
+   "options": [
+    {
+     "id": "rent",
+     "en": "Rent",
+     "ar": "إيجار"
+    },
+    {
+     "id": "deposit",
+     "en": "Deposit",
+     "ar": "تأمين"
+    },
+    {
+     "id": "repair",
+     "en": "Repair",
+     "ar": "إصلاح"
+    },
+    {
+     "id": "fee",
+     "en": "Fee",
+     "ar": "رسم"
+    }
+   ]
+  },
+  {
+   "id": "amount",
+   "type": "money",
+   "labelEn": "Amount",
+   "labelAr": "المبلغ",
+   "required": true
+  },
+  {
+   "id": "due",
+   "type": "date",
+   "labelEn": "Due date",
+   "labelAr": "تاريخ الاستحقاق",
+   "required": true
+  },
+  {
+   "id": "paid",
+   "type": "bool",
+   "labelEn": "Paid",
+   "labelAr": "مدفوع"
+  },
+  {
+   "id": "method",
+   "type": "choice",
+   "labelEn": "Method",
+   "labelAr": "طريقة الدفع",
+   "options": [
+    {
+     "id": "cash",
+     "en": "Cash",
+     "ar": "نقداً"
+    },
+    {
+     "id": "bank",
+     "en": "Bank transfer",
+     "ar": "حوالة بنكية"
+    },
+    {
+     "id": "cheque",
+     "en": "Cheque",
+     "ar": "شيك"
+    },
+    {
+     "id": "other",
+     "en": "Other",
+     "ar": "أخرى"
+    }
+   ]
+  },
+  {
+   "id": "note",
+   "type": "note",
+   "labelEn": "Notes",
+   "labelAr": "ملاحظات"
+  },
+  {
+   "id": "receipt",
+   "type": "photo",
+   "labelEn": "Receipt photo",
+   "labelAr": "صورة الإيصال"
+  }
+ ],
+ "tools": [
+  {
+   "id": "latefee",
+   "titleEn": "Late payment fee",
+   "titleAr": "غرامة التأخير",
+   "bodyEn": "What a late fee comes to at a monthly percentage of the rent. Check what your lease and your country's law allow before you charge it.",
+   "bodyAr": "قيمة غرامة التأخير بنسبة شهرية من الإيجار. تحقق مما يسمح به العقد وقانون بلدك قبل فرضها.",
+   "inputs": [
+    {
+     "id": "rent",
+     "labelEn": "Monthly rent",
+     "labelAr": "الإيجار الشهري",
+     "type": "number"
+    },
+    {
+     "id": "pct",
+     "labelEn": "Late fee percent",
+     "labelAr": "نسبة الغرامة %",
+     "type": "number"
+    }
+   ],
+   "formula": "percent",
+   "resultLabelEn": "Late fee",
+   "resultLabelAr": "الغرامة",
+   "unit": "money",
+   "noteEn": "The result is a record of what you charged, not legal advice.",
+   "noteAr": "النتيجة سجل لما فرضته، وليست استشارة قانونية."
+  },
+  {
+   "id": "deposit",
+   "titleEn": "Deposit to return",
+   "titleAr": "التأمين المسترد",
+   "bodyEn": "The deposit minus repairs and unpaid rent. Enter the deductions as positive numbers.",
+   "bodyAr": "التأمين ناقص الإصلاحات والإيجار غير المدفوع. أدخل الخصومات كأرقام موجبة.",
+   "inputs": [
+    {
+     "id": "deposit",
+     "labelEn": "Deposit held",
+     "labelAr": "التأمين المحتفظ به",
+     "type": "number"
+    },
+    {
+     "id": "repairs",
+     "labelEn": "Repairs",
+     "labelAr": "الإصلاحات",
+     "type": "number"
+    },
+    {
+     "id": "unpaid",
+     "labelEn": "Unpaid rent",
+     "labelAr": "إيجار غير مدفوع",
+     "type": "number"
+    }
+   ],
+   "formula": "subtract",
+   "resultLabelEn": "To return",
+   "resultLabelAr": "المبلغ المسترد",
+   "unit": "money",
+   "noteEn": "Keep the receipts for every deduction and hand the tenant a written statement.",
+   "noteAr": "احفظ إيصالات كل خصم وسلّم المستأجر كشفاً مكتوباً."
+  },
+  {
+   "id": "yield",
+   "titleEn": "Gross yield",
+   "titleAr": "العائد الإجمالي",
+   "bodyEn": "Annual rent as a percentage of what the property cost. Gross, before costs and tax.",
+   "bodyAr": "الإيجار السنوي كنسبة من تكلفة العقار. إجمالي، قبل المصروفات والضريبة.",
+   "inputs": [
+    {
+     "id": "annual",
+     "labelEn": "Annual rent",
+     "labelAr": "الإيجار السنوي",
+     "type": "number"
+    },
+    {
+     "id": "price",
+     "labelEn": "Property cost",
+     "labelAr": "تكلفة العقار",
+     "type": "number"
+    }
+   ],
+   "formula": "yield",
+   "resultLabelEn": "Gross yield %",
+   "resultLabelAr": "العائد الإجمالي %",
+   "unit": "number",
+   "noteEn": "",
+   "noteAr": ""
+  }
+ ],
+ "strings": {
+  "en": {
+   "intro1Title": "Every payment in one ledger",
+   "intro1Body": "Rent, deposits, repairs and fees per unit, each with its due date and its receipt.",
+   "intro2Title": "Know who owes what",
+   "intro2Body": "Overdue payments, this month's total and a per-unit total, worked out as you add records.",
+   "intro3Title": "A statement you can hand over",
+   "intro3Body": "Export the ledger as a PDF or a spreadsheet for your accountant, without an account.",
+   "tabSignature": "Rent roll",
+   "rentRoll": "Rent roll",
+   "rentRollBody": "One row per unit, twelve months across. Filled means paid, outlined means due.",
+   "yearTotal": "This year",
+   "legendPaid": "Paid",
+   "legendDue": "Due",
+   "legendEmpty": "Nothing recorded",
+   "rentRollHint": "Tap any month to see what is recorded there and to add a payment.",
+   "tabRecords": "Payments",
+   "tabTools": "Calculators",
+   "tabLibrary": "Rules",
+   "tabSettings": "Settings"
+  },
+  "ar": {
+   "intro1Title": "كل دفعة في دفتر واحد",
+   "intro1Body": "الإيجار والتأمينات والإصلاحات والرسوم لكل وحدة، مع تاريخ استحقاق وإيصال.",
+   "intro2Title": "اعرف من عليه ماذا",
+   "intro2Body": "الدفعات المتأخرة وإجمالي الشهر وإجمالي كل وحدة، تُحسب وأنت تضيف السجلات.",
+   "intro3Title": "كشف جاهز للتسليم",
+   "intro3Body": "صدّر الدفتر PDF أو جدولاً لمحاسبك، بلا حساب.",
+   "tabSignature": "سجل الإيجار",
+   "rentRoll": "سجل الإيجار",
+   "rentRollBody": "صف لكل وحدة واثنا عشر شهراً. المملوء مدفوع والمحدد مستحق.",
+   "yearTotal": "هذه السنة",
+   "legendPaid": "مدفوع",
+   "legendDue": "مستحق",
+   "legendEmpty": "لا شيء مسجل",
+   "rentRollHint": "اضغط أي شهر لترى ما هو مسجل فيه وتضيف دفعة.",
+   "tabRecords": "الدفعات",
+   "tabTools": "الحاسبات",
+   "tabLibrary": "القواعد",
+   "tabSettings": "الإعدادات"
+  }
+ },
+ "nav": [
+  "signature",
+  "records",
+  "tools",
+  "library",
+  "settings"
+ ],
+ "signatureIcon": "grid",
+ "example": [
+  {
+   "tenant": "A. Haddad",
+   "unit": "Flat 3",
+   "kind": "rent",
+   "amount": 14000,
+   "due": "2026-12-01",
+   "paid": true,
+   "method": "transfer"
+  },
+  {
+   "tenant": "M. Demir",
+   "unit": "Flat 5",
+   "kind": "rent",
+   "amount": 12500,
+   "due": "2026-12-01",
+   "paid": false,
+   "method": ""
+  },
+  {
+   "tenant": "S. Kaya",
+   "unit": "Flat 7",
+   "kind": "rent",
+   "amount": 11000,
+   "due": "2026-11-01",
+   "paid": true,
+   "method": "cash"
+  },
+  {
+   "tenant": "N. Yilmaz",
+   "unit": "Shop 1",
+   "kind": "rent",
+   "amount": 18000,
+   "due": "2026-11-01",
+   "paid": true,
+   "method": "transfer"
+  }
+ ]
+}

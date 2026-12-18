@@ -1,0 +1,842 @@
+{
+ "chapters": [
+  {
+   "id": "setup",
+   "titleEn": "Setting up a tenancy",
+   "titleAr": "بدء الإيجار",
+   "subtitleEn": "The first week decides how easy the next twelve months are.",
+   "subtitleAr": "الأسبوع الأول يحدد سهولة الاثني عشر شهراً القادمة.",
+   "items": [
+    {
+     "id": "s1",
+     "titleEn": "Write the lease facts into the ledger",
+     "titleAr": "سجّل حقائق العقد في الدفتر",
+     "bodyEn": "Before the first payment, add the tenant, the unit, the monthly rent, the due day and the deposit. Every later record hangs off those facts, so getting them right once saves the argument later.",
+     "bodyAr": "قبل أول دفعة، أضف المستأجر والوحدة والإيجار الشهري ويوم الاستحقاق والتأمين. كل سجل لاحق يعتمد على هذه الحقائق، فإدخالها بدقة مرة واحدة يوفر الخلاف لاحقاً.",
+     "tasks": [
+      {
+       "id": "s1t1",
+       "en": "Add the tenant and unit",
+       "ar": "أضف المستأجر والوحدة"
+      },
+      {
+       "id": "s1t2",
+       "en": "Record the rent and the due day",
+       "ar": "سجّل الإيجار ويوم الاستحقاق"
+      },
+      {
+       "id": "s1t3",
+       "en": "Record the deposit as its own entry",
+       "ar": "سجّل التأمين كقيد مستقل"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "titleEn": "Photograph the flat before they move in",
+     "titleAr": "صوّر الشقة قبل السكن",
+     "bodyEn": "Dated photos of every room, the meter readings and anything already damaged are the only evidence that survives a disagreement about the deposit. Take them with the tenant present and keep them with the record.",
+     "bodyAr": "الصور المؤرخة لكل غرفة وقراءات العدادات وكل عيب موجود مسبقاً هي الدليل الوحيد الذي يصمد عند الخلاف على التأمين. خذها بحضور المستأجر واحفظها مع السجل.",
+     "tasks": [
+      {
+       "id": "s2t1",
+       "en": "Photograph every room",
+       "ar": "صوّر كل غرفة"
+      },
+      {
+       "id": "s2t2",
+       "en": "Write down the meter readings",
+       "ar": "دوّن قراءات العدادات"
+      },
+      {
+       "id": "s2t3",
+       "en": "List existing damage",
+       "ar": "اذكر العيوب الموجودة"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "titleEn": "Hand over the keys and count them",
+     "titleAr": "سلّم المفاتيح وأحصها",
+     "bodyEn": "Write down how many keys and remotes you handed over. A missing set at move-out is a real cost, and a number in the ledger settles it without a discussion.",
+     "bodyAr": "دوّن عدد المفاتيح وأجهزة الفتح التي سلّمتها. مجموعة مفقودة عند الخروج تكلفة حقيقية، ورقم في الدفتر يحسم الأمر بلا نقاش.",
+     "tasks": [
+      {
+       "id": "s3t1",
+       "en": "Count keys and remotes",
+       "ar": "أحصِ المفاتيح وأجهزة الفتح"
+      },
+      {
+       "id": "s3t2",
+       "en": "Note them in the lease entry",
+       "ar": "دوّنها في قيد العقد"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "titleEn": "Agree how rent is paid",
+     "titleAr": "اتفق على طريقة الدفع",
+     "bodyEn": "Cash leaves no trace, so agree on a bank transfer where you can, and write the reference the tenant must use. If cash is the custom, issue a receipt every single time.",
+     "bodyAr": "النقد لا يترك أثراً، فاتفق على حوالة بنكية حيث أمكن، واكتب المرجع الذي يستخدمه المستأجر. وإن كان النقد هو العرف، أصدر إيصالاً في كل مرة.",
+     "tasks": [
+      {
+       "id": "s4t1",
+       "en": "Agree the payment method",
+       "ar": "اتفق على طريقة الدفع"
+      },
+      {
+       "id": "s4t2",
+       "en": "Write the transfer reference",
+       "ar": "اكتب مرجع الحوالة"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "titleEn": "Keep the notice terms where you can see them",
+     "titleAr": "احفظ شروط الإشعار أمامك",
+     "bodyEn": "How much notice each side must give, and by which day, differs by country and by lease. Write the number from your own lease into a note entry so you never guess it under pressure.",
+     "bodyAr": "مدة الإشعار المطلوبة من كل طرف، وفي أي يوم، تختلف بين الدول وبين العقود. اكتب الرقم من عقدك في قيد ملاحظات حتى لا تخمّنه تحت الضغط.",
+     "tasks": [
+      {
+       "id": "s5t1",
+       "en": "Copy the notice period from the lease",
+       "ar": "انقل مدة الإشعار من العقد"
+      },
+      {
+       "id": "s5t2",
+       "en": "Note the rent review date",
+       "ar": "دوّن تاريخ مراجعة الإيجار"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rent",
+   "titleEn": "Taking rent",
+   "titleAr": "تحصيل الإيجار",
+   "subtitleEn": "A payment that is written down the same day is a payment nobody argues about.",
+   "subtitleAr": "الدفعة التي تُدوّن في يومها لا يختلف عليها أحد.",
+   "items": [
+    {
+     "id": "r1",
+     "titleEn": "Add the payment the day it arrives",
+     "titleAr": "أضف الدفعة يوم وصولها",
+     "bodyEn": "Amount, date, method and the receipt photo. Adding it later from memory is how a ledger stops matching the bank statement.",
+     "bodyAr": "المبلغ والتاريخ والطريقة وصورة الإيصال. الإضافة لاحقاً من الذاكرة هي ما يجعل الدفتر لا يطابق كشف البنك.",
+     "tasks": [
+      {
+       "id": "r1t1",
+       "en": "Add amount and date",
+       "ar": "أضف المبلغ والتاريخ"
+      },
+      {
+       "id": "r1t2",
+       "en": "Attach the receipt photo",
+       "ar": "أرفق صورة الإيصال"
+      },
+      {
+       "id": "r1t3",
+       "en": "Mark it paid",
+       "ar": "علّمه مدفوعاً"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "titleEn": "Record part payments as their own entry",
+     "titleAr": "سجّل الدفعات الجزئية كقيد مستقل",
+     "bodyEn": "A tenant who pays half on the first and half on the fifteenth has made two payments, not one late one. Two entries keep the dates honest and the balance obvious.",
+     "bodyAr": "المستأجر الذي يدفع النصف أول الشهر والنصف في منتصفه سدّد دفعتين، لا دفعة متأخرة. قيدان يحفظان التواريخ ويجعلان الرصيد واضحاً.",
+     "tasks": [
+      {
+       "id": "r2t1",
+       "en": "Add each part payment separately",
+       "ar": "أضف كل دفعة جزئية على حدة"
+      },
+      {
+       "id": "r2t2",
+       "en": "Note what the balance is",
+       "ar": "دوّن الرصيد المتبقي"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "titleEn": "Decide your late rule before you need it",
+     "titleAr": "حدد قاعدة التأخير قبل الحاجة إليها",
+     "bodyEn": "A grace period and a late fee only work if they are in the lease and applied the same way to everyone. Use the late fee calculator, then check what your country allows.",
+     "bodyAr": "مهلة السماح وغرامة التأخير لا تنفعان إلا إذا كانا في العقد وطُبّقا بالطريقة نفسها على الجميع. استخدم حاسبة الغرامة ثم تحقق مما يسمح به بلدك.",
+     "tasks": [
+      {
+       "id": "r3t1",
+       "en": "Write the grace period down",
+       "ar": "اكتب مهلة السماح"
+      },
+      {
+       "id": "r3t2",
+       "en": "Calculate the fee once and keep it",
+       "ar": "احسب الغرامة مرة واحفظها"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "titleEn": "Send a reminder before it is late",
+     "titleAr": "أرسل تذكيراً قبل التأخير",
+     "bodyEn": "A short message two days before the due date prevents most arrears. It is cheaper than a phone call after the fact and it keeps the relationship ordinary.",
+     "bodyAr": "رسالة قصيرة قبل يومين من الاستحقاق تمنع معظم التأخير. أرخص من مكالمة بعد فوات الوقت، وتحفظ العلاقة طبيعية.",
+     "tasks": [
+      {
+       "id": "r4t1",
+       "en": "Set a reminder two days before",
+       "ar": "اضبط تذكيراً قبل يومين"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "titleEn": "Keep one statement per unit",
+     "titleAr": "احفظ كشفاً لكل وحدة",
+     "bodyEn": "When a tenant asks what they owe, the answer should be a list of dated entries, not a number from memory. Export the unit and send it.",
+     "bodyAr": "حين يسأل المستأجر عمّا عليه، يكون الجواب قائمة قيود مؤرخة لا رقماً من الذاكرة. صدّر الوحدة وأرسلها.",
+     "tasks": [
+      {
+       "id": "r5t1",
+       "en": "Export the ledger for the unit",
+       "ar": "صدّر دفتر الوحدة"
+      },
+      {
+       "id": "r5t2",
+       "en": "Keep the file with the lease",
+       "ar": "احفظ الملف مع العقد"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deposit",
+   "titleEn": "Deposit and move-out",
+   "titleAr": "التأمين والخروج",
+   "subtitleEn": "Deductions survive only when they are written and photographed.",
+   "subtitleAr": "الخصومات تصمد فقط عندما تكون مكتوبة ومصوّرة.",
+   "items": [
+    {
+     "id": "d1",
+     "titleEn": "Check the deposit rules where the flat is",
+     "titleAr": "تحقق من قواعد التأمين في بلد العقار",
+     "bodyEn": "Many countries cap the deposit, require it to be held separately, or set a deadline for returning it. The rule is local, so read it once and note it in the app.",
+     "bodyAr": "كثير من الدول تحدد سقف التأمين أو تفرض حفظه منفصلاً أو تحدد مهلة لإعادته. القاعدة محلية، فاقرأها مرة ودوّنها في التطبيق.",
+     "tasks": [
+      {
+       "id": "d1t1",
+       "en": "Find the local deposit rule",
+       "ar": "ابحث عن قاعدة التأمين المحلية"
+      },
+      {
+       "id": "d1t2",
+       "en": "Note the return deadline",
+       "ar": "دوّن مهلة الإعادة"
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "titleEn": "Separate wear and tear from damage",
+     "titleAr": "افرق بين الاستهلاك والتلف",
+     "bodyEn": "Faded paint after five years is wear. A hole in the door is damage. Charging for the first is the fastest way to lose a deposit dispute.",
+     "bodyAr": "الطلاء الباهت بعد خمس سنوات استهلاك. الثقب في الباب تلف. محاسبة المستأجر على الأول أسرع طريق لخسارة نزاع التأمين.",
+     "tasks": [
+      {
+       "id": "d2t1",
+       "en": "List each deduction and why",
+       "ar": "اذكر كل خصم وسببه"
+      },
+      {
+       "id": "d2t2",
+       "en": "Attach the photo of each one",
+       "ar": "أرفق صورة لكل خصم"
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "titleEn": "Do the move-out inspection together",
+     "titleAr": "افحص الشقة عند الخروج معاً",
+     "bodyEn": "Walk the flat with the tenant, photograph what you both see, and agree the list before they leave. Disagreements after the keys are handed back are much harder.",
+     "bodyAr": "امشِ في الشقة مع المستأجر، وصوّر ما ترونه معاً، واتفقا على القائمة قبل رحيله. الخلاف بعد تسليم المفاتيح أصعب بكثير.",
+     "tasks": [
+      {
+       "id": "d3t1",
+       "en": "Book the inspection",
+       "ar": "حدد موعد الفحص"
+      },
+      {
+       "id": "d3t2",
+       "en": "Photograph every room again",
+       "ar": "صوّر كل غرفة مرة أخرى"
+      },
+      {
+       "id": "d3t3",
+       "en": "Read the meters",
+       "ar": "اقرأ العدادات"
+      }
+     ]
+    },
+    {
+     "id": "d4",
+     "titleEn": "Use the deposit calculator, then write it out",
+     "titleAr": "استخدم حاسبة التأمين ثم اكتبها",
+     "bodyEn": "Deposit minus repairs minus unpaid rent is the number to return. Put the same arithmetic in a written statement so the tenant can check it line by line.",
+     "bodyAr": "التأمين ناقص الإصلاحات ناقص الإيجار غير المدفوع هو المبلغ المسترد. اكتب الحساب نفسه في كشف مكتوب ليتحقق منه المستأجر سطراً سطراً.",
+     "tasks": [
+      {
+       "id": "d4t1",
+       "en": "Calculate the return",
+       "ar": "احسب المبلغ المسترد"
+      },
+      {
+       "id": "d4t2",
+       "en": "Write the statement",
+       "ar": "اكتب الكشف"
+      }
+     ]
+    },
+    {
+     "id": "d5",
+     "titleEn": "Return it on time and record the date",
+     "titleAr": "أعد المبلغ في الموعد وسجّل التاريخ",
+     "bodyEn": "The date the money left your account is the fact that matters if the return is questioned. Add it as an entry with the transfer receipt.",
+     "bodyAr": "تاريخ خروج المبلغ من حسابك هو الحقيقة المهمة إن سُئلت عن الإعادة. أضفه كقيد مع إيصال الحوالة.",
+     "tasks": [
+      {
+       "id": "d5t1",
+       "en": "Transfer the balance",
+       "ar": "حوّل الرصيد"
+      },
+      {
+       "id": "d5t2",
+       "en": "Add the transfer as an entry",
+       "ar": "أضف الحوالة كقيد"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "repairs",
+   "titleEn": "Repairs and expenses",
+   "titleAr": "الإصلاحات والمصروفات",
+   "subtitleEn": "Every receipt you keep now is a deduction you can defend later.",
+   "subtitleAr": "كل إيصال تحفظه الآن خصم تستطيع الدفاع عنه لاحقاً.",
+   "items": [
+    {
+     "id": "p1",
+     "titleEn": "Log the repair before you pay for it",
+     "titleAr": "سجّل الإصلاح قبل الدفع",
+     "bodyEn": "What broke, who fixed it, what it cost and the invoice. An invoice in the ledger answers the tax office and the tenant with the same file.",
+     "bodyAr": "ما تعطل، ومن أصلحه، وكم كلف، والفاتورة. فاتورة في الدفتر تجيب مكتب الضرائب والمستأجر بالملف نفسه.",
+     "tasks": [
+      {
+       "id": "p1t1",
+       "en": "Add the repair entry",
+       "ar": "أضف قيد الإصلاح"
+      },
+      {
+       "id": "p1t2",
+       "en": "Photograph the invoice",
+       "ar": "صوّر الفاتورة"
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "titleEn": "Keep a contractor list",
+     "titleAr": "احفظ قائمة الفنيين",
+     "bodyEn": "The plumber who answered at midnight is worth writing down. A note entry with the names and numbers you actually used saves the next emergency.",
+     "bodyAr": "السبّاك الذي ردّ منتصف الليل يستحق التدوين. قيد ملاحظات بأسماء وأرقام من استخدمتهم فعلاً يوفر الطارئ القادم.",
+     "tasks": [
+      {
+       "id": "p2t1",
+       "en": "Add the contractors you used",
+       "ar": "أضف الفنيين الذين استخدمتهم"
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "titleEn": "Separate capital from repair",
+     "titleAr": "افرق بين التحسين والإصلاح",
+     "bodyEn": "A new boiler and a new washer are not the same kind of cost, and most tax systems treat them differently. Mark the big replacements as their own type so the accountant can find them.",
+     "bodyAr": "الغلاية الجديدة والغسالة الجديدة ليستا التكلفة نفسها، ومعظم الأنظمة الضريبية تفرّق بينهما. علّم الاستبدالات الكبيرة كنوع مستقل ليجدها المحاسب.",
+     "tasks": [
+      {
+       "id": "p3t1",
+       "en": "Mark big replacements",
+       "ar": "علّم الاستبدالات الكبيرة"
+      },
+      {
+       "id": "p3t2",
+       "en": "Note the warranty end date",
+       "ar": "دوّن نهاية الضمان"
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "titleEn": "Record the service dates of appliances",
+     "titleAr": "سجّل تواريخ صيانة الأجهزة",
+     "bodyEn": "When the boiler was last serviced decides who pays when it fails. A dated entry with the service sheet settles it.",
+     "bodyAr": "تاريخ آخر صيانة للغلاية يحدد من يدفع عند تعطلها. قيد مؤرخ مع ورقة الصيانة يحسم الأمر.",
+     "tasks": [
+      {
+       "id": "p4t1",
+       "en": "Add the last service date",
+       "ar": "أضف تاريخ آخر صيانة"
+      }
+     ]
+    },
+    {
+     "id": "p5",
+     "titleEn": "Keep the common costs in one place",
+     "titleAr": "اجمع المصروفات المشتركة في مكان",
+     "bodyEn": "Building fees, insurance and the annual inspection belong in the ledger too. At the end of the year they are the difference between a real profit figure and a guess.",
+     "bodyAr": "رسوم المبنى والتأمين والفحص السنوي مكانها الدفتر أيضاً. في نهاية السنة هي الفرق بين ربح حقيقي وتخمين.",
+     "tasks": [
+      {
+       "id": "p5t1",
+       "en": "Add the annual building costs",
+       "ar": "أضف مصروفات المبنى السنوية"
+      },
+      {
+       "id": "p5t2",
+       "en": "Add the insurance premium",
+       "ar": "أضف قسط التأمين"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "records",
+   "titleEn": "Records that hold up",
+   "titleAr": "سجلات تصمد",
+   "subtitleEn": "A ledger is evidence, so it has to survive a lost phone.",
+   "subtitleAr": "الدفتر دليل، فيجب أن يصمد أمام فقدان الهاتف.",
+   "items": [
+    {
+     "id": "g1",
+     "titleEn": "Back it up monthly",
+     "titleAr": "خذ نسخة احتياطية شهرياً",
+     "bodyEn": "Save the backup file somewhere that is not this phone, once a month, on the same day you check the rent. It takes a minute and it is the whole insurance policy for the ledger.",
+     "bodyAr": "احفظ ملف النسخة الاحتياطية خارج هذا الهاتف، مرة شهرياً، في اليوم الذي تراجع فيه الإيجار. يستغرق دقيقة وهو كل تأمين الدفتر.",
+     "tasks": [
+      {
+       "id": "g1t1",
+       "en": "Save a backup now",
+       "ar": "احفظ نسخة الآن"
+      },
+      {
+       "id": "g1t2",
+       "en": "Put a monthly reminder",
+       "ar": "اضبط تذكيراً شهرياً"
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "titleEn": "Export at the end of the tax year",
+     "titleAr": "صدّر في نهاية السنة الضريبية",
+     "bodyEn": "A CSV opens in any spreadsheet and a PDF can be filed as it is. Export both once a year and keep them with the tax papers.",
+     "bodyAr": "ملف CSV يُفتح في أي جدول، وPDF يُحفظ كما هو. صدّر الاثنين مرة في السنة واحفظهما مع أوراق الضريبة.",
+     "tasks": [
+      {
+       "id": "g2t1",
+       "en": "Export the year as CSV",
+       "ar": "صدّر السنة CSV"
+      },
+      {
+       "id": "g2t2",
+       "en": "Export the year as PDF",
+       "ar": "صدّر السنة PDF"
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "titleEn": "Know how long to keep records",
+     "titleAr": "اعرف مدة حفظ السجلات",
+     "bodyEn": "Most tax systems expect several years of records, and deposit disputes can surface later. Keep the files for the longest period that applies to you.",
+     "bodyAr": "معظم الأنظمة الضريبية تطلب حفظ السجلات عدة سنوات، ونزاعات التأمين قد تظهر متأخرة. احفظ الملفات لأطول مدة تنطبق عليك.",
+     "tasks": [
+      {
+       "id": "g3t1",
+       "en": "Find the retention period",
+       "ar": "ابحث عن مدة الحفظ"
+      },
+      {
+       "id": "g3t2",
+       "en": "Write it in a note",
+       "ar": "اكتبها في ملاحظة"
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "titleEn": "Answer a tenant request with the file",
+     "titleAr": "أجب طلب المستأجر بالملف",
+     "bodyEn": "When a tenant asks for a statement, send the exported ledger rather than a message. It ends the question and it creates a record that you answered.",
+     "bodyAr": "حين يطلب المستأجر كشفاً، أرسل الدفتر المصدّر لا رسالة. ينهي السؤال ويُنشئ سجلاً بأنك أجبت.",
+     "tasks": [
+      {
+       "id": "g4t1",
+       "en": "Export the unit statement",
+       "ar": "صدّر كشف الوحدة"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "problems",
+   "titleEn": "When things go wrong",
+   "titleAr": "عندما تسوء الأمور",
+   "subtitleEn": "Stay boring and documented; that is what wins.",
+   "subtitleAr": "ابقَ هادئاً وموثّقاً؛ هذا ما يفوز.",
+   "items": [
+    {
+     "id": "w1",
+     "titleEn": "Escalate arrears in writing",
+     "titleAr": "صعّد التأخير كتابةً",
+     "bodyEn": "A reminder, then a written notice, then whatever the local procedure allows. Each step is a dated entry, so the file shows you were patient and consistent.",
+     "bodyAr": "تذكير، ثم إشعار مكتوب، ثم ما تسمح به الإجراءات المحلية. كل خطوة قيد مؤرخ، فيُظهر الملف أنك كنت صبوراً ومنتظماً.",
+     "tasks": [
+      {
+       "id": "w1t1",
+       "en": "Send the first reminder",
+       "ar": "أرسل التذكير الأول"
+      },
+      {
+       "id": "w1t2",
+       "en": "Keep a copy of each message",
+       "ar": "احفظ نسخة من كل رسالة"
+      }
+     ]
+    },
+    {
+     "id": "w2",
+     "titleEn": "Do not enter without the required notice",
+     "titleAr": "لا تدخل بلا الإشعار المطلوب",
+     "bodyEn": "Entry rules are strict in most countries. The exception is a genuine emergency, and even then write down what happened and when.",
+     "bodyAr": "قواعد الدخول صارمة في معظم الدول. الاستثناء طارئ حقيقي، وحتى حينها دوّن ما حدث ومتى.",
+     "tasks": [
+      {
+       "id": "w2t1",
+       "en": "Write the entry rule in a note",
+       "ar": "اكتب قاعدة الدخول في ملاحظة"
+      }
+     ]
+    },
+    {
+     "id": "w3",
+     "titleEn": "Build the evidence pack early",
+     "titleAr": "جهّز ملف الأدلة مبكراً",
+     "bodyEn": "Lease, deposit entry, payment history, photos and messages. If a dispute reaches a small claims process, that pack is the case.",
+     "bodyAr": "العقد وقيد التأمين وسجل الدفعات والصور والرسائل. إن وصل النزاع إلى محكمة صغيرة، فهذا الملف هو القضية.",
+     "tasks": [
+      {
+       "id": "w3t1",
+       "en": "Export the payment history",
+       "ar": "صدّر سجل الدفعات"
+      },
+      {
+       "id": "w3t2",
+       "en": "Collect the photos",
+       "ar": "اجمع الصور"
+      }
+     ]
+    },
+    {
+     "id": "w4",
+     "titleEn": "Keep the tone ordinary",
+     "titleAr": "أبقِ الأسلوب عادياً",
+     "bodyEn": "Short, factual messages with dates get better outcomes than long ones. The ledger does the arguing; you only have to point at it.",
+     "bodyAr": "الرسائل القصيرة الواقعية بالتواريخ تعطي نتائج أفضل من الطويلة. الدفتر هو من يجادل، وأنت تشير إليه فقط.",
+     "tasks": [
+      {
+       "id": "w4t1",
+       "en": "Write one factual message",
+       "ar": "اكتب رسالة واقعية واحدة"
+      }
+     ]
+    },
+    {
+     "id": "w5",
+     "titleEn": "Check what a lawyer says before court",
+     "titleAr": "اسأل محامياً قبل المحكمة",
+     "bodyEn": "Procedures, deadlines and what counts as evidence are local. The ledger makes a lawyer's job cheaper, but it does not replace one.",
+     "bodyAr": "الإجراءات والمواعيد وما يُعد دليلاً محلية. الدفتر يخفف عمل المحامي لكنه لا يغني عنه.",
+     "tasks": [
+      {
+       "id": "w5t1",
+       "en": "Note the local advice line",
+       "ar": "دوّن رقم الاستشارة المحلي"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "templates",
+   "titleEn": "Templates you can copy",
+   "titleAr": "قوالب جاهزة للنسخ",
+   "subtitleEn": "Four documents that end most arguments before they start. Copy the text, fill the blanks, keep a copy.",
+   "subtitleAr": "أربع وثائق تنهي معظم الجدال قبل بدايته. انسخ النص واملأ الفراغات واحفظ نسخة.",
+   "items": [
+    {
+     "id": "t1",
+     "titleEn": "The rent receipt",
+     "titleAr": "إيصال الإيجار",
+     "bodyEn": "Received from [tenant] the sum of [amount] for rent of [unit] covering the period [from] to [to], paid by [method] on [date]. Balance after this payment: [balance]. Issued by [landlord], [signature or name].",
+     "bodyAr": "استلمت من [المستأجر] مبلغ [المبلغ] بدل إيجار [الوحدة] عن المدة من [من] إلى [إلى]، دفعاً بـ[الطريقة] بتاريخ [التاريخ]. الرصيد بعد هذه الدفعة: [الرصيد]. صادر عن [المالك]، [التوقيع أو الاسم].",
+     "tasks": [
+      {
+       "id": "t1-1",
+       "en": "Copy the receipt into a note entry",
+       "ar": "انسخ الإيصال في قيد ملاحظات"
+      },
+      {
+       "id": "t1-2",
+       "en": "Issue one for every cash payment",
+       "ar": "أصدر واحداً لكل دفعة نقدية"
+      }
+     ]
+    },
+    {
+     "id": "t2",
+     "titleEn": "The statement of account",
+     "titleAr": "كشف الحساب",
+     "bodyEn": "A statement is a list, not a letter: date, description, amount charged, amount paid, running balance. Send it as the exported ledger rather than retyping it.",
+     "bodyAr": "الكشف قائمة لا رسالة: التاريخ والوصف والمبلغ المستحق والمبلغ المدفوع والرصيد الجاري. أرسله من الدفتر المصدّر بدل إعادة كتابته.",
+     "tasks": [
+      {
+       "id": "t2-1",
+       "en": "Export the unit as a PDF",
+       "ar": "صدّر الوحدة PDF"
+      },
+      {
+       "id": "t2-2",
+       "en": "Keep the copy you sent",
+       "ar": "احفظ النسخة التي أرسلت"
+      }
+     ]
+    },
+    {
+     "id": "t3",
+     "titleEn": "The notice to pay arrears",
+     "titleAr": "إشعار بسداد المتأخرات",
+     "bodyEn": "A short factual notice: what is owed, for which periods, by which date, and what happens next. No adjectives. Check the local procedure before you send it.",
+     "bodyAr": "إشعار قصير واقعي: ما هو مستحق، وعن أي فترات، وبأي تاريخ، وما سيحدث بعدها. بلا صفات. تحقق من الإجراء المحلي قبل إرساله.",
+     "tasks": [
+      {
+       "id": "t3-1",
+       "en": "Write the notice text",
+       "ar": "اكتب نص الإشعار"
+      },
+      {
+       "id": "t3-2",
+       "en": "Check the local procedure",
+       "ar": "تحقق من الإجراء المحلي"
+      }
+     ]
+    },
+    {
+     "id": "t4",
+     "titleEn": "The deposit return statement",
+     "titleAr": "كشف إعادة التأمين",
+     "bodyEn": "Deposit held, each deduction with its reason and its receipt, the total deducted, and the amount returned with the date and the transfer reference.",
+     "bodyAr": "التأمين المحتفظ به، وكل خصم بسببه وإيصاله، وإجمالي المخصوم، والمبلغ المعاد بتاريخه ومرجع الحوالة.",
+     "tasks": [
+      {
+       "id": "t4-1",
+       "en": "Use the deposit calculator",
+       "ar": "استخدم حاسبة التأمين"
+      },
+      {
+       "id": "t4-2",
+       "en": "Attach the deduction receipts",
+       "ar": "أرفق إيصالات الخصومات"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "country",
+   "titleEn": "What to check in your country",
+   "titleAr": "ما يجب التحقق منه في بلدك",
+   "subtitleEn": "These six rules differ everywhere. The app does not guess them; it tells you which question to ask and where the answer usually lives.",
+   "subtitleAr": "هذه القواعد الست تختلف في كل مكان. التطبيق لا يخمنها، بل يخبرك بأي سؤال تسأل وأين يوجد الجواب عادةً.",
+   "items": [
+    {
+     "id": "c1",
+     "titleEn": "Deposit rules",
+     "titleAr": "قواعد التأمين",
+     "bodyEn": "Whether the deposit is capped, whether it must be held in a separate account, and how many days you have to return it. Usually set by a tenancy act or a housing ministry page.",
+     "bodyAr": "هل التأمين مسقوف، وهل يجب حفظه في حساب منفصل، وكم يوماً لديك لإعادته. عادةً يحددها قانون الإيجار أو صفحة وزارة الإسكان.",
+     "tasks": [
+      {
+       "id": "c1-1",
+       "en": "Find the deposit rule",
+       "ar": "ابحث عن قاعدة التأمين"
+      },
+      {
+       "id": "c1-2",
+       "en": "Note the return deadline",
+       "ar": "دوّن مهلة الإعادة"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "titleEn": "Notice periods",
+     "titleAr": "مدد الإشعار",
+     "bodyEn": "How much notice each side gives, and whether it must expire on a specific day of the month. This is the rule that costs a month's rent when it is missed.",
+     "bodyAr": "كم إشعاراً يقدم كل طرف، وهل يجب أن ينتهي في يوم محدد من الشهر. هذه القاعدة تكلف إيجار شهر عند تفويتها.",
+     "tasks": [
+      {
+       "id": "c2-1",
+       "en": "Write your lease's notice period",
+       "ar": "اكتب مدة الإشعار في عقدك"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "titleEn": "Rent increases",
+     "titleAr": "زيادات الإيجار",
+     "bodyEn": "Whether there is a cap, an index, a once-a-year limit, or nothing at all. The answer decides whether the increase you have in mind is lawful.",
+     "bodyAr": "هل هناك سقف أو مؤشر أو حد سنوي أو لا شيء. الجواب يحدد إن كانت الزيادة التي تفكر فيها قانونية.",
+     "tasks": [
+      {
+       "id": "c3-1",
+       "en": "Check the increase rule",
+       "ar": "تحقق من قاعدة الزيادة"
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "titleEn": "Entry and inspection",
+     "titleAr": "الدخول والتفتيش",
+     "bodyEn": "Whether you may enter, on how much notice, and for what reasons. Emergencies are the usual exception, and even then the visit should be written down.",
+     "bodyAr": "هل يجوز لك الدخول، وبكم إشعار، ولأي أسباب. الطوارئ هي الاستثناء المعتاد، وحتى حينها يجب تدوين الزيارة.",
+     "tasks": [
+      {
+       "id": "c4-1",
+       "en": "Write the entry rule in a note",
+       "ar": "اكتب قاعدة الدخول في ملاحظة"
+      }
+     ]
+    },
+    {
+     "id": "c5",
+     "titleEn": "Ending a tenancy",
+     "titleAr": "إنهاء الإيجار",
+     "bodyEn": "The steps, the notices and the court or tribunal that handles it. Doing this out of order is what turns a rent problem into a legal one.",
+     "bodyAr": "الخطوات والإشعارات والمحكمة أو الجهة المختصة. مخالفة الترتيب هي ما يحول مشكلة إيجار إلى مشكلة قانونية.",
+     "tasks": [
+      {
+       "id": "c5-1",
+       "en": "Find the local process",
+       "ar": "اعرف الإجراء المحلي"
+      }
+     ]
+    },
+    {
+     "id": "c6",
+     "titleEn": "Tax treatment of rent",
+     "titleAr": "المعاملة الضريبية للإيجار",
+     "bodyEn": "Whether rent is taxed, what you may deduct, and whether there is a filing each year. Keep the ledger export with the tax papers either way.",
+     "bodyAr": "هل يخضع الإيجار للضريبة، وما يمكن خصمه، وهل هناك إقرار سنوي. احفظ تصدير الدفتر مع أوراق الضريبة في كل الأحوال.",
+     "tasks": [
+      {
+       "id": "c6-1",
+       "en": "Check how rent is taxed",
+       "ar": "تحقق من ضريبة الإيجار"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taxpack",
+   "titleEn": "The tax-time pack",
+   "titleAr": "ملف الضريبة",
+   "subtitleEn": "What an accountant asks for, gathered once instead of every spring.",
+   "subtitleAr": "ما يطلبه المحاسب، مجموعاً مرة بدل كل ربيع.",
+   "items": [
+    {
+     "id": "x1",
+     "titleEn": "Rent income by unit",
+     "titleAr": "دخل الإيجار لكل وحدة",
+     "bodyEn": "One total per unit for the year, with the payment dates behind it. The exported ledger gives both in one file.",
+     "bodyAr": "إجمالي واحد لكل وحدة في السنة وتواريخ الدفعات خلفه. الدفتر المصدّر يعطي الاثنين في ملف واحد.",
+     "tasks": [
+      {
+       "id": "x1-1",
+       "en": "Export the year as CSV",
+       "ar": "صدّر السنة CSV"
+      }
+     ]
+    },
+    {
+     "id": "x2",
+     "titleEn": "Expense categories to keep apart",
+     "titleAr": "فئات المصروفات التي تُفصل",
+     "bodyEn": "Repairs, maintenance, insurance, management fees, service charges, professional fees and major replacements. Mixing them makes the deduction question unanswerable.",
+     "bodyAr": "الإصلاحات والصيانة والتأمين ورسوم الإدارة والخدمات والأتعاب المهنية والاستبدالات الكبيرة. خلطها يجعل سؤال الخصم بلا جواب.",
+     "tasks": [
+      {
+       "id": "x2-1",
+       "en": "Mark each expense by type",
+       "ar": "علّم كل مصروف بنوعه"
+      }
+     ]
+    },
+    {
+     "id": "x3",
+     "titleEn": "Keep the invoices with the year",
+     "titleAr": "احفظ الفواتير مع السنة",
+     "bodyEn": "A total without an invoice is a number you cannot defend. One folder per year, exports and invoices together.",
+     "bodyAr": "إجمالي بلا فاتورة رقم لا تستطيع الدفاع عنه. ملف لكل سنة، التصديرات والفواتير معاً.",
+     "tasks": [
+      {
+       "id": "x3-1",
+       "en": "Save the year's PDF export",
+       "ar": "احفظ تصدير السنة PDF"
+      }
+     ]
+    },
+    {
+     "id": "x4",
+     "titleEn": "Note the filing deadline",
+     "titleAr": "دوّن موعد الإقرار",
+     "bodyEn": "The date the return is due, and the date your accountant needs the file, are different dates. Put the earlier one in the ledger.",
+     "bodyAr": "تاريخ استحقاق الإقرار وتاريخ حاجة المحاسب للملف تاريخان مختلفان. ضع الأسبق في الدفتر.",
+     "tasks": [
+      {
+       "id": "x4-1",
+       "en": "Add the filing deadline",
+       "ar": "أضف موعد الإقرار"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
