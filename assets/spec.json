@@ -374,7 +374,7 @@
    "amount": 14000,
    "due": "2026-12-01",
    "paid": true,
-   "method": "transfer"
+   "method": "bank"
   },
   {
    "tenant": "M. Demir",
@@ -401,7 +401,7 @@
    "amount": 18000,
    "due": "2026-11-01",
    "paid": true,
-   "method": "transfer"
+   "method": "bank"
   },
   {
    "tenant": "Demir Yapı",
@@ -411,7 +411,7 @@
    "amount": 3800,
    "due": "2026-10-14",
    "paid": true,
-   "method": "transfer",
+   "method": "bank",
    "note": "Bathroom regrout after the leak"
   },
   {
@@ -421,7 +421,7 @@
    "amount": 14000,
    "due": "2026-01-05",
    "paid": true,
-   "method": "transfer",
+   "method": "bank",
    "note": "Held, not income"
   }
  ],
@@ -454,5 +454,132 @@
    "No accounting package: no VAT return, no payroll, no multi-property company books."
   ]
  },
- "descriptionAr": "دفتر إيجار لمالك من وحدة إلى عشر وحدات: الإيجار والتأمين والإصلاحات وكشف حساب لكل وحدة. يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية."
+ "descriptionAr": "دفتر إيجار لمالك من وحدة إلى عشر وحدات: الإيجار والتأمين والإصلاحات وكشف حساب لكل وحدة. يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية.",
+ "exampleI18n": {
+  "en": [
+   {
+    "tenant": "A. Haddad",
+    "unit": "Flat 3",
+    "kind": "rent",
+    "amount": 14000,
+    "due": "2026-12-01",
+    "paid": true,
+    "method": "bank"
+   },
+   {
+    "tenant": "M. Demir",
+    "unit": "Flat 5",
+    "kind": "rent",
+    "amount": 12500,
+    "due": "2026-12-01",
+    "paid": false,
+    "method": ""
+   },
+   {
+    "tenant": "S. Kaya",
+    "unit": "Flat 7",
+    "kind": "rent",
+    "amount": 11000,
+    "due": "2026-11-01",
+    "paid": true,
+    "method": "cash"
+   },
+   {
+    "tenant": "N. Yilmaz",
+    "unit": "Shop 1",
+    "kind": "rent",
+    "amount": 18000,
+    "due": "2026-11-01",
+    "paid": true,
+    "method": "bank"
+   },
+   {
+    "tenant": "Demir Yapı",
+    "unit": "Flat 3",
+    "kind": "repair",
+    "category": "repairs",
+    "amount": 3800,
+    "due": "2026-10-14",
+    "paid": true,
+    "method": "bank",
+    "note": "Bathroom regrout after the leak"
+   },
+   {
+    "tenant": "A. Haddad",
+    "unit": "Flat 3",
+    "kind": "deposit",
+    "amount": 14000,
+    "due": "2026-01-05",
+    "paid": true,
+    "method": "bank",
+    "note": "Held, not income"
+   }
+  ],
+  "ar": [
+   {
+    "tenant": "A. Haddad",
+    "unit": "شقة 3",
+    "kind": "rent",
+    "amount": 14000,
+    "due": "2026-12-01",
+    "paid": true,
+    "method": "bank"
+   },
+   {
+    "tenant": "M. Demir",
+    "unit": "شقة 5",
+    "kind": "rent",
+    "amount": 12500,
+    "due": "2026-12-01",
+    "paid": false,
+    "method": ""
+   },
+   {
+    "tenant": "S. Kaya",
+    "unit": "شقة 7",
+    "kind": "rent",
+    "amount": 11000,
+    "due": "2026-11-01",
+    "paid": true,
+    "method": "cash"
+   },
+   {
+    "tenant": "N. Yilmaz",
+    "unit": "محل 1",
+    "kind": "rent",
+    "amount": 18000,
+    "due": "2026-11-01",
+    "paid": true,
+    "method": "bank"
+   },
+   {
+    "tenant": "Demir Yapı",
+    "unit": "شقة 3",
+    "kind": "repair",
+    "category": "repairs",
+    "amount": 3800,
+    "due": "2026-10-14",
+    "paid": true,
+    "method": "bank",
+    "note": "إعادة ترويب الحمام بعد التسرب."
+   },
+   {
+    "tenant": "A. Haddad",
+    "unit": "شقة 3",
+    "kind": "deposit",
+    "amount": 14000,
+    "due": "2026-01-05",
+    "paid": true,
+    "method": "bank",
+    "note": "محتجز، وليس إيراداً."
+   }
+  ]
+ },
+ "seedLatinOk": [
+  "A. Haddad",
+  "M. Demir",
+  "S. Kaya",
+  "N. Yilmaz",
+  "Demir Yapı"
+ ]
 }
