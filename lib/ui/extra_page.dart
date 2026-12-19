@@ -165,6 +165,15 @@ class _ExtraPageState extends State<ExtraPage> {
                       ),
                     ],
                   ),
+                  const SizedBox(height: 8),
+                  Text(
+                    s.t('taxReconcile', {
+                      'income': formatAmount(income, c.currency),
+                      'expenses': formatAmount(expenses, c.currency),
+                      'net': formatAmount(net, c.currency),
+                    }),
+                    style: theme.textTheme.bodySmall,
+                  ),
                   const SizedBox(height: 14),
                   SizedBox(
                     height: 10,
