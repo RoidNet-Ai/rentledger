@@ -498,6 +498,44 @@
        "ar": "صدّر كشف الوحدة"
       }
      ]
+    },
+    {
+     "id": "g5",
+     "titleEn": "Photograph the receipt at the till",
+     "titleAr": "صوّر الإيصال عند الدفع",
+     "bodyEn": "A receipt photographed at the moment of payment is proof; one photographed in April is a guess. The record has a photo field for exactly this: take the picture while the card is still in the machine, and the year's pack builds itself as you go.",
+     "bodyAr": "الإيصال المصوَّر لحظة الدفع دليل؛ والذي يُصوَّر في أبريل تخمين. حقل الصورة في القيد لهذا الغرض بالضبط: التقط الصورة والبطاقة ما زالت في الجهاز، فيُبنى ملف السنة أثناء العمل.",
+     "tasks": [
+      {
+       "id": "g5t1",
+       "en": "Photograph the receipt when you pay",
+       "ar": "صوّر الإيصال عند الدفع"
+      },
+      {
+       "id": "g5t2",
+       "en": "Attach it to the expense record",
+       "ar": "أرفقه بقيد المصروف"
+      }
+     ]
+    },
+    {
+     "id": "g6",
+     "titleEn": "Close the year in ten minutes",
+     "titleAr": "أغلق السنة في عشر دقائق",
+     "bodyEn": "Four steps: mark the last rent payment of the year, add any missing expenses, check the deposit balance, then open the tax pack and export. Done in one sitting it is ten minutes; left until the deadline it is a weekend.",
+     "bodyAr": "أربع خطوات: علّم آخر دفعة إيجار في السنة، وأضف أي مصروف ناقص، وراجع رصيد التأمين، ثم افتح ملخص الضريبة وصدّره. في جلسة واحدة عشر دقائق؛ وإن تُركت إلى الموعد النهائي صارت نهاية أسبوع.",
+     "tasks": [
+      {
+       "id": "g6t1",
+       "en": "Mark the last rent payment of the year",
+       "ar": "علّم آخر دفعة إيجار في السنة"
+      },
+      {
+       "id": "g6t2",
+       "en": "Export the tax pack",
+       "ar": "صدّر ملخص الضريبة"
+      }
+     ]
     }
    ]
   },
@@ -833,6 +871,167 @@
        "id": "x4-1",
        "en": "Add the filing deadline",
        "ar": "أضف موعد الإقرار"
+      }
+     ]
+    },
+    {
+     "id": "x5",
+     "titleEn": "Interest is not like other expenses",
+     "titleAr": "الفائدة ليست كمصروف آخر",
+     "bodyEn": "In many countries mortgage interest is treated separately from repairs and fees, sometimes capped, sometimes only partly allowed. Keep it as its own category and let the tax pack show it apart: mixing it with repairs is the mistake that costs the most at filing time.",
+     "bodyAr": "في بلدان كثيرة تُعامل فوائد القرض العقاري بشكل مختلف عن الإصلاحات والرسوم، أحياناً بسقف وأحياناً بخصم جزئي. احتفظ بها كفئة مستقلة وأظهرها منفصلة في ملخص الضريبة؛ خلطها مع الإصلاحات هو الخطأ الأغلى عند التقديم.",
+     "tasks": [
+      {
+       "id": "x5t1",
+       "en": "Give interest its own category",
+       "ar": "اجعل للفائدة فئة خاصة"
+      },
+      {
+       "id": "x5t2",
+       "en": "Check the local rule for the year",
+       "ar": "تحقق من القاعدة المحلية للسنة"
+      }
+     ]
+    },
+    {
+     "id": "x6",
+     "titleEn": "A deposit is never income",
+     "titleAr": "التأمين ليس إيراداً أبداً",
+     "bodyEn": "Money held for a tenant is theirs until it is spent on their damage, and only the part you keep becomes income, in the year you keep it. The tax pack shows deposits held separately for this reason; do not let a deposit inflate the year's rent.",
+     "bodyAr": "المال المحتفظ به للمستأجر ملكه حتى يُصرف على أضراره، والجزء الذي تحتفظ به فقط يصبح إيراداً في سنة احتفاظك به. لذلك يُظهر ملخص الضريبة التأمينات منفصلة؛ لا تدع تأميناً يضخّم إيجار السنة.",
+     "tasks": [
+      {
+       "id": "x6t1",
+       "en": "Record each deposit as its own entry",
+       "ar": "سجّل كل تأمين كقيد مستقل"
+      },
+      {
+       "id": "x6t2",
+       "en": "Note any amount you kept and why",
+       "ar": "دوّن أي مبلغ احتفظت به وسببه"
+      }
+     ]
+    },
+    {
+     "id": "x7",
+     "titleEn": "Hand over one page, not a folder",
+     "titleAr": "سلّم صفحة واحدة لا ملفاً",
+     "bodyEn": "An accountant does not want the app, they want the year: rent received, each expense category, interest apart, deposit movement. Open the tax pack, pick the year, export it as a PDF, and send that file. Keep the full export beside it in case a line is questioned.",
+     "bodyAr": "المحاسب لا يريد التطبيق بل يريد السنة: الإيجار المستلم، وكل فئة مصروف، والفائدة منفصلة، وحركة التأمينات. افتح ملخص الضريبة واختر السنة وصدّرها PDF وأرسل الملف. واحفظ التصدير الكامل بجانبه إن سُئل عن بند.",
+     "tasks": [
+      {
+       "id": "x7t1",
+       "en": "Open the tax pack and pick the year",
+       "ar": "افتح ملخص الضريبة واختر السنة"
+      },
+      {
+       "id": "x7t2",
+       "en": "Export the PDF and send it",
+       "ar": "صدّر PDF وأرسله"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expenses",
+   "titleEn": "Expenses worth claiming",
+   "titleAr": "مصروفات تستحق الخصم",
+   "subtitleEn": "The categories an accountant asks for, and what belongs in each.",
+   "subtitleAr": "الفئات التي يطلبها المحاسب، وما ينتمي إلى كل منها.",
+   "items": [
+    {
+     "id": "e1",
+     "titleEn": "Split repairs from improvements",
+     "titleAr": "افصل الإصلاح عن التحسين",
+     "bodyEn": "A repair keeps the flat working: a new washer, a re-grouted bathroom, a broken lock. An improvement makes it worth more: a new kitchen, an extension, a second bathroom. They are treated differently at tax time, so record which one it was at the moment you pay, not a year later when the invoice is buried.",
+     "bodyAr": "الإصلاح يحفظ الشقة صالحة: حشوة صنبور جديدة، أو إعادة ترويب الحمام، أو قفل مكسور. التحسين يرفع قيمتها: مطبخ جديد أو توسعة أو حمام ثانٍ. معاملتهما الضريبية مختلفة، فسجّل نوع المصروف عند الدفع لا بعد سنة حين تضيع الفاتورة.",
+     "tasks": [
+      {
+       "id": "e1t1",
+       "en": "Mark each expense with its category",
+       "ar": "صنّف كل مصروف بفئته"
+      },
+      {
+       "id": "e1t2",
+       "en": "Keep the invoice with the record",
+       "ar": "احفظ الفاتورة مع القيد"
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "titleEn": "Insurance is a cost, not a surprise",
+     "titleAr": "التأمين تكلفة وليس مفاجأة",
+     "bodyEn": "Buildings cover, landlord liability and rent guarantee are three separate things and each has its own premium. Record them under insurance, once a year, with the policy number in the note. When a claim happens you want the premium history in the same place as the tenancy it covers.",
+     "bodyAr": "تأمين المبنى ومسؤولية المالك وضمان الإيجار ثلاثة أشياء منفصلة ولكل منها قسطه. سجّلها تحت التأمين مرة في السنة مع رقم الوثيقة في الملاحظة. وعند وقوع مطالبة تريد سجل الأقساط في المكان نفسه الذي فيه سجل الإيجار.",
+     "tasks": [
+      {
+       "id": "e2t1",
+       "en": "Record the yearly premium",
+       "ar": "سجّل القسط السنوي"
+      },
+      {
+       "id": "e2t2",
+       "en": "Put the policy number in the note",
+       "ar": "اكتب رقم الوثيقة في الملاحظة"
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "titleEn": "Management and letting costs",
+     "titleAr": "أتعاب الإدارة والتأجير",
+     "bodyEn": "An agent's commission, the advert, referencing and the inventory check are all costs of getting or keeping a tenant. They arrive as several small invoices through the year and vanish if nobody records them. Add each one the week it lands, not at the end.",
+     "bodyAr": "عمولة الوكيل والإعلان وفحص المستأجر والجرد كلها تكاليف الحصول على مستأجر أو الاحتفاظ به. تصل كفواتير صغيرة متفرقة خلال السنة وتضيع إن لم يسجلها أحد. أضف كل واحدة في أسبوعها لا في نهايتها.",
+     "tasks": [
+      {
+       "id": "e3t1",
+       "en": "Record the agent's commission",
+       "ar": "سجّل عمولة الوكيل"
+      },
+      {
+       "id": "e3t2",
+       "en": "Record the advertising cost",
+       "ar": "سجّل تكلفة الإعلان"
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "titleEn": "The empty weeks still cost money",
+     "titleAr": "الأسابيع الفارغة تكلف أيضاً",
+     "bodyEn": "Between tenants the rent stops and the bills do not: standing charges, council tax in some places, cleaning, and the small repairs you only notice in an empty flat. Record them as expenses for the property, with the dates of the void, so the year shows what the void actually cost.",
+     "bodyAr": "بين مستأجر وآخر يتوقف الإيجار ولا تتوقف الفواتير: رسوم ثابتة، وضريبة محلية في بعض البلدان، وتنظيف، وإصلاحات صغيرة لا تظهر إلا في شقة فارغة. سجّلها مصروفات على العقار مع تواريخ الفراغ، لتبيّن السنة كم كلّف الفراغ فعلاً.",
+     "tasks": [
+      {
+       "id": "e4t1",
+       "en": "Note the dates the flat was empty",
+       "ar": "دوّن تواريخ خلو الشقة"
+      },
+      {
+       "id": "e4t2",
+       "en": "Record the bills paid while empty",
+       "ar": "سجّل الفواتير المدفوعة أثناء الخلو"
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "titleEn": "Travel that is really about the property",
+     "titleAr": "التنقل الذي يخص العقار",
+     "bodyEn": "Trips to show the flat, meet a contractor or check a repair are a cost of the letting, but only if you can say when and why. Keep a note of the date, the reason and the distance in the record itself; a shoebox of fuel receipts with no dates is worth nothing.",
+     "bodyAr": "الرحلات لعرض الشقة أو مقابلة مقاول أو متابعة إصلاح هي تكلفة التأجير، لكن فقط إن استطعت تحديد متى ولماذا. دوّن التاريخ والسبب والمسافة في القيد نفسه؛ أما صندوق إيصالات وقود بلا تواريخ فلا قيمة له.",
+     "tasks": [
+      {
+       "id": "e5t1",
+       "en": "Log the trip with its reason",
+       "ar": "سجّل الرحلة مع سببها"
+      },
+      {
+       "id": "e5t2",
+       "en": "Note the distance",
+       "ar": "دوّن المسافة"
       }
      ]
     }

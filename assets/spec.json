@@ -76,6 +76,57 @@
    ]
   },
   {
+   "id": "category",
+   "type": "choice",
+   "labelEn": "Expense category",
+   "labelAr": "فئة المصروف",
+   "required": false,
+   "options": [
+    {
+     "id": "repairs",
+     "en": "Repairs",
+     "ar": "إصلاحات"
+    },
+    {
+     "id": "maintenance",
+     "en": "Maintenance",
+     "ar": "صيانة"
+    },
+    {
+     "id": "insurance",
+     "en": "Insurance",
+     "ar": "تأمين"
+    },
+    {
+     "id": "management",
+     "en": "Management",
+     "ar": "إدارة"
+    },
+    {
+     "id": "utilities",
+     "en": "Utilities",
+     "ar": "فواتير"
+    },
+    {
+     "id": "legal",
+     "en": "Legal",
+     "ar": "قانوني"
+    },
+    {
+     "id": "travel",
+     "en": "Travel",
+     "ar": "تنقل"
+    },
+    {
+     "id": "other",
+     "en": "Other",
+     "ar": "أخرى"
+    }
+   ],
+   "hintEn": "For repairs and fees, so the tax pack can split them by category.",
+   "hintAr": "للإصلاحات والرسوم، ليصنّفها ملخص الضريبة حسب الفئة."
+  },
+  {
    "id": "amount",
    "type": "money",
    "labelEn": "Amount",
@@ -244,7 +295,24 @@
    "tabRecords": "Payments",
    "tabTools": "Calculators",
    "tabLibrary": "Rules",
-   "tabSettings": "Settings"
+   "tabSettings": "Settings",
+   "taxTitle": "Tax pack",
+   "taxBody": "One year of rent in, expenses by category out, and the deposit held aside. Built from the records you already keep.",
+   "taxIncome": "Rent received",
+   "taxExpenses": "Expenses",
+   "taxNet": "Net",
+   "taxCategories": "Categories",
+   "taxWhere": "Where the money went",
+   "taxNoExpenses": "No expenses recorded for this year yet.",
+   "taxDeposit": "Deposits held",
+   "taxDepositNote": "Held for tenants. Not counted as income, and not part of the net.",
+   "taxExport": "Export this year (PDF)",
+   "taxExportCsv": "Export as a spreadsheet",
+   "taxEmpty": "Record a payment or an expense and this page fills itself.",
+   "taxUncategorised": "Uncategorised",
+   "taxOpen": "Open the tax pack",
+   "taxOpenBody": "Rent in, expenses by category, and a file for your accountant.",
+   "taxTab": "Tax pack"
   },
   "ar": {
    "intro1Title": "كل دفعة في دفتر واحد",
@@ -264,7 +332,24 @@
    "tabRecords": "الدفعات",
    "tabTools": "الحاسبات",
    "tabLibrary": "القواعد",
-   "tabSettings": "الإعدادات"
+   "tabSettings": "الإعدادات",
+   "taxTitle": "ملخص الضريبة",
+   "taxBody": "إيجار سنة كاملة، ومصروفات مصنفة، والتأمينات محتفظ بها على حدة. يُبنى من السجلات التي تكتبها.",
+   "taxIncome": "إيجار مستلم",
+   "taxExpenses": "مصروفات",
+   "taxNet": "الصافي",
+   "taxCategories": "فئات",
+   "taxWhere": "أين ذهب المال",
+   "taxNoExpenses": "لا مصروفات مسجلة لهذه السنة بعد.",
+   "taxDeposit": "تأمينات محتفظ بها",
+   "taxDepositNote": "محتفظ بها للمستأجرين، لا تُحسب إيراداً ولا تدخل في الصافي.",
+   "taxExport": "صدّر هذه السنة (PDF)",
+   "taxExportCsv": "صدّر كجدول",
+   "taxEmpty": "سجّل دفعة أو مصروفاً وتمتلئ هذه الصفحة.",
+   "taxUncategorised": "غير مصنف",
+   "taxOpen": "افتح ملخص الضريبة",
+   "taxOpenBody": "إيجار داخل، ومصروفات حسب الفئة، وملف لمحاسبك.",
+   "taxTab": "الضريبة"
   }
  },
  "nav": [
@@ -311,6 +396,27 @@
    "due": "2026-11-01",
    "paid": true,
    "method": "transfer"
+  },
+  {
+   "tenant": "Demir Yapı",
+   "unit": "Flat 3",
+   "kind": "repair",
+   "category": "repairs",
+   "amount": 3800,
+   "due": "2026-10-14",
+   "paid": true,
+   "method": "transfer",
+   "note": "Bathroom regrout after the leak"
+  },
+  {
+   "tenant": "A. Haddad",
+   "unit": "Flat 3",
+   "kind": "deposit",
+   "amount": 14000,
+   "due": "2026-01-05",
+   "paid": true,
+   "method": "transfer",
+   "note": "Held, not income"
   }
  ]
 }

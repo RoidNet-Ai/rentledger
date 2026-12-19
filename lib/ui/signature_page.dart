@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
+import '../ui/extra_page.dart';
 import '../ui/record_editor.dart';
 import '../ui/widgets.dart';
 
@@ -48,15 +49,20 @@ class _RentRollState extends State<SignaturePage> {
     final gridWidth = MediaQuery.of(context).size.width - 64;
     final labelWidth = 58.0;
     final cellWidth = ((gridWidth - labelWidth) / 12) - 3;
+    // A rent roll is about rent: deposits and repairs are money, but they are
+    // not a month's rent, so they never fill a cell or the year total.
+    bool isRent(Map<String, dynamic> r) => '${r['kind'] ?? ''}'.trim() == 'rent';
+
     final yearTotal = c.records.where((r) {
       final d = parseDate(r[c.spec.record.dateField]);
-      return d != null && d.year == _year;
+      return isRent(r) && d != null && d.year == _year;
     }).fold<num>(0, (sum, r) => sum + c.amountOf(r));
 
     (bool paid, bool due) cellState(String unit, int month) {
       var paid = false;
       var due = false;
       for (final r in c.records) {
+        if (!isRent(r)) continue;
         final u = '${r[c.spec.record.groupField] ?? ''}'.trim();
         final label = u.isEmpty ? s.t('none') : u;
         if (label != unit) continue;
@@ -72,6 +78,7 @@ class _RentRollState extends State<SignaturePage> {
     }
 
     num unitTotal(String unit) => c.records.where((r) {
+          if (!isRent(r)) return false;
           final u = '${r[c.spec.record.groupField] ?? ''}'.trim();
           final label = u.isEmpty ? s.t('none') : u;
           final d = parseDate(r[c.spec.record.dateField]);
@@ -157,12 +164,23 @@ class _RentRollState extends State<SignaturePage> {
         icon: const Icon(Icons.add),
         label: Text(s.t('addRecord')),
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 18, 16, 160),
+      // The add button floats in the last strip of the screen, so the list
+      // stops above it: no card can run under the button.
+      body: Padding(
+        padding: const EdgeInsets.only(bottom: 92),
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
         children: [
           PageHeader(
             kicker: c.spec.name(arabic),
             title: s.t('rentRoll'),
+            trailing: TextButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const ExtraPage()),
+              ),
+              icon: const Icon(Icons.receipt_long_outlined, size: 18),
+              label: Text(s.t('taxTab')),
+            ),
           ),
           const SizedBox(height: 6),
           Text(s.t('rentRollBody'), style: theme.textTheme.bodyMedium),
@@ -284,7 +302,8 @@ class _RentRollState extends State<SignaturePage> {
           SectionCard(
             child: Text(s.t('rentRollHint'), style: theme.textTheme.bodyMedium),
           ),
-        ],
+          ],
+        ),
       ),
     );
   }
