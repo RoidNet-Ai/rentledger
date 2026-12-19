@@ -5,6 +5,8 @@ import '../core/theme.dart';
 import '../data/store.dart';
 import '../ui/extra_page.dart';
 import '../ui/record_editor.dart';
+import '../ui/split_page.dart';
+import '../ui/year_page.dart';
 import '../ui/widgets.dart';
 
 /// The rent roll: one row per unit, twelve months across, so a landlord sees
@@ -219,6 +221,30 @@ class _RentRollState extends State<SignaturePage> {
               ),
             ],
           ),
+          Row(
+            children: [
+              Expanded(
+                child: _ToolTile(
+                  icon: Icons.insights_outlined,
+                  label: s.t('yearTitle'),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const YearPage()),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _ToolTile(
+                  icon: Icons.call_split,
+                  label: s.t('splitTitle'),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const SplitPage()),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
           const SizedBox(height: 10),
           SectionCard(
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
@@ -350,6 +376,52 @@ class _Legend extends StatelessWidget {
         const SizedBox(width: 6),
         Text(label, style: Theme.of(context).textTheme.bodySmall),
       ],
+    );
+  }
+}
+
+
+/// Two of the app's own screens, side by side under the money: the year and the
+/// split. Both were computed in core/ and reachable from nowhere until now.
+class _ToolTile extends StatelessWidget {
+  const _ToolTile({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final p = Palette.of(AppScope.of(context).spec, theme.brightness);
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+        decoration: BoxDecoration(
+          color: p.card,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: p.line),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, size: 20, color: p.primary),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleSmall,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

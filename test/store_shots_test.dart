@@ -21,7 +21,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:rentledger/app.dart';
 import 'package:rentledger/core/theme.dart';
 import 'package:rentledger/data/store.dart';
-import 'package:rentledger/ui/home_page.dart';
+import 'package:rentledger/ui/signature_page.dart';
 
 /// Three units, a year of rent, two deposits and two repairs. Every month of
 /// the rent roll has a payment in it, one tenant is behind, and the next rent
@@ -293,7 +293,7 @@ void main() {
                 locale: arabic ? const Locale('ar') : const Locale('en'),
                 supportedLocales: const [Locale('en'), Locale('ar')],
                 localizationsDelegates: GlobalMaterialLocalizations.delegates,
-                home: const HomePage(),
+                home: const SignaturePage(),
               ),
             ),
           ),
