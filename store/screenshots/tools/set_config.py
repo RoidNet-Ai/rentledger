@@ -42,8 +42,12 @@ APPLE = [
     # Bottom cut in the blank band above the unlock card: left whole, the page
     # runs that card's heading under the tab bar and the frame ships a clipped
     # heading. The export and backup card is the story here and it stays whole.
+    # The Play canvas is shorter, so it stops earlier on the same screen: there
+    # the card edge lands mid-button and ships half of "Save a backup". Its own
+    # cut ends each language in the blank band above that button instead.
     ("tab_settings",  (0, 0), "Your ledger leaves as a file you own",
-                              "دفترك يخرج ملفاً تملكه", (1930, 1760)),
+                              "دفترك يخرج ملفاً تملكه",
+                              {"apple": (1930, 1760), "play": (1530, 1560)}),
 ]
 
 PLAY = APPLE[:5]

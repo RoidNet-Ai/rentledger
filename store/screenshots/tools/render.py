@@ -60,6 +60,11 @@ def frame(shot_cfg, lang, out, profile="apple"):
     bottom = shot_cfg[4] if len(shot_cfg) > 4 else None
     if isinstance(offset, (tuple, list)):
         offset = offset[0] if lang == "en" else offset[1]
+    # A cut can also be per store: the Play canvas is shorter than the App Store
+    # one, so the same screen stops at a different row before its edge. A dict
+    # keyed by profile gives each store its own band; anything else is shared.
+    if isinstance(bottom, dict):
+        bottom = bottom.get(profile)
     if isinstance(bottom, (tuple, list)):
         bottom = bottom[0] if lang == "en" else bottom[1]
     src = capture_path(capture, lang)
