@@ -28,6 +28,16 @@
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="${admobAppId}" />
+        <!-- DIAGNOSTIC BRANCH ONLY, not for main.
+             One phone crashes before Flutter draws anything, which points at the
+             engine rather than the app. Impeller with Vulkan is the only startup
+             path that is both pre-Dart and device-specific, so this branch turns
+             it off to test that. Do not carry this to main: disabling Impeller for
+             every user to fix one device is the wrong trade. If this build opens,
+             the permanent fix is a newer engine or a device check. -->
+        <meta-data
+            android:name="io.flutter.embedding.android.EnableImpeller"
+            android:value="false" />
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
