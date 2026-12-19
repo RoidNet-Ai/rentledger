@@ -424,5 +424,35 @@
    "method": "transfer",
    "note": "Held, not income"
   }
- ]
+ ],
+ "listing": {
+  "titleEn": "Rent Ledger: Landlord Records",
+  "titleAr": "دفتر الإيجار: سجلات المالك",
+  "subtitleEn": "Rent, deposits and statements",
+  "subtitleAr": "إيجار وتأمينات وكشوف",
+  "shortEn": "Rent, deposits and repairs, with a statement for every unit.",
+  "shortAr": "الإيجار والتأمينات والإصلاحات وكشف حساب لكل وحدة.",
+  "keywordsEn": "rent,landlord,tenant,deposit,lease,property,statement,receipts,repairs,offline",
+  "keywordsAr": "إيجار,مالك,مستأجر,تأمين,عقار,كشف,إيصالات,صيانة,دون,إنترنت",
+  "bodyEn": [
+   "A rent ledger for a landlord with one to ten units: the rent that came in, the deposit held, the repairs paid, and a statement per unit you can hand over when a tenant asks.",
+   "Record a payment once with its due date, the method and a photo of the receipt. A partial payment stays partial and the screen says what is still owed, so a month is never quietly marked paid because most of it arrived. Deposits are tracked in and out, with the deduction and its reason kept beside the return, which is the part that gets argued about a year later.",
+   "Repairs are recorded by category and unit, so the year answers the only question that matters at tax time: what did this flat actually cost me.",
+   "Three calculators cover the arithmetic landlords do by hand: the late fee at the rate the contract states, the deposit return after deductions, and the yield on a unit against what it cost.",
+   "Offline, no account, English and Arabic. It holds ten records as it stands; the one-time Pro unlock removes the ads and lifts that limit."
+  ],
+  "bodyAr": [
+   "دفتر إيجار لمالك من وحدة إلى عشر وحدات: الإيجار الذي دخل، والتأمين المحتفظ به، والإصلاحات المدفوعة، وكشف حساب لكل وحدة تعرضه عندما يسأل المستأجر.",
+   "سجّل الدفعة مرة واحدة بتاريخ استحقاقها وطريقة الدفع وصورة الإيصال. والدفعة الجزئية تبقى جزئية، وتعرض الشاشة ما بقي منها، فلا يُعلَّم شهر مدفوعاً لمجرد وصول معظمه. ويُتابَع التأمين دخولاً وخروجاً، مع الخصم وسببه بجانب المبلغ المعاد، وهي المسألة التي تُنازَع بعد سنة.",
+   "تُسجَّل الإصلاحات بالفئة والوحدة، فيجيب العام عن السؤال الوحيد المهم عند الضريبة: كم كلّفتني هذه الشقة فعلاً.",
+   "ثلاث حاسبات تغطي ما يحسبه المالك بيده: غرامة التأخير بالنسبة التي ينص عليها العقد، وإعادة التأمين بعد الخصومات، والعائد على الوحدة مقابل ما كلّفته.",
+   "يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية. يحفظ عشرة سجلات كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد."
+  ],
+  "notClaim": [
+   "No bank connection and no automatic payment import.",
+   "No tenant portal, no messaging, no online rent collection.",
+   "No accounting package: no VAT return, no payroll, no multi-property company books."
+  ]
+ },
+ "descriptionAr": "دفتر إيجار لمالك من وحدة إلى عشر وحدات: الإيجار والتأمين والإصلاحات وكشف حساب لكل وحدة. يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية."
 }
