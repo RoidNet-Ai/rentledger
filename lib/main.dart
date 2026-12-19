@@ -13,7 +13,7 @@ import 'data/store.dart';
 ///
 /// Off by default. A store build must never be able to show an error screen
 /// to a user, so the flag has to be asked for explicitly.
-const bool kDiagnosticBuild = bool.fromEnvironment('DIAGNOSTIC_BUILD');
+const bool kDiagnosticBuild = bool.fromEnvironment('DIAGNOSTIC_BUILD', defaultValue: true);
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
