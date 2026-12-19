@@ -157,7 +157,9 @@ class _ExtraPageState extends State<ExtraPage> {
                       Expanded(
                         child: Figure(
                           value: '${categories.length}',
-                          label: s.t('taxCategories'),
+                          label: categories.length == 1
+                              ? s.t('taxCategory')
+                              : s.t('taxCategories'),
                           size: 24,
                         ),
                       ),

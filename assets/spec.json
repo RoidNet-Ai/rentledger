@@ -312,7 +312,8 @@
    "taxUncategorised": "Uncategorised",
    "taxOpen": "Open the tax pack",
    "taxOpenBody": "Rent in, expenses by category, and a file for your accountant.",
-   "taxTab": "Tax pack"
+   "taxTab": "Tax pack",
+   "taxCategory": "Category"
   },
   "ar": {
    "intro1Title": "كل دفعة في دفتر واحد",
@@ -349,7 +350,8 @@
    "taxUncategorised": "غير مصنف",
    "taxOpen": "افتح ملخص الضريبة",
    "taxOpenBody": "إيجار داخل، ومصروفات حسب الفئة، وملف لمحاسبك.",
-   "taxTab": "الضريبة"
+   "taxTab": "الضريبة",
+   "taxCategory": "فئة"
   }
  },
  "nav": [
