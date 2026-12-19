@@ -79,6 +79,23 @@ Current App Store set (four frames; Play carries the same four at 1080x1920):
 - Captures are shot at 390x740 logical, one screenful. At 390x966 the pages
   ended in blank paper above the tab bar and every card carried the gap.
 
+## Why a capture is one screenful
+
+Captures are shot at 390x740 logical, which is a real phone screen and nothing
+more. The first pass used 390x966 to give the lists room above the floating
+button, and every page ended in blank paper between its last row and the tab
+bar; the card then shipped that paper as part of the screen. One screenful
+means the bottom of the capture is the tab bar, which is where a phone screen
+actually ends.
+
+## Why the card is as tall as the capture
+
+`phone_h` is computed from the cropped capture's own height instead of being
+left to the canvas floor. Left to the floor, a capture shorter than the floor
+sits at the top of a taller card and the extra height is blank paper under the
+app's tab bar. Matching the card to the capture means the card ends exactly
+where the screen does, in both languages and in both store profiles.
+
 ## Why home is not a frame
 
 The home screen prints its own name as the page title, its tagline twice (kicker
