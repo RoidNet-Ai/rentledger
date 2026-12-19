@@ -3,7 +3,7 @@
          logged by hand, so the app never asks for background location. -->
     <application
         android:label="Rent Ledger: Landlord Records"
-        android:name="${applicationName}"
+        android:name=".RentLedgerApp"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"
@@ -25,6 +25,11 @@
         </activity>
         <!-- The AdMob application id, injected at build time from CI
              (ADMOB_APP_ID_ANDROID). Empty means ads never initialise. -->
+        <!-- Diagnostic build: Impeller off, so a renderer crash on this one
+             device is ruled in or out by the same install. -->
+        <meta-data
+            android:name="io.flutter.embedding.android.EnableImpeller"
+            android:value="false" />
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="${admobAppId}" />

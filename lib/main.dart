@@ -6,15 +6,20 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app.dart';
 import 'core/ads/ads_init.dart';
 import 'core/billing.dart';
+import 'core/crash_log.dart';
 import 'data/store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Diagnostic build: catch what killed the last run before anything else can
+  // fail, so the next launch can show it.
+  await CrashLog.install();
   final controller = await AppController.load();
   final prefs = await SharedPreferences.getInstance();
   runApp(RoidApp(
     controller: controller,
     showIntro: !(prefs.getBool('intro_seen') ?? false),
+    crashReport: CrashLog.report,
   ));
 
   // Neither may delay the first frame: every app works offline, with no
