@@ -1,3 +1,4 @@
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:flutter/foundation.dart';
 
 /// The AdMob identifiers this app is wired to.
@@ -58,5 +59,12 @@ class AdConfig {
 
   static bool get isConfigured =>
       !captureMode && isUsable(appId) && isUsable(bannerUnitId);
+
+  /// Every ad request in this app is non-personalized, decided here and
+  /// nowhere else. The stores' data forms declare Tracking: No, and a
+  /// personalized request would make that declaration false, so a screen
+  /// that asks for an ad passes this and never builds its own AdRequest.
+  static const AdRequest nonPersonalizedRequest =
+      AdRequest(nonPersonalizedAds: true);
 }
 

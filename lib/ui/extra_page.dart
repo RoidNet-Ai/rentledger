@@ -65,6 +65,11 @@ class _ExtraPageState extends State<ExtraPage> {
       }
     }
     final net = income - expenses;
+    // Rent recorded for the year but not yet received. The pack counts cash
+    // received, so this is named rather than quietly dropped.
+    final notYetReceived = records
+        .where((r) => inYear(r) && kindOf(r) == 'rent' && !c.isDone(r))
+        .fold<num>(0, (sum, r) => sum + c.amountOf(r));
     final categories = byCategory.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
 
@@ -174,6 +179,15 @@ class _ExtraPageState extends State<ExtraPage> {
                     }),
                     style: theme.textTheme.bodySmall,
                   ),
+                  if (notYetReceived > 0) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      s.t('taxExcluded', {
+                        'amount': formatAmount(notYetReceived, c.currency),
+                      }),
+                      style: theme.textTheme.bodySmall?.copyWith(color: p.accent),
+                    ),
+                  ],
                   const SizedBox(height: 14),
                   SizedBox(
                     height: 10,
