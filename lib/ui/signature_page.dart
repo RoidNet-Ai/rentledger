@@ -191,16 +191,31 @@ class _RentRollState extends State<SignaturePage> {
                 onPressed: () => setState(() => _year -= 1),
                 icon: const Icon(Icons.chevron_left),
               ),
-              Text('$_year', style: theme.textTheme.titleLarge),
+              // The year and the year's total share the row, and both give
+              // way: at 320 dp in Arabic the two together are wider than the
+              // screen and used to run 89 px past it.
+              Expanded(
+                child: Text(
+                  '$_year',
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  style: theme.textTheme.titleLarge,
+                ),
+              ),
               IconButton(
                 onPressed: () => setState(() => _year += 1),
                 icon: const Icon(Icons.chevron_right),
               ),
-              const Spacer(),
-              Figure(
-                value: formatAmount(yearTotal, c.currency),
-                label: s.t('yearTotal'),
-                size: 20,
+              const SizedBox(width: 4),
+              Flexible(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Figure(
+                    value: formatAmount(yearTotal, c.currency),
+                    label: s.t('yearTotal'),
+                    size: 20,
+                  ),
+                ),
               ),
             ],
           ),

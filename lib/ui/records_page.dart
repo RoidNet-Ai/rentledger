@@ -88,7 +88,7 @@ class _RecordsPageState extends State<RecordsPage> {
               children: [
                 PageHeader(
                   kicker: s.t('yourRecords'),
-                  title: c.spec.record.many(c.arabic),
+                  title: s.t('tabRecords'),
                   trailing: Pill(
                     text: s.tn('recordsCount', all.length),
                     tone: PillTone.quiet,
@@ -104,28 +104,28 @@ class _RecordsPageState extends State<RecordsPage> {
                 ),
                 const SizedBox(height: 12),
                 if (choiceField != null)
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      _FilterChip(
+                        label: s.t('filterAll'),
+                        selected: _filter == 'all',
+                        onTap: () => setState(() => _filter = 'all'),
+                      ),
+                      for (final option in choiceField.options)
                         _FilterChip(
-                          label: s.t('filterAll'),
-                          selected: _filter == 'all',
-                          onTap: () => setState(() => _filter = 'all'),
+                          label: option.label(c.arabic),
+                          selected: _filter == option.id,
+                          onTap: () => setState(() => _filter = option.id),
                         ),
-                        for (final option in choiceField.options)
-                          _FilterChip(
-                            label: option.label(c.arabic),
-                            selected: _filter == option.id,
-                            onTap: () => setState(() => _filter = option.id),
-                          ),
-                      ],
-                    ),
+                    ],
                   ),
                 const SizedBox(height: 14),
                 if (hasMoney)
                   SectionCard(
                     child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Expanded(
                           child: Figure(
@@ -133,13 +133,18 @@ class _RecordsPageState extends State<RecordsPage> {
                             label: s.t('total'),
                           ),
                         ),
-                        Expanded(
-                          child: Figure(
-                            value: '${filtered.length}',
-                            label: s.t('count'),
-                          ),
+                        Pill(
+                          text: s.tn('recordsCount', filtered.length),
+                          tone: PillTone.quiet,
                         ),
                       ],
+                    ),
+                  )
+                else
+                  SectionCard(
+                    child: Figure(
+                      value: '${filtered.length}',
+                      label: s.t('yourRecords'),
                     ),
                   ),
                 const SizedBox(height: 14),
@@ -147,8 +152,10 @@ class _RecordsPageState extends State<RecordsPage> {
                   SectionCard(
                     child: EmptyState(
                       title: all.isEmpty ? s.t('noRecordsTitle') : s.t('searchEmpty'),
-                      body: s.t('noRecordsBody'),
-                      icon: Icons.inbox_outlined,
+                      body: all.isEmpty
+                          ? s.t('noRecordsBody')
+                          : s.t('searchEmptyBody'),
+                      icon: all.isEmpty ? Icons.inbox_outlined : Icons.search_off,
                     ),
                   )
                 else
@@ -201,7 +208,7 @@ class _RecordsPageState extends State<RecordsPage> {
                               children: [
                                 Expanded(
                                   child: Text(
-                                    entry.key,
+                                    _groupLabel(c, entry.key),
                                     style: theme.textTheme.bodyLarge,
                                   ),
                                 ),
@@ -226,6 +233,16 @@ class _RecordsPageState extends State<RecordsPage> {
       ),
     ));
   }
+}
+
+/// The words for a group total's key. The totals are keyed by what is stored -
+/// an option id when the group is a choice - so this is the one place a key
+/// becomes something to read, and an id with no option falls back to "None"
+/// rather than printing itself.
+String _groupLabel(AppController c, String key) {
+  if (key.isEmpty) return c.strings.t('none');
+  final label = c.spec.choiceText(c.spec.record.groupField, key, c.arabic);
+  return label.isEmpty ? c.strings.t('none') : label;
 }
 
 class _FilterChip extends StatelessWidget {

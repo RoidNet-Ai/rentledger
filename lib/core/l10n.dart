@@ -11,6 +11,15 @@ class L {
     return d(value);
   }
 
+  /// The words for a key, or null when the table has no line for it. t()
+  /// answers with the key itself so a missing line is loud in a test; a caller
+  /// that built the key out of a stored value needs the quiet form, because
+  /// what it built from is an id and an id must never reach the screen.
+  String? find(String key) {
+    final value = _map[key] ?? baseStrings['en']![key];
+    return value == null ? null : d(value);
+  }
+
   /// A counted noun, in the form its count asks for. Arabic has four: one,
   /// two, three to ten, and eleven and up. A sentence written for one number is
   /// wrong for the next. The table carries the four forms as key.one, key.two,
@@ -53,6 +62,11 @@ String dueStateLabel(L s, DateTime due, DateTime now) {
 
 /// Wraps a value in Unicode isolates so a run in the other direction keeps its
 /// own order inside a sentence of the opposite direction.
+/// Wraps one run in FSI…PDI so its direction comes from the run itself, not
+/// from the paragraph around it. Any signed number, currency figure or percent
+/// built into a translated string goes through this: in an Arabic paragraph a
+/// leading "+" is a neutral character and lands at the right end, which is how
+/// petrecords' weight change came to read "10.3%+" on screen.
 String bidiIsolated(String text) {
   if (text.isEmpty) return text;
   return '\u2068$text\u2069';
@@ -152,6 +166,7 @@ const Map<String, Map<String, String>> baseStrings = {
     'itemsCount.few': '{n} items',
     'itemsCount.many': '{n} items',
     'tasksDone': '{done} of {total}',
+    'stepsDone': '{done} of {total} steps',
     'markAll': 'Mark all done',
     'resetProgress': 'Clear progress',
     'calculate': 'Calculate',
@@ -224,6 +239,7 @@ const Map<String, Map<String, String>> baseStrings = {
     'allTime': 'All time',
     'last30': 'Last 30 days',
     'searchEmpty': 'Nothing matches that search',
+    'searchEmptyBody': 'Try a shorter word, or clear the filters above.',
     'addFirst': 'Add the first one',
     'open': 'Open',
     'more': 'More',
@@ -302,6 +318,7 @@ const Map<String, Map<String, String>> baseStrings = {
     'itemsCount.few': '{n} عناصر',
     'itemsCount.many': '{n} عنصراً',
     'tasksDone': '{done} من {total}',
+    'stepsDone': '{done} من {total} خطوة',
     'markAll': 'تحديد الكل',
     'resetProgress': 'مسح التقدم',
     'calculate': 'احسب',
@@ -374,6 +391,7 @@ const Map<String, Map<String, String>> baseStrings = {
     'allTime': 'كل الوقت',
     'last30': 'آخر 30 يوم',
     'searchEmpty': 'لا شيء يطابق هذا البحث',
+    'searchEmptyBody': 'جرّب كلمة أقصر، أو امسح المرشحات أعلاه.',
     'addFirst': 'أضف الأول',
     'open': 'فتح',
     'more': 'المزيد',
