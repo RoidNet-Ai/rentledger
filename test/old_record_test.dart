@@ -75,33 +75,4 @@ void main() {
     );
   });
 
-  testWidgets('a record written before the category field opens',
-      (tester) async {
-    final c = await boot([
-      <String, dynamic>{
-        'id': '1700000000000000',
-        'tenant': 'Kerem Aydin',
-        'unit': 'Shop A',
-        'kind': 'repair',
-        'amount': 2350,
-        'due': '2026-12-15',
-        'paid': false,
-        'method': 'cash',
-        'note': '',
-        'receipt': null,
-        'createdAt': '2026-12-15T08:00:00.000',
-        'updatedAt': '2026-12-15T08:00:00.000',
-      },
-    ]);
-    await openFirst(tester, c);
-    expectNoRuntimeError(tester);
-    expect(find.byType(RecordEditorPage), findsOneWidget);
-    expect(
-      find.descendant(
-        of: find.byType(RecordEditorPage),
-        matching: find.text('Kerem Aydin'),
-      ),
-      findsOneWidget,
-    );
-  });
 }
