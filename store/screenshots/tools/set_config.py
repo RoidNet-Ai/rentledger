@@ -33,10 +33,25 @@ APPLE = [
     # more blank paper in the card than the screen has.
     ("tab_signature", (400, 400), "Five units, twelve months, one page",
                                  "خمس وحدات واثنا عشر شهراً في صفحة واحدة"),
+    # Cut in the white between the third and the fourth row of the list, not
+    # lower: this app draws the list under its own nav bar and also clips the
+    # last row inside the card, so every band below this one ships half a date
+    # line. The cut is the inter-row gap measured on each language's own
+    # capture (en 1598-1665, ar 1584-1674). This frame therefore ends inside the
+    # list card rather than in paper: the list card runs to the nav bar and there
+    # is no paper gap under it to end in. Named exception, this frame only.
+    # The Play canvas is shorter, so the same crop pushes the card past its
+    # bottom edge and the edge slices the last row's date line. Its own cut sits
+    # two rows higher, still inside the inter-row gap, and the card then ends
+    # with a strip of paper under it.
     ("tab_records",   (0, 0), "Every payment, written down the day it lands",
-                              "كل دفعة مسجّلة في يومها"),
+                              "كل دفعة مسجّلة في يومها",
+                              {"apple": (1632, 1630), "play": (1625, 1625)}),
+    # Cut in the paper above the fourth chapter card, which otherwise starts at
+    # the card's bottom edge with its title half under the nav bar. Arabic's
+    # band sits higher: its cards wrap to more lines.
     ("tab_library",   (0, 0), "The whole tenancy, one step at a time",
-                              "الإيجار كله، خطوة بخطوة"),
+                              "الإيجار كله، خطوة بخطوة", (1988, 1782)),
     # Not a filler tab: this is the export and backup card, the reason a landlord
     # can take the ledger somewhere else.
     # Bottom cut in the blank band above the unlock card: left whole, the page
