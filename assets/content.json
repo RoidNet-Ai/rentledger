@@ -12,7 +12,7 @@
      "titleEn": "Write the lease facts into the ledger",
      "titleAr": "سجّل حقائق العقد في الدفتر",
      "bodyEn": "Before the first payment, add the tenant, the unit, the monthly rent, the due day and the deposit. Every later record hangs off those facts, so getting them right once saves the argument later.",
-     "bodyAr": "قبل أول دفعة، أضف المستأجر والوحدة والإيجار الشهري ويوم الاستحقاق والتأمين. كل سجل لاحق يعتمد على هذه الحقائق، فإدخالها بدقة مرة واحدة يوفر الخلاف لاحقاً.",
+     "bodyAr": "قبل أول دفعة، أضف المستأجر والوحدة والإيجار الشهري ويوم الاستحقاق والوديعة. كل سجل لاحق يعتمد على هذه الحقائق، فإدخالها بدقة مرة واحدة يمنع الخلاف لاحقاً.",
      "tasks": [
       {
        "id": "s1t1",
@@ -27,7 +27,7 @@
       {
        "id": "s1t3",
        "en": "Record the deposit as its own entry",
-       "ar": "سجّل التأمين كقيد مستقل"
+       "ar": "سجّل الوديعة كقيد مستقل"
       }
      ]
     },
@@ -36,7 +36,7 @@
      "titleEn": "Photograph the flat before they move in",
      "titleAr": "صوّر الشقة قبل السكن",
      "bodyEn": "Dated photos of every room, the meter readings and anything already damaged are the only evidence that survives a disagreement about the deposit. Take them with the tenant present and keep them with the record.",
-     "bodyAr": "الصور المؤرخة لكل غرفة وقراءات العدادات وكل عيب موجود مسبقاً هي الدليل الوحيد الذي يصمد عند الخلاف على التأمين. خذها بحضور المستأجر واحفظها مع السجل.",
+     "bodyAr": "الصور المؤرخة لكل غرفة وقراءات العدادات وكل عيب موجود مسبقاً هي الدليل الوحيد الذي يصمد عند الخلاف على الوديعة. خذها بحضور المستأجر واحفظها مع السجل.",
      "tasks": [
       {
        "id": "s2t1",
@@ -221,21 +221,21 @@
   {
    "id": "deposit",
    "titleEn": "Deposit and move-out",
-   "titleAr": "التأمين والخروج",
+   "titleAr": "الوديعة والخروج",
    "subtitleEn": "Deductions survive only when they are written and photographed.",
    "subtitleAr": "الخصومات تصمد فقط عندما تكون مكتوبة ومصوّرة.",
    "items": [
     {
      "id": "d1",
      "titleEn": "Check the deposit rules where the flat is",
-     "titleAr": "تحقق من قواعد التأمين في بلد العقار",
+     "titleAr": "تحقق من قواعد الوديعة في بلد العقار",
      "bodyEn": "Many countries cap the deposit, require it to be held separately, or set a deadline for returning it. The rule is local, so read it once and note it in the app.",
-     "bodyAr": "كثير من الدول تحدد سقف التأمين أو تفرض حفظه منفصلاً أو تحدد مهلة لإعادته. القاعدة محلية، فاقرأها مرة ودوّنها في التطبيق.",
+     "bodyAr": "كثير من الدول تحدد سقف الوديعة أو تفرض حفظها منفصلة أو تحدد مهلة لإعادتها. القاعدة محلية، فاقرأها مرة ودوّنها في التطبيق.",
      "tasks": [
       {
        "id": "d1t1",
        "en": "Find the local deposit rule",
-       "ar": "ابحث عن قاعدة التأمين المحلية"
+       "ar": "ابحث عن قاعدة الوديعة المحلية"
       },
       {
        "id": "d1t2",
@@ -249,7 +249,7 @@
      "titleEn": "Separate wear and tear from damage",
      "titleAr": "افرق بين الاستهلاك والتلف",
      "bodyEn": "Faded paint after five years is wear. A hole in the door is damage. Charging for the first is the fastest way to lose a deposit dispute.",
-     "bodyAr": "الطلاء الباهت بعد خمس سنوات استهلاك. الثقب في الباب تلف. محاسبة المستأجر على الأول أسرع طريق لخسارة نزاع التأمين.",
+     "bodyAr": "الطلاء الباهت بعد خمس سنوات استهلاك. الثقب في الباب تلف. محاسبة المستأجر على الأول أسرع طريق لخسارة نزاع الوديعة.",
      "tasks": [
       {
        "id": "d2t1",
@@ -290,9 +290,9 @@
     {
      "id": "d4",
      "titleEn": "Use the deposit calculator, then write it out",
-     "titleAr": "استخدم حاسبة التأمين ثم اكتبها",
+     "titleAr": "استخدم حاسبة الوديعة ثم اكتبها",
      "bodyEn": "Deposit minus repairs minus unpaid rent is the number to return. Put the same arithmetic in a written statement so the tenant can check it line by line.",
-     "bodyAr": "التأمين ناقص الإصلاحات ناقص الإيجار غير المدفوع هو المبلغ المسترد. اكتب الحساب نفسه في كشف مكتوب ليتحقق منه المستأجر سطراً سطراً.",
+     "bodyAr": "الوديعة ناقص الإصلاحات ناقص الإيجار غير المدفوع تساوي المبلغ المسترد. اكتب الحساب نفسه في كشف مكتوب ليتحقق منه المستأجر سطراً سطراً.",
      "tasks": [
       {
        "id": "d4t1",
@@ -471,7 +471,7 @@
      "titleEn": "Know how long to keep records",
      "titleAr": "اعرف مدة حفظ السجلات",
      "bodyEn": "Most tax systems expect several years of records, and deposit disputes can surface later. Keep the files for the longest period that applies to you.",
-     "bodyAr": "معظم الأنظمة الضريبية تطلب حفظ السجلات عدة سنوات، ونزاعات التأمين قد تظهر متأخرة. احفظ الملفات لأطول مدة تنطبق عليك.",
+     "bodyAr": "معظم الأنظمة الضريبية تطلب حفظ السجلات عدة سنوات، ونزاعات الوديعة قد تظهر متأخرة. احفظ الملفات لأطول مدة تنطبق عليك.",
      "tasks": [
       {
        "id": "g3t1",
@@ -523,7 +523,7 @@
      "titleEn": "Close the year in ten minutes",
      "titleAr": "أغلق السنة في عشر دقائق",
      "bodyEn": "Four steps: mark the last rent payment of the year, add any missing expenses, check the deposit balance, then open the tax pack and export. Done in one sitting it is ten minutes; left until the deadline it is a weekend.",
-     "bodyAr": "أربع خطوات: علّم آخر دفعة إيجار في السنة، وأضف أي مصروف ناقص، وراجع رصيد التأمين، ثم افتح ملخص الضريبة وصدّره. في جلسة واحدة عشر دقائق؛ وإن تُركت إلى الموعد النهائي صارت نهاية أسبوع.",
+     "bodyAr": "أربع خطوات: علّم آخر دفعة إيجار في السنة، وأضف أي مصروف ناقص، وراجع رصيد الوديعة، ثم افتح ملخص الضريبة وصدّره. في جلسة واحدة عشر دقائق؛ وإن تُركت إلى الموعد النهائي صارت نهاية أسبوع.",
      "tasks": [
       {
        "id": "g6t1",
@@ -584,7 +584,7 @@
      "titleEn": "Build the evidence pack early",
      "titleAr": "جهّز ملف الأدلة مبكراً",
      "bodyEn": "Lease, deposit entry, payment history, photos and messages. If a dispute reaches a small claims process, that pack is the case.",
-     "bodyAr": "العقد وقيد التأمين وسجل الدفعات والصور والرسائل. إن وصل النزاع إلى محكمة صغيرة، فهذا الملف هو القضية.",
+     "bodyAr": "العقد وقيد الوديعة وسجل الدفعات والصور والرسائل. إن وصل النزاع إلى محكمة صغيرة، فهذا الملف هو القضية.",
      "tasks": [
       {
        "id": "w3t1",
@@ -695,14 +695,14 @@
     {
      "id": "t4",
      "titleEn": "The deposit return statement",
-     "titleAr": "كشف إعادة التأمين",
+     "titleAr": "كشف إعادة الوديعة",
      "bodyEn": "Deposit held, each deduction with its reason and its receipt, the total deducted, and the amount returned with the date and the transfer reference.",
-     "bodyAr": "التأمين المحتفظ به، وكل خصم بسببه وإيصاله، وإجمالي المخصوم، والمبلغ المعاد بتاريخه ومرجع الحوالة.",
+     "bodyAr": "الوديعة المحتفظ بها، وكل خصم بسببه وإيصاله، وإجمالي المخصوم، والمبلغ المعاد بتاريخه ومرجع الحوالة.",
      "tasks": [
       {
        "id": "t4-1",
        "en": "Use the deposit calculator",
-       "ar": "استخدم حاسبة التأمين"
+       "ar": "استخدم حاسبة الوديعة"
       },
       {
        "id": "t4-2",
@@ -723,14 +723,14 @@
     {
      "id": "c1",
      "titleEn": "Deposit rules",
-     "titleAr": "قواعد التأمين",
+     "titleAr": "قواعد الوديعة",
      "bodyEn": "Whether the deposit is capped, whether it must be held in a separate account, and how many days you have to return it. Usually set by a tenancy act or a housing ministry page.",
-     "bodyAr": "هل التأمين مسقوف، وهل يجب حفظه في حساب منفصل، وكم يوماً لديك لإعادته. عادةً يحددها قانون الإيجار أو صفحة وزارة الإسكان.",
+     "bodyAr": "هل الوديعة مسقوفة، وهل يجب حفظها في حساب منفصل، وكم يوماً لديك لإعادتها. عادةً يحددها قانون الإيجار أو صفحة وزارة الإسكان.",
      "tasks": [
       {
        "id": "c1-1",
        "en": "Find the deposit rule",
-       "ar": "ابحث عن قاعدة التأمين"
+       "ar": "ابحث عن قاعدة الوديعة"
       },
       {
        "id": "c1-2",
@@ -896,14 +896,14 @@
     {
      "id": "x6",
      "titleEn": "A deposit is never income",
-     "titleAr": "التأمين ليس إيراداً أبداً",
+     "titleAr": "الوديعة ليست إيراداً أبداً",
      "bodyEn": "Money held for a tenant is theirs until it is spent on their damage, and only the part you keep becomes income, in the year you keep it. The tax pack shows deposits held separately for this reason; do not let a deposit inflate the year's rent.",
-     "bodyAr": "المال المحتفظ به للمستأجر ملكه حتى يُصرف على أضراره، والجزء الذي تحتفظ به فقط يصبح إيراداً في سنة احتفاظك به. لذلك يُظهر ملخص الضريبة التأمينات منفصلة؛ لا تدع تأميناً يضخّم إيجار السنة.",
+     "bodyAr": "المال المحتفظ به للمستأجر ملكه حتى يُصرف على أضراره، والجزء الذي تحتفظ به فقط يصبح إيراداً في سنة احتفاظك به. لذلك يُظهر ملخص الضريبة التأمينات منفصلة؛ لا تدع وديعة تضخّم إيجار السنة.",
      "tasks": [
       {
        "id": "x6t1",
        "en": "Record each deposit as its own entry",
-       "ar": "سجّل كل تأمين كقيد مستقل"
+       "ar": "سجّل كل وديعة كقيد مستقل"
       },
       {
        "id": "x6t2",
@@ -917,7 +917,7 @@
      "titleEn": "Hand over one page, not a folder",
      "titleAr": "سلّم صفحة واحدة لا ملفاً",
      "bodyEn": "An accountant does not want the app, they want the year: rent received, each expense category, interest apart, deposit movement. Open the tax pack, pick the year, export it as a PDF, and send that file. Keep the full export beside it in case a line is questioned.",
-     "bodyAr": "المحاسب لا يريد التطبيق بل يريد السنة: الإيجار المستلم، وكل فئة مصروف، والفائدة منفصلة، وحركة التأمينات. افتح ملخص الضريبة واختر السنة وصدّرها PDF وأرسل الملف. واحفظ التصدير الكامل بجانبه إن سُئل عن بند.",
+     "bodyAr": "المحاسب لا يريد التطبيق بل يريد السنة: الإيجار المستلم، وكل فئة مصروف، والفائدة منفصلة، وحركة الودائع. افتح ملخص الضريبة واختر السنة وصدّرها PDF وأرسل الملف. واحفظ التصدير الكامل بجانبه إن سُئل عن بند.",
      "tasks": [
       {
        "id": "x7t1",
@@ -945,7 +945,7 @@
      "titleEn": "Split repairs from improvements",
      "titleAr": "افصل الإصلاح عن التحسين",
      "bodyEn": "A repair keeps the flat working: a new washer, a re-grouted bathroom, a broken lock. An improvement makes it worth more: a new kitchen, an extension, a second bathroom. They are treated differently at tax time, so record which one it was at the moment you pay, not a year later when the invoice is buried.",
-     "bodyAr": "الإصلاح يحفظ الشقة صالحة: حشوة صنبور جديدة، أو إعادة ترويب الحمام، أو قفل مكسور. التحسين يرفع قيمتها: مطبخ جديد أو توسعة أو حمام ثانٍ. معاملتهما الضريبية مختلفة، فسجّل نوع المصروف عند الدفع لا بعد سنة حين تضيع الفاتورة.",
+     "bodyAr": "الإصلاح يحفظ الشقة صالحة: غسالة جديدة، أو إعادة ترويب الحمام، أو قفل مكسور. التحسين يرفع قيمتها: مطبخ جديد أو توسعة أو حمام ثانٍ. معاملتهما الضريبية مختلفة، فسجّل نوع المصروف عند الدفع لا بعد سنة حين تضيع الفاتورة.",
      "tasks": [
       {
        "id": "e1t1",
@@ -964,7 +964,7 @@
      "titleEn": "Insurance is a cost, not a surprise",
      "titleAr": "التأمين تكلفة وليس مفاجأة",
      "bodyEn": "Buildings cover, landlord liability and rent guarantee are three separate things and each has its own premium. Record them under insurance, once a year, with the policy number in the note. When a claim happens you want the premium history in the same place as the tenancy it covers.",
-     "bodyAr": "تأمين المبنى ومسؤولية المالك وضمان الإيجار ثلاثة أشياء منفصلة ولكل منها قسطه. سجّلها تحت التأمين مرة في السنة مع رقم الوثيقة في الملاحظة. وعند وقوع مطالبة تريد سجل الأقساط في المكان نفسه الذي فيه سجل الإيجار.",
+     "bodyAr": "تأمين المبنى ومسؤولية المالك وضمان الإيجار ثلاثة أشياء منفصلة ولكل منها قسطه. سجّلها تحت التأمين مرة في السنة مع رقم البوليصة في الملاحظة. وعند وقوع مطالبة تريد سجل الأقساط في المكان نفسه الذي فيه سجل الإيجار.",
      "tasks": [
       {
        "id": "e2t1",

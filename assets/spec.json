@@ -4,7 +4,7 @@
  "nameEn": "Rent Ledger: Landlord Records",
  "nameAr": "دفتر الإيجار: سجلات المالك",
  "taglineEn": "Rent, deposits and expenses for small landlords",
- "taglineAr": "الإيجار والتأمينات والمصروفات لمالك العقارات الصغير",
+ "taglineAr": "الإيجار والودائع والمصروفات لمالك العقارات الصغير",
  "descriptionEn": "A rent ledger for landlords with one to ten units: payments, deposits, repairs and a statement per unit. Offline, no account, Arabic and English.",
  "readmeEn": "Records rent payments, deposits, repairs and fees per unit, with a due date on each one, a monthly total, a per-unit total, and a PDF or CSV you can hand to an accountant. Built for the landlord with a handful of flats, not for a property company: no tenant screening, no bank connection, no monthly fee.",
  "motif": "ledger",
@@ -218,14 +218,14 @@
   {
    "id": "deposit",
    "titleEn": "Deposit to return",
-   "titleAr": "التأمين المسترد",
+   "titleAr": "الوديعة المستردة",
    "bodyEn": "The deposit minus repairs and unpaid rent. Enter the deductions as positive numbers.",
-   "bodyAr": "التأمين ناقص الإصلاحات والإيجار غير المدفوع. أدخل الخصومات كأرقام موجبة.",
+   "bodyAr": "الوديعة ناقص الإصلاحات والإيجار غير المدفوع. أدخل الخصومات كأرقام موجبة.",
    "inputs": [
     {
      "id": "deposit",
      "labelEn": "Deposit held",
-     "labelAr": "التأمين المحتفظ به",
+     "labelAr": "الوديعة المحتفظ بها",
      "type": "number"
     },
     {
@@ -334,7 +334,7 @@
   },
   "ar": {
    "intro1Title": "كل دفعة في دفتر واحد",
-   "intro1Body": "الإيجار والتأمينات والإصلاحات والرسوم لكل وحدة، مع تاريخ استحقاق وإيصال.",
+   "intro1Body": "الإيجار والودائع والإصلاحات والرسوم لكل وحدة، مع تاريخ استحقاق وإيصال.",
    "intro2Title": "اعرف من عليه ماذا",
    "intro2Body": "الدفعات المتأخرة وإجمالي الشهر وإجمالي كل وحدة، تُحسب وأنت تضيف السجلات.",
    "intro3Title": "كشف جاهز للتسليم",
@@ -367,7 +367,7 @@
    "splitEach": "حصة كل واحد",
 
    "taxTitle": "ملخص الضريبة",
-   "taxBody": "إيجار سنة كاملة، ومصروفات مصنفة، والتأمينات محتفظ بها على حدة. يُبنى من السجلات التي تكتبها.",
+   "taxBody": "إيجار سنة كاملة، ومصروفات مصنفة، والودائع محتفظ بها على حدة. يُبنى من السجلات التي تكتبها.",
    "taxIncome": "إيجار مستلم",
    "taxExpenses": "مصروفات",
    "taxNet": "الصافي",
@@ -376,7 +376,7 @@
    "taxCategories": "فئات",
    "taxWhere": "أين ذهب المال",
    "taxNoExpenses": "لا مصروفات مسجلة لهذه السنة بعد.",
-   "taxDeposit": "تأمينات محتفظ بها",
+   "taxDeposit": "ودائع محتفظ بها",
    "taxDepositNote": "محتفظ بها للمستأجرين، لا تُحسب إيراداً ولا تدخل في الصافي.",
    "taxExport": "صدّر هذه السنة (PDF)",
    "taxExportCsv": "صدّر كجدول",
@@ -459,11 +459,11 @@
   "titleEn": "Rent Ledger: Landlord Records",
   "titleAr": "دفتر الإيجار: سجلات المالك",
   "subtitleEn": "Rent, deposits and statements",
-  "subtitleAr": "إيجار وتأمينات وكشوف",
+  "subtitleAr": "إيجار وودائع وكشوف",
   "shortEn": "Rent, deposits and repairs, with a statement for every unit.",
-  "shortAr": "الإيجار والتأمينات والإصلاحات وكشف حساب لكل وحدة.",
+  "shortAr": "الإيجار والودائع والإصلاحات وكشف حساب لكل وحدة.",
   "keywordsEn": "rent,landlord,tenant,deposit,lease,property,statement,receipts,repairs,offline",
-  "keywordsAr": "إيجار,مالك,مستأجر,تأمين,عقار,كشف,إيصالات,صيانة,دون,إنترنت",
+  "keywordsAr": "إيجار,مالك,مستأجر,وديعة,تأمين,عقار,كشف,إيصالات,صيانة,بدون إنترنت",
   "bodyEn": [
    "A rent ledger for a landlord with one to ten units: the rent that came in, the deposit held, the repairs paid, and a statement per unit you can hand over when a tenant asks.",
    "Record a payment once with its due date, the method and a photo of the receipt. A partial payment stays partial and the screen says what is still owed, so a month is never quietly marked paid because most of it arrived. Deposits are tracked in and out, with the deduction and its reason kept beside the return, which is the part that gets argued about a year later.",
@@ -472,7 +472,7 @@
    "Offline, no account, English and Arabic. It holds ten records as it stands; the one-time Pro unlock removes the ads and lifts that limit."
   ],
   "bodyAr": [
-   "دفتر إيجار لمالك من وحدة إلى عشر وحدات: الإيجار الذي دخل، والتأمين المحتفظ به، والإصلاحات المدفوعة، وكشف حساب لكل وحدة تعرضه عندما يسأل المستأجر.",
+   "دفتر إيجار لمالك من وحدة إلى عشر وحدات: الإيجار الذي دخل، والوديعة المحتفظ بها، والإصلاحات المدفوعة، وكشف حساب لكل وحدة تعرضه عندما يسأل المستأجر.",
    "سجّل الدفعة مرة واحدة بتاريخ استحقاقها وطريقة الدفع وصورة الإيصال. والدفعة الجزئية تبقى جزئية، وتعرض الشاشة ما بقي منها، فلا يُعلَّم شهر مدفوعاً لمجرد وصول معظمه. ويُتابَع التأمين دخولاً وخروجاً، مع الخصم وسببه بجانب المبلغ المعاد، وهي المسألة التي تُنازَع بعد سنة.",
    "تُسجَّل الإصلاحات بالفئة والوحدة، فيجيب العام عن السؤال الوحيد المهم عند الضريبة: كم كلّفتني هذه الشقة فعلاً.",
    "ثلاث حاسبات تغطي ما يحسبه المالك بيده: غرامة التأخير بالنسبة التي ينص عليها العقد، وإعادة التأمين بعد الخصومات، والعائد على الوحدة مقابل ما كلّفته.",
@@ -484,7 +484,7 @@
    "No accounting package: no VAT return, no payroll, no multi-property company books."
   ]
  },
- "descriptionAr": "دفتر إيجار لمالك من وحدة إلى عشر وحدات: الإيجار والتأمين والإصلاحات وكشف حساب لكل وحدة. يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية.",
+ "descriptionAr": "دفتر إيجار لمالك من وحدة إلى عشر وحدات: الإيجار والودائع والإصلاحات وكشف حساب لكل وحدة. يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية.",
  "exampleI18n": {
   "en": [
    {
