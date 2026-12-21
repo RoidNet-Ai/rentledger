@@ -15,7 +15,12 @@ val admobAppId: String =
         ?: (project.findProperty("ADMOB_APP_ID_ANDROID") as String?))
         ?.trim()
         ?.takeIf { it.startsWith("ca-app-pub-") }
-        ?: ""
+        // An empty com.google.android.gms.ads.APPLICATION_ID is not "ads off":
+        // the SDK's init provider throws "Missing application ID" and the app
+        // dies at launch. Google's own test app id keeps the provider happy;
+        // AdConfig still refuses to serve an ad while the publisher is the
+        // test one, so a build without a real id shows no ads at all.
+        ?: "ca-app-pub-3940256099942544~3347511713"
 
 if (admobAppId.isEmpty()) {
     val admobMessage = listOf(

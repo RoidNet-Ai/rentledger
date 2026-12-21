@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/crash_log.dart';
 import 'core/theme.dart';
 import 'data/store.dart';
 import 'ui/extra_page.dart';
@@ -31,9 +32,17 @@ class AppScope extends InheritedNotifier<AppController> {
 }
 
 class RoidApp extends StatefulWidget {
-  const RoidApp({super.key, required this.controller, this.showIntro = false});
+  const RoidApp({
+    super.key,
+    required this.controller,
+    this.showIntro = false,
+    this.crashReport,
+  });
   final AppController controller;
   final bool showIntro;
+
+  /// What killed the last run, shown once on launch. Null in a normal run.
+  final String? crashReport;
 
   @override
   State<RoidApp> createState() => _RoidAppState();
@@ -42,6 +51,7 @@ class RoidApp extends StatefulWidget {
 class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
   bool _resumed = true;
   late bool _intro = widget.showIntro;
+  bool _crashSeen = false;
 
   @override
   void initState() {
@@ -86,6 +96,13 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
               // figures can be reached without the marker on it.
               builder: (context, child) {
                 final c = AppScope.of(context);
+                final report = widget.crashReport;
+                if (report != null && !_crashSeen) {
+                  return CrashReportPage(
+                    text: report,
+                    onContinue: () => setState(() => _crashSeen = true),
+                  );
+                }
                 return ColoredBox(
                   color: Theme.of(context).scaffoldBackgroundColor,
                   child: Column(
