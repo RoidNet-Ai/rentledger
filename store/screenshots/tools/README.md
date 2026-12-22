@@ -62,8 +62,10 @@ Current App Store set (four frames; Play carries the same four at 1080x1920):
 | 03 | tab_library | The whole tenancy, one step at a time |
 | 04 | tab_settings | Your ledger leaves as a file you own |
 
-`search.png` and `feature.png` are built from the home capture into
-`app-store/<lang>/`, beside the frames they ship with.
+`graphics/<lang>/feature.png` is the 1024x500 feature graphic, built from the
+home capture into its own slot. It is the only file that slot holds: the schema
+in `roidnet-workflows/checks/store-tree-schema.md` keeps the search graphic out
+of the store set, and the frames are what the search results show.
 
 ## Rules the set follows
 

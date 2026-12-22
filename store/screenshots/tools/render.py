@@ -111,14 +111,20 @@ def graphics(lang, out_dir):
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     promise = cfg.FEATURE["promise_en"] if lang == "en" else cfg.FEATURE["promise_ar"]
     nsize = 27 if len(name) < 30 else 24
-    size = 46 if len(promise) < 34 else (40 if len(promise) < 46 else 35)
+    # A promise may carry its own line break, and then the size has to be chosen for
+    # the longest line the block actually draws - not for the length of the whole
+    # string, which is a line that never appears on the canvas. The <br> in the
+    # markup below is what draws the break.
+    lines = promise.split("\n")
+    longest = max(len(l) for l in lines)
+    size = 46 if longest < 30 else (40 if longest < 40 else 35)
     html = """<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8">
 <style>%s
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1024px;height:500px;overflow:hidden;font-family:%s}
 .g{position:relative;width:1024px;height:500px;overflow:hidden;
   background:linear-gradient(135deg,%s 0%%,%s 72%%,%s 100%%);color:#fff}
-.txt{position:absolute;inset-inline-start:64px;top:0;bottom:0;width:560px;
+.txt{position:absolute;inset-inline-start:64px;top:0;bottom:0;width:620px;
   display:flex;flex-direction:column;justify-content:center}
 .kicker{display:flex;align-items:center;gap:14px;margin-bottom:20px}
 .icon{width:46px;height:46px;border-radius:15px;background:rgba(255,255,255,.18);
@@ -136,15 +142,14 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
         lang, "rtl" if rtl else "ltr", fonts_css(rtl), fam,
         p.primary, p.deep, darken(p.deep, 0.22),
         nsize, size, p.paper,
-        icon(MOTIFS.get(cfg.APP["motif"], "list"), 26, "#fff"), name, promise, src)
+        icon(MOTIFS.get(cfg.APP["motif"], "list"), 26, "#fff"), name,
+        promise.replace("\n", "<br>"), src)
     shot(html, os.path.join(out_dir, lang, "feature.png"), (1024, 500))
 
-    claim = cfg.SEARCH["claim_en"] if lang == "en" else cfg.SEARCH["claim_ar"]
-    inner = "<div style='line-height:0'><img src='file://%s' style='display:block;width:396px'></div>" % src
-    html = canvas2.canvas_html(p, lang, name, claim, "", inner, motif=cfg.APP["motif"],
-                               phone_top=cfg.SEARCH["phone_top"],
-                               headline_size=cfg.SEARCH["headline_size"])
-    shot(html, os.path.join(out_dir, lang, "search.png"), (1290, 2796))
+    # No search graphic. A 1290x2796 image in the screenshot folder is a phone
+    # frame beside the numbered frames, and a store uploader takes the folder as
+    # the listing: the folder holds numbered frames and the feature graphic sits
+    # in graphics/<locale>/. roidnet-workflows/checks/store-tree-schema.md.
 
 
 def main():
@@ -174,12 +179,12 @@ def main():
                       profile="play")
                 made += 1
         if not args.skip_graphics and args.profile in ("apple", "play", "both"):
-            # search and feature belong beside the frames they ship with:
-            # app-store/<lang>/search.png and feature.png is where the committed
-            # set keeps them, and a second copy under graphics/ is two sources of
-            # truth for one asset.
-            graphics(lang, os.path.join(args.out, "app-store"))
-            made += 2
+            # The feature graphic has its own slot in the tree, graphics/<locale>/,
+            # and that slot takes exactly the 1024x500 feature graphic. Beside the
+            # frames it is a second copy of one asset, and the folder it sits in is
+            # what gets uploaded.
+            graphics(lang, os.path.join(args.out, "graphics"))
+            made += 1
     print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
 
     # A render is not done until the frames are known to be free of the

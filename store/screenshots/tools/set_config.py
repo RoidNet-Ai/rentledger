@@ -57,22 +57,27 @@ APPLE = [
     ("tab_records",   (0, 0), "Every payment, written down the day it lands",
                               "كل دفعة مسجّلة في يومها",
                               {"apple": (1632, 1630), "play": (1625, 1625)}),
-    # Cut in the paper above the fourth chapter card, which otherwise starts at
-    # the card's bottom edge with its title half under the nav bar. Arabic's
-    # band sits higher: its cards wrap to more lines.
+    # Cut in the paper between the third and the fourth chapter card. Measured on
+    # each language's own capture: the page-paper band between those two cards is
+    # en 1887-1928 and ar 1680-1721, and the cut sits inside it. The number this
+    # replaces, 1988/1782, was sixty to eighty rows lower and landed inside the
+    # fourth card, so the frame shipped its blank top edge sliced by the card's
+    # own bottom. Arabic's band sits higher: its cards wrap to more lines.
     ("tab_library",   (0, 0), "The whole tenancy, one step at a time",
-                              "الإيجار كله، خطوة بخطوة", (1988, 1782)),
+                              "الإيجار كله، خطوة بخطوة", (1907, 1700)),
     # Not a filler tab: this is the export and backup card, the reason a landlord
     # can take the ledger somewhere else.
-    # Bottom cut in the blank band above the unlock card: left whole, the page
-    # runs that card's heading under the tab bar and the frame ships a clipped
-    # heading. The export and backup card is the story here and it stays whole.
-    # The Play canvas is shorter, so it stops earlier on the same screen: there
-    # the card edge lands mid-button and ships half of "Save a backup". Its own
-    # cut ends each language in the blank band above that button instead.
+    # Bottom cut in the paper between the Your-data card and the unlock card:
+    # measured on each language's capture at en 1842-1883 and ar 1674-1715, and
+    # the cut sits inside it. The number this replaces, 1930/1760, landed inside
+    # the unlock card and shipped its blank top sliced. Left whole, the page runs
+    # that card's heading under the tab bar instead. The export and backup card is
+    # the story here and it stays whole.
+    # The play values written here are not read: the play profile walks PLAY
+    # below, which carries its own settings line. Only the "apple" key is used.
     ("tab_settings",  (0, 0), "Your ledger leaves as a file you own",
                               "دفترك يخرج ملفاً تملكه",
-                              {"apple": (1930, 1760), "play": (1530, 1560)}),
+                              {"apple": (1862, 1694), "play": (1530, 1560)}),
 ]
 
 # Play has a shorter canvas, and on this app the play card fills it: the frame's
@@ -83,22 +88,17 @@ APPLE = [
 # en 1845-1880 / ar 1677-1712).
 PLAY = APPLE[:2] + [
     ("tab_library",  (0, 0), "The whole tenancy, one step at a time",
-                             "الإيجار كله، خطوة بخطوة", {"apple": (1988, 1782), "play": (1400, 1265)}),
+                             "الإيجار كله، خطوة بخطوة", {"apple": (1907, 1700), "play": (1400, 1265)}),
     ("tab_settings", (0, 0), "Your ledger leaves as a file you own",
-                             "دفترك يخرج ملفاً تملكه", {"apple": (1930, 1760), "play": (1862, 960)}),
+                             "دفترك يخرج ملفاً تملكه", {"apple": (1862, 1694), "play": (1862, 1694)}),
 ] + APPLE[4:5]
-
-SEARCH = {
-    "capture": "home",
-    "claim_en": "The rent roll, the money and the paperwork in one place",
-    "claim_ar": "سجل الإيجار والمال والأوراق في مكان واحد",
-    "phone_top": 1080,
-    "headline_size": 124,
-}
 
 FEATURE = {
     "capture": "home",
-    "promise_en": "Rent, deposits, repairs and what the year made, in one ledger",
+    # The break is deliberate: without it the block wraps to three lines and the
+    # third one is the word "ledger" alone. Broken here, the two lines end on the
+    # two halves of the promise.
+    "promise_en": "Rent, deposits, repairs\nand what the year made,\nin one ledger",
     "promise_ar": "الإيجار والتأمينات والإصلاحات ونتيجة السنة في دفتر واحد",
 }
 
@@ -111,7 +111,9 @@ FEATURE = {
 #                  laid out inside a fixed 1080x1920 page, so a crop taller than
 #                  the space left under the card top is cut by the page edge, not
 #                  by the crop, and the last row ships sliced.
-#   play settings  en 1862 / ar 960. English keeps Export CSV/PDF and Save a
-#                  backup whole and ends inside the Your-data card; Arabic's card
-#                  top sits lower, so it ends in the paper gap above the currency
-#                  row. Both checked on the rendered frame.
+#   play settings  en 1862 / ar 1694. Both keep the Your-data card's export and
+#                  backup buttons whole and end inside that card, with the play
+#                  page edge slicing its bottom padding. The number this replaces
+#                  for Arabic, 960, stopped above the Your-data card entirely: the
+#                  frame showed language and currency under a caption promising
+#                  the ledger leaves as a file. Checked on both rendered frames.
