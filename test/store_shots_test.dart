@@ -177,15 +177,30 @@ final _extraRecordsAr = <Map<String, Object?>>[
       },
 ];
 
+/// Which capture pass this run is: `captures` (Apple) or `captures_play`.
+/// Play is shot at its own viewport so a Play frame shows the layout the app
+/// draws on a 9:16 phone, not a 6.7-inch layout squeezed into that window.
+const _captureSubdir =
+    String.fromEnvironment('CAPTURE_SUBDIR', defaultValue: 'captures');
+const _shotSize = String.fromEnvironment('SHOT_SIZE', defaultValue: '');
+
 /// Where the frames go, found from wherever the test runner starts: the first
 /// ancestor that holds a store/ directory. Keeps the captures out of test/.
 String captureDir() {
   var d = Directory.current;
   for (var i = 0; i < 4; i++) {
-    if (Directory('${d.path}/store').existsSync()) return '${d.path}/store/captures';
+    if (Directory('${d.path}/store').existsSync()) return '${d.path}/store/$_captureSubdir';
     d = d.parent;
   }
-  return 'store/captures';
+  return 'store/$_captureSubdir';
+}
+
+/// The physical size for this pass: the documented default, or SHOT_SIZE
+/// as `WxH` for the Play pass.
+Size _physicalSize() {
+  if (_shotSize.isEmpty) return const Size(1170, 2220);
+  final parts = _shotSize.split('x');
+  return Size(double.parse(parts[0]), double.parse(parts[1]));
 }
 
 Future<void> _loadFonts() async {
@@ -255,7 +270,7 @@ void main() {
     // 390x740 logical: a real phone screen, so a capture is one screenful and
     // the frame's card is exactly that screen. At 966 the pages ended in blank
     // paper above the tab bar and the card showed the gap.
-    tester.view.physicalSize = const Size(1170, 2220);
+    tester.view.physicalSize = _physicalSize();
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);

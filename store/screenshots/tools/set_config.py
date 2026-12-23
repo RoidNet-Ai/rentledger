@@ -30,7 +30,11 @@ APP = {
     # Captures live here, not in test/goldens: they are store art, not
     # regression goldens.
     "captures_dir": "store/captures",
-    "captures_commit": "abcbfcf2db1c34ceb434a697321b7ef0a2354ab9",
+    # Play is its own capture pass at 1080x1920, so its frames show the
+    # layout the app draws on a 9:16 phone instead of an Apple capture
+    # squeezed into that window.
+    "captures_dir_play": "store/captures_play",
+    "captures_commit": "580ff4f",
 }
 
 # capture, offset, caption en, caption ar

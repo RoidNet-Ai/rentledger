@@ -49,9 +49,15 @@ def pal():
     return Pal(p["primary"], p["paper"], p["accent"], ink=p["ink"])
 
 
-def capture_path(name, lang):
-    """Where the store captures live: the app's own captures dir, never test/goldens."""
-    d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
+def capture_path(name, lang, profile="apple"):
+    """Where the store captures live: the app's own captures dir, never test/goldens.
+
+    Play has its own pass (`captures_dir_play`) because a Play frame must show
+    the app laid out for a 9:16 phone; falling back to the Apple captures puts a
+    6.7-inch layout in that window.
+    """
+    key = "captures_dir_play" if profile == "play" and cfg.APP.get("captures_dir_play") else "captures_dir"
+    d = cfg.APP.get(key) or os.path.join("test", "goldens")
     return os.path.join(ROOT, d, name + ("_ar" if lang == "ar" else "") + ".png")
 
 
@@ -67,7 +73,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
         bottom = bottom.get(profile)
     if isinstance(bottom, (tuple, list)):
         bottom = bottom[0] if lang == "en" else bottom[1]
-    src = capture_path(capture, lang)
+    src = capture_path(capture, lang, profile)
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
     # offset is a row in the capture itself, cropped with PIL before the card is
