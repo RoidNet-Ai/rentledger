@@ -9,7 +9,7 @@
  "readmeEn": "Records rent payments, deposits, repairs and fees per unit, with a due date on each one, a monthly total, a per-unit total, and a PDF or CSV you can hand to an accountant. Built for the landlord with a handful of flats, not for a property company: no tenant screening, no bank connection, no monthly fee.",
  "motif": "ledger",
  "homeVariant": "hero",
- "defaultCurrency": "USD",
+ "defaultCurrency": "TRY",
  "freeLimit": 10,
  "private": true,
  "palette": {
