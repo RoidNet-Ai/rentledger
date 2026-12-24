@@ -207,6 +207,49 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
     # in graphics/<locale>/. roidnet-workflows/checks/store-tree-schema.md.
 
 
+FILL_ROWS = []
+
+
+def fill_pct(path):
+    """Share of the frame's height its art reaches, measured per row.
+
+    The background is taken from each row's own edge pixels, not from one colour
+    sampled at the frame's border: this app's canvas is a gradient from
+    (14,89,73) to (8,47,39), and a single sampled colour made every English Play
+    frame read 100.0 - the reading that means the art ran off the bottom edge.
+    """
+    from collections import Counter
+    from PIL import Image
+    TOL, MARGIN = 24, 0.06
+    with Image.open(path) as im:
+        im = im.convert("RGB")
+        w, h = im.size
+        px = im.load()
+        margin = max(2, int(w * MARGIN))
+        step = max(1, (w - 2 * margin) // 240)
+        xs = list(range(margin, w - margin, step))
+        need = max(2, int(len(xs) * 0.02))
+        last = 0
+        for y in range(h):
+            c = Counter()
+            for x in range(margin):
+                c[px[x, y]] += 1
+                c[px[w - 1 - x, y]] += 1
+            paper = c.most_common(1)[0][0] if c else None
+            if paper is None:
+                continue
+            ink = 0
+            for x in xs:
+                q = px[x, y]
+                if (abs(q[0] - paper[0]) > TOL or abs(q[1] - paper[1]) > TOL
+                        or abs(q[2] - paper[2]) > TOL):
+                    ink += 1
+                    if ink > need:
+                        break
+            if ink > need:
+                last = y
+        return 100.0 * (last + 1) / h
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo")
@@ -240,6 +283,20 @@ def main():
             # what gets uploaded.
             graphics(lang, os.path.join(args.out, "graphics"))
             made += 1
+    # The fill table, one row per frame, written by the pass that measured it.
+    for dirpath, _dirs, names in sorted(os.walk(args.out)):
+        if "graphics" in dirpath:
+            continue
+        for n in sorted(names):
+            if n.lower().endswith(".png"):
+                q = os.path.join(dirpath, n)
+                FILL_ROWS.append((os.path.relpath(q, args.out), fill_pct(q)))
+    print("")
+    print("fill table - one row per frame, measured on the composed png")
+    print("  frame                          fill")
+    for rel, pct in sorted(FILL_ROWS):
+        print("  %-30s %5.1f" % (rel, pct))
+
     print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
 
     # A render is not done until the frames are known to be free of the

@@ -14,8 +14,14 @@ PROFILES = {
                   phone_scale=2.9242, dot_radius=20, screen_min=700, floor=1700, radius=66, cap_lo=660, cap_hi=1120),
     "play": dict(W=1080, H=1920, brand_top=74, brand_size=26, dot=48, icon=26, inset=70,
                  head_top=170, steps=(84, 74, 68, 62), sub=33, sub_small=29, sub_w=817,
-                 sub_gap=56, head_gap=77, phone_inset=48, phone_w=790,
-                 phone_scale=790/396.0, dot_radius=14, screen_min=440, floor=980, radius=46, cap_lo=540, cap_hi=800),
+    # THE FIT: a Play capture is 1080x1920 drawn at 396 CSS px wide, so it is
+    # 704 CSS px tall. The canvas is 1920 and the phone starts at phone_top 540,
+    # leaving 1380 px before the card runs off the edge. 1380/704 = 1.960, and
+    # 754/396 = 1.903 puts the card at 1341 px ending at 1881 - 39 px of paper
+    # below a whole screen. At 790 the card was 1404 px and ended at 1944, so the
+    # canvas cut the app's last 24 rows on every Play frame.
+                 sub_gap=56, head_gap=77, phone_inset=48, phone_w=754,
+                 phone_scale=754/396.0, dot_radius=14, screen_min=440, floor=980, radius=46, cap_lo=540, cap_hi=800),
 }
 
 
