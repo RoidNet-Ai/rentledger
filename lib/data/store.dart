@@ -9,6 +9,7 @@ import '../core/seed_example.dart';
 
 import '../core/l10n.dart';
 import 'spec.dart';
+import 'region_currency.dart';
 
 const Map<String, String> currencySymbols = {
   'USD': r'$',
@@ -178,7 +179,11 @@ class AppController extends ChangeNotifier {
       prefs,
     );
     controller.language = prefs.getString('language') ?? 'system';
-    controller.currency = prefs.getString('currency') ?? controller.spec.defaultCurrency;
+    // The reader's own region picks the money, not a constant: a lira reader
+    // and a Cairo reader open the same app and see their own currency. TRY is
+    // the fallback, and the reason is in region_currency.dart.
+    controller.currency =
+        prefs.getString('currency') ?? currencyForRegion();
     controller.records = controller._decodeRecords(prefs.getString('records'));
     // The seed speaks the same language the screen does: resolvedLanguage is
     // what every label on the page goes through, so a phone whose language the

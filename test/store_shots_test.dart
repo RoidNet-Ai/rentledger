@@ -224,6 +224,10 @@ Future<AppController> _boot({required bool arabic}) async {
     'records': jsonEncode(
       arabic ? [..._recordsAr, ..._extraRecordsAr] : [..._records, ..._extraRecords],
     ),
+    // Pinned so the frames do not inherit the region of whatever machine
+    // builds them: the currency now follows the device region, and a set shot
+    // on a US runner would otherwise come back in dollars.
+    'currency': 'TRY',
     'example_active': false,
     'example_seeded': true,
     'intro_seen': true,
