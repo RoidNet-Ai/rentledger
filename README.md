@@ -1,25 +1,16 @@
 # Rent Ledger: Landlord Records
 
-A rent ledger for landlords with one to ten units: payments, deposits, repairs and a statement per unit. Offline, no account, Arabic and English.
-
 دفتر الإيجار: سجلات المالك
 
-## What it is
+Offline rent ledger for landlords with 1-10 units: units, tenants, rent due
+dates, full and partial payments, overdue, deposits and deductions, expenses,
+receipts, reminders, reports and charts, search and filters, CSV/PDF export,
+JSON backup export/import, late-fee/yield/deposit calculators. One question
+per page, large bold type, colorful programmatic artwork, Arabic and English
+with RTL and Latin digits. No account, no bank connection, data on device.
 
-Records rent payments, deposits, repairs and fees per unit, with a due date on each one, a monthly total, a per-unit total, and a PDF or CSV you can hand to an accountant. Built for the landlord with a handful of flats, not for a property company: no tenant screening, no bank connection, no monthly fee.
+Free: 3 units, unlimited records, reports, CSV; rewarded ad opens an extra
+unit slot. Pro: unlimited units, PDF statements, backup import, no ads.
 
-## Build
-
-```
-flutter pub get
-flutter analyze
-flutter test
-flutter build apk --release
-```
-
-## Store identity
-
-- Package: `com.roidnet.rentledger`
-- Repo: `rentledger`
-- Ads and purchases are wired but inert until their ids exist: an empty id means
-  no ad is requested and billing stays unconfigured.
+Package `com.roidnet.rentledger`. Competitor study:
+`docs/competitor-study.md`. Products: `store/products.md`.

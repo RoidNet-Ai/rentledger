@@ -1,0 +1,18 @@
+Rent Ledger: Landlord Records is an offline rent ledger for small landlords
+with one to ten units. No account or sign-in is needed and no demo account
+exists: all features are reachable immediately after the short onboarding.
+
+How to review: finish onboarding (language and currency, one question per
+page), close the paywall to see the discount offer, close that to reach home.
+Add a unit (name, tenant, rent, due day, deposit, lease end - one question per
+page), then add a payment. A partial payment stays partial and shows the
+remaining balance. Reports show monthly bars, expense donut, per-unit totals,
+calculators, CSV export and backup. Free tier: 3 units, unlimited records,
+reports and CSV. A rewarded ad opens one extra unit slot.
+
+Pro (weekly, monthly, yearly with 7-day trial, lifetime, plus discount
+yearly/lifetime on the discount offer) unlocks unlimited units, PDF
+statements, backup import and removes all ads. Purchases use RevenueCat;
+ads use Google AdMob, non-personalized, no App Tracking Transparency prompt
+and no tracking. Data stays on the device; there is no server and no bank
+connection. The app is in English and Arabic with full RTL and Latin digits.
