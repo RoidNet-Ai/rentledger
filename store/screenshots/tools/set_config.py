@@ -75,7 +75,7 @@ SKIP_PLAY = {"unit_statement", "onboarding"}
 
 COPY = {
     "promise_en": "Rent, deposits and repairs,\nunit by unit, month by month",
-    "promise_ar": "الإيجار والتأمينات والإصلاحات،\nوحدة وحدة وشهر شهر",
+    "promise_ar": "الإيجار والتأمينات والإصلاحات،\nلكل وحدة وكل شهر",
     # The feature graphic's one line: short enough to stand at 46 px in 1024.
     "promise_head_en": "Every unit, every payment, one ledger",
     "promise_head_ar": "كل وحدة وكل دفعة في دفتر واحد",
