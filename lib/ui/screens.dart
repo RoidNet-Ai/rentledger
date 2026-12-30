@@ -90,6 +90,51 @@ class StatCard extends StatelessWidget {
       );
 }
 
+/// One labeled money row: label at the start, amount isolated LTR at the
+/// end. Never join tenant, rent and owed into one long line: in Arabic it
+/// wraps and strands the currency on its own line (store ar03, 2026-12-30).
+class MoneyRow extends StatelessWidget {
+  const MoneyRow({
+    super.key,
+    required this.label,
+    required this.amount,
+    this.color,
+    this.bold = false,
+  });
+
+  final String label;
+  final String amount;
+  final Color? color;
+  final bool bold;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 2),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                label,
+                style: TextStyle(fontSize: 15, color: color),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: Text(
+                amount,
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: bold ? FontWeight.w900 : FontWeight.w800,
+                  color: color,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+}
+
 class EntryTile extends ConsumerWidget {
   const EntryTile({super.key, required this.entry});
   final MoneyEntry entry;
@@ -669,9 +714,25 @@ class _UnitsPageState extends ConsumerState<UnitsPage> {
                       fontWeight: FontWeight.w900,
                     ),
                   ),
-                  subtitle: Text(
-                    '${units[i].occupied ? units[i].tenant : s.vacant} · ${money(units[i].monthlyRent, state.currency)} · ${s.balanceOwed}: ${money(LedgerMath.unitBalance(state.entries, units[i].id), state.currency)}',
-                    style: const TextStyle(fontSize: 15),
+                  subtitle: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        units[i].occupied ? units[i].tenant : s.vacant,
+                        style: const TextStyle(fontSize: 15),
+                      ),
+                      MoneyRow(
+                        label: s.monthlyRent,
+                        amount: money(units[i].monthlyRent, state.currency),
+                      ),
+                      MoneyRow(
+                        label: s.balanceOwed,
+                        amount: money(
+                          LedgerMath.unitBalance(state.entries, units[i].id),
+                          state.currency,
+                        ),
+                      ),
+                    ],
                   ),
                   trailing: Icon(
                     units[i].occupied ? Icons.person : Icons.home_outlined,
@@ -735,16 +796,24 @@ class UnitDetailPage extends ConsumerWidget {
                           fontWeight: FontWeight.w900,
                         ),
                       ),
-                      Text(
-                        '${money(unit.monthlyRent, state.currency)} · ${s.dueDay}: ${unit.dueDay}',
-                        style: const TextStyle(color: Colors.white),
+                      MoneyRow(
+                        label: s.monthlyRent,
+                        amount: money(unit.monthlyRent, state.currency),
+                        color: Colors.white,
                       ),
-                      Text(
-                        '${s.balanceOwed}: ${money(LedgerMath.unitBalance(state.entries, unit.id), state.currency)}',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w800,
+                      MoneyRow(
+                        label: s.dueDay,
+                        amount: '${unit.dueDay}',
+                        color: Colors.white,
+                      ),
+                      MoneyRow(
+                        label: s.balanceOwed,
+                        amount: money(
+                          LedgerMath.unitBalance(state.entries, unit.id),
+                          state.currency,
                         ),
+                        color: Colors.white,
+                        bold: true,
                       ),
                     ],
                   ),
@@ -1088,8 +1157,12 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
               leading: HouseBadge(seed: u.colorSeed, size: 44),
               title: Text(u.name,
                   style: const TextStyle(fontWeight: FontWeight.w900)),
-              subtitle: Text(
-                '${s.balanceOwed}: ${money(LedgerMath.unitBalance(state.entries, u.id), state.currency)}',
+              subtitle: MoneyRow(
+                label: s.balanceOwed,
+                amount: money(
+                  LedgerMath.unitBalance(state.entries, u.id),
+                  state.currency,
+                ),
               ),
               trailing: Text(
                 money(
