@@ -10,11 +10,13 @@ plugins {
 // CI (ADMOB_APP_ID_ANDROID); the Google test app id is only the fallback so a
 // proof build can start the SDK. Store builds inject the real id, and the Dart
 // side still refuses to request an ad unless the unit ids are real too.
+val pinnedAdmobAppId = "ca-app-pub-1953373847953177~3002794472"
 val admobAppId: String =
     (System.getenv("ADMOB_APP_ID_ANDROID")
         ?: (project.findProperty("ADMOB_APP_ID_ANDROID") as String?))
         ?.trim()
         ?.takeIf { it.startsWith("ca-app-pub-") && !it.startsWith("ca-app-pub-3940256099942544") }
+        ?: pinnedAdmobAppId.takeIf { System.getenv("ALLOW_TEST_ADMOB") != "true" }
         ?: run {
                 // Conditional on purpose. Twenty-five apps in this fleet have no AdMob record
                 // yet, so a missing id there would stop every build of every variant with nothing

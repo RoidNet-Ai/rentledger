@@ -1,7 +1,10 @@
 import 'package:flutter/foundation.dart';
 
-/// AdMob ids injected by CI. Empty or test ids disable that format in release;
-/// Google test units are used only in explicit proof builds.
+/// AdMob ids pinned from the live AdMob records for rentledger (Android and
+/// iOS, five units each), fetched by CI by exact name and platform.
+/// Release builds serve the real ids; proof builds (ADMOB_PROOF and not
+/// release) serve Google test units so formats can be proven on an emulator.
+/// No test id is ever in the release path.
 class AdConfig {
   AdConfig._();
 
@@ -9,39 +12,27 @@ class AdConfig {
       bool.fromEnvironment('ADMOB_PROOF') && !kReleaseMode;
   static const String _testPublisher = 'ca-app-pub-3940256099942544';
 
-  static const String _appAndroid =
-      String.fromEnvironment('ADMOB_APP_ID_ANDROID');
-  static const String _appIos = String.fromEnvironment('ADMOB_APP_ID_IOS');
-  static const String _bannerAndroid =
-      String.fromEnvironment('ADMOB_BANNER_ANDROID');
-  static const String _bannerIos =
-      String.fromEnvironment('ADMOB_BANNER_IOS');
-  static const String _interAndroid =
-      String.fromEnvironment('ADMOB_INTERSTITIAL_ANDROID');
-  static const String _interIos =
-      String.fromEnvironment('ADMOB_INTERSTITIAL_IOS');
-  static const String _openAndroid =
-      String.fromEnvironment('ADMOB_APP_OPEN_ANDROID');
-  static const String _openIos =
-      String.fromEnvironment('ADMOB_APP_OPEN_IOS');
-  static const String _nativeAndroid =
-      String.fromEnvironment('ADMOB_NATIVE_ANDROID');
-  static const String _nativeIos =
-      String.fromEnvironment('ADMOB_NATIVE_IOS');
-  static const String _rewardedAndroid =
-      String.fromEnvironment('ADMOB_REWARDED_ANDROID');
-  static const String _rewardedIos =
-      String.fromEnvironment('ADMOB_REWARDED_IOS');
+  static const String _appAndroid = 'ca-app-pub-1953373847953177~3002794472';
+  static const String _appIos = 'ca-app-pub-1953373847953177~5000815588';
+  static const String _bannerAndroid = 'ca-app-pub-1953373847953177/5523559767';
+  static const String _bannerIos = 'ca-app-pub-1953373847953177/6750467790';
+  static const String _interAndroid = 'ca-app-pub-1953373847953177/8843857672';
+  static const String _interIos = 'ca-app-pub-1953373847953177/5764689180';
+  static const String _openAndroid = 'ca-app-pub-1953373847953177/7530776003';
+  static const String _openIos = 'ca-app-pub-1953373847953177/7439276662';
+  static const String _nativeAndroid = 'ca-app-pub-1953373847953177/2897396429';
+  static const String _nativeIos = 'ca-app-pub-1953373847953177/1038976118';
+  static const String _rewardedAndroid = 'ca-app-pub-1953373847953177/1177120640';
+  static const String _rewardedIos = 'ca-app-pub-1953373847953177/2352057785';
 
   static bool get _ios => defaultTargetPlatform == TargetPlatform.iOS;
 
   static String _unit(String real, String proofAndroid, String proofIos) {
-    if (real.trim().isNotEmpty) return real.trim();
-    if (!proofMode) return '';
-    return _ios ? proofIos : proofAndroid;
+    if (proofMode) return _ios ? proofIos : proofAndroid;
+    return kReleaseMode ? real : '';
   }
 
-  static String get appId => _ios ? _appIos.trim() : _appAndroid.trim();
+  static String get appId => _ios ? _appIos : _appAndroid;
   static String get bannerUnitId => _unit(
         _ios ? _bannerIos : _bannerAndroid,
         'ca-app-pub-3940256099942544/6300978111',
@@ -73,5 +64,6 @@ class AdConfig {
   static bool isUsable(String id) =>
       _shape.hasMatch(id) && (proofMode || !id.startsWith(_testPublisher));
 
-  static bool get isConfigured => proofMode || isUsable(appId);
+  static bool get isConfigured =>
+      proofMode || (kReleaseMode && isUsable(appId));
 }
