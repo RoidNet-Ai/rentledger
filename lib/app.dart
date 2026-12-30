@@ -1,236 +1,333 @@
 import 'dart:async';
 
+import 'package:flutter_localizations/flutter_localizations.dart'
+    hide GlobalMaterialLocalizations;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter/services.dart';
 
-import 'core/theme.dart';
-import 'data/store.dart';
-import 'ui/extra_page.dart';
-import 'ui/intro.dart';
-import 'ui/library_page.dart';
-import 'ui/records_page.dart';
-import 'ui/settings_page.dart';
-import 'ui/signature_page.dart';
-import 'ui/tools_page.dart';
-import 'ui/widgets.dart';
+import 'core/ads.dart';
+import 'core/app_config.dart';
+import 'core/store.dart';
+import 'ui/artwork.dart';
+import 'ui/helpers.dart';
+import 'ui/paywall.dart';
+import 'ui/screens.dart';
+import 'ui/wizards.dart';
 
-/// The controller is reachable from every screen and rebuilds its subtree
-/// when a record, a setting or a checklist answer changes.
-class AppScope extends InheritedNotifier<AppController> {
-  const AppScope({
-    super.key,
-    required AppController controller,
-    required super.child,
-  }) : super(notifier: controller);
+class RentLedgerApp extends ConsumerWidget {
+  const RentLedgerApp({super.key});
 
-  static AppController of(BuildContext context) {
-    final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
-    assert(scope != null, 'AppScope is missing above this widget');
-    return scope!.notifier!;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(appStoreProvider);
+    final arabic = state.language == 'ar' ||
+        (state.language == 'system' &&
+            WidgetsBinding.instance.platformDispatcher.locale.languageCode ==
+                'ar');
+    final router = GoRouter(
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (context, _) => !state.loaded
+              ? const Scaffold(
+                  body: Center(child: CircularProgressIndicator()),
+                )
+              : state.onboardingDone
+                  ? const RootShell()
+                  : const OnboardingPage(),
+        ),
+      ],
+    );
+    return MaterialApp.router(
+      title: arabic ? AppConfig.appNameAr : AppConfig.appNameEn,
+      debugShowCheckedModeBanner: false,
+      locale: Locale(arabic ? 'ar' : 'en'),
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      theme: ThemeData(
+        useMaterial3: true,
+        fontFamily: 'Almarai',
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF0E7C66),
+          brightness: Brightness.light,
+        ),
+        scaffoldBackgroundColor: const Color(0xFFFFFBF2),
+        cardTheme: CardThemeData(
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+            side: BorderSide(color: Colors.grey.shade200),
+          ),
+        ),
+        textTheme: const TextTheme(
+          bodyMedium: TextStyle(fontSize: 16),
+          bodyLarge: TextStyle(fontSize: 18),
+        ),
+      ),
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        fontFamily: 'Almarai',
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF0E7C66),
+          brightness: Brightness.dark,
+        ),
+        cardTheme: CardThemeData(
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+        ),
+      ),
+      routerConfig: router,
+    );
   }
 }
 
-class RoidApp extends StatefulWidget {
-  const RoidApp({super.key, required this.controller, this.showIntro = false});
-  final AppController controller;
-  final bool showIntro;
+/// Onboarding: one idea per page, then language, then currency, then the
+/// paywall once.
+class OnboardingPage extends ConsumerStatefulWidget {
+  const OnboardingPage({super.key});
 
   @override
-  State<RoidApp> createState() => _RoidAppState();
+  ConsumerState<OnboardingPage> createState() => _OnboardingPageState();
 }
 
-class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
-  bool _resumed = true;
-  late bool _intro = widget.showIntro;
+class _OnboardingPageState extends ConsumerState<OnboardingPage> {
+  int _step = 0;
 
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    final resumed = state == AppLifecycleState.resumed;
-    if (resumed != _resumed) setState(() => _resumed = resumed);
+  Future<void> _finish() async {
+    final store = ref.read(appStoreProvider.notifier);
+    store.finishOnboarding();
+    if (!ref.read(appStoreProvider).paywallSeen) {
+      store.markPaywallSeen();
+      await Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const PaywallPage()),
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final controller = widget.controller;
-    return AppScope(
-      controller: controller,
-      child: AnimatedBuilder(
-        animation: controller,
-        builder: (context, _) {
-          final language = controller.language;
-          final chosen = language == 'system' ? null : Locale(language);
-          final arabic = language == 'ar';
-          return TickerMode(
-            enabled: _resumed,
-            child: MaterialApp(
-              title: controller.spec.nameEn,
-              debugShowCheckedModeBanner: false,
-              theme: AppTheme.build(controller.spec, Brightness.light, arabic: arabic),
-              darkTheme: AppTheme.build(controller.spec, Brightness.dark, arabic: arabic),
-              locale: chosen,
-              supportedLocales: const [Locale('en'), Locale('ar')],
-              localizationsDelegates: GlobalMaterialLocalizations.delegates,
-              // Above the Navigator, so no screen that can show example
-              // figures can be reached without the marker on it.
-              builder: (context, child) {
-                final c = AppScope.of(context);
-                return ColoredBox(
-                  color: Theme.of(context).scaffoldBackgroundColor,
-                  child: Column(
-                    children: [
-                      if (c.exampleActive)
-                        SafeArea(bottom: false, child: const ExampleNotice()),
-                      Expanded(child: child ?? const SizedBox.shrink()),
-                    ],
+    final s = ref.s;
+    final state = ref.watch(appStoreProvider);
+    final store = ref.read(appStoreProvider.notifier);
+    final pages = <(String, String, Widget)>[
+      (s.onboard1T, s.onboard1B, const SkylineArt(height: 210)),
+      (
+        s.onboard2T,
+        s.onboard2B,
+        const Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            HouseBadge(seed: 1, size: 90),
+            SizedBox(width: 16),
+            HouseBadge(seed: 3, size: 90),
+            SizedBox(width: 16),
+            HouseBadge(seed: 0, size: 90),
+          ],
+        ),
+      ),
+      (
+        s.onboard3T,
+        s.onboard3B,
+        const Center(child: DonutChart(values: [5, 3, 2, 4])),
+      ),
+      (
+        s.chooseLanguage,
+        '',
+        ChoiceChips(
+          options: const [
+            ('system', 'System'),
+            ('en', 'English'),
+            ('ar', 'العربية'),
+          ],
+          selected: state.language,
+          onPick: store.setLanguage,
+        ),
+      ),
+      (
+        s.chooseCurrency,
+        '',
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final c in AppConfig.currencies)
+              ChoiceChip(
+                label: Text(
+                  c,
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
                   ),
-                );
-              },
-              home: _intro
-                  ? IntroPages(
-                      onDone: () {
-                        setState(() => _intro = false);
-                        unawaited(_rememberIntroSeen());
-                      },
-                    )
-                  : const RootShell(),
-            ),
-          );
-        },
+                ),
+                selected: state.currency == c,
+                onSelected: (_) => store.setCurrency(c),
+              ),
+          ],
+        ),
+      ),
+    ];
+    final page = pages[_step];
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(22),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  for (var i = 0; i < pages.length; i++)
+                    Expanded(
+                      child: Container(
+                        height: 8,
+                        margin: const EdgeInsets.symmetric(horizontal: 3),
+                        decoration: BoxDecoration(
+                          color: i <= _step
+                              ? palette[i % palette.length]
+                              : Colors.grey.shade300,
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 34),
+              page.$3,
+              const SizedBox(height: 30),
+              Text(
+                page.$1,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 30,
+                  fontWeight: FontWeight.w900,
+                  height: 1.25,
+                ),
+              ),
+              if (page.$2.isNotEmpty) ...[
+                const SizedBox(height: 14),
+                Text(
+                  page.$2,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 18, height: 1.45),
+                ),
+              ],
+              const Spacer(),
+              BigButton(
+                label: _step == pages.length - 1 ? s.start : s.next,
+                icon: Icons.arrow_forward,
+                onPressed: () {
+                  if (_step < pages.length - 1) {
+                    setState(() => _step++);
+                  } else {
+                    unawaited(_finish());
+                  }
+                },
+              ),
+              if (_step < 3)
+                TextButton(
+                  onPressed: () => setState(() => _step = 3),
+                  child: Text(s.skip, style: const TextStyle(fontSize: 16)),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }
 }
 
-Future<void> _rememberIntroSeen() async {
-  final prefs = await SharedPreferences.getInstance();
-  await prefs.setBool('intro_seen', true);
-}
-
-class RootShell extends StatefulWidget {
+/// Shell with compact bottom bar, banner above it, and double-press back to
+/// exit on home. Back from another tab returns home first.
+class RootShell extends ConsumerStatefulWidget {
   const RootShell({super.key});
 
   @override
-  State<RootShell> createState() => _RootShellState();
+  ConsumerState<RootShell> createState() => _RootShellState();
 }
 
-class _RootShellState extends State<RootShell> {
+class _RootShellState extends ConsumerState<RootShell> {
   int _index = 0;
-
-  static const Map<String, Widget> _pages = {
-    'records': RecordsPage(),
-    'library': LibraryPage(),
-    'tools': ToolsPage(),
-    'settings': SettingsPage(),
-    'signature': SignaturePage(),
-    'extra': ExtraPage(),
-  };
-
-  static IconData _icon(String id, String signatureIcon, bool selected) {
-    switch (id) {
-      case 'home':
-        return selected ? Icons.space_dashboard : Icons.space_dashboard_outlined;
-      case 'records':
-        return selected ? Icons.list_alt : Icons.list_alt_outlined;
-      case 'library':
-        return selected ? Icons.menu_book : Icons.menu_book_outlined;
-      case 'tools':
-        return selected ? Icons.calculate : Icons.calculate_outlined;
-      case 'settings':
-        return selected ? Icons.tune : Icons.tune_outlined;
-      case 'extra':
-        return selected ? Icons.insights : Icons.insights_outlined;
-      default:
-        switch (signatureIcon) {
-          case 'grid':
-            return selected ? Icons.grid_on : Icons.grid_on_outlined;
-          case 'timeline':
-            return selected ? Icons.timeline : Icons.timeline_outlined;
-          case 'chart':
-            return selected ? Icons.show_chart : Icons.show_chart_outlined;
-          case 'calendar':
-            return selected ? Icons.calendar_month : Icons.calendar_month_outlined;
-          case 'map':
-            return selected ? Icons.map : Icons.map_outlined;
-          case 'sheet':
-            return selected ? Icons.description : Icons.description_outlined;
-          case 'envelope':
-            return selected ? Icons.account_balance_wallet : Icons.account_balance_wallet_outlined;
-          case 'wall':
-            return selected ? Icons.view_module : Icons.view_module_outlined;
-          case 'pipeline':
-            return selected ? Icons.account_tree : Icons.account_tree_outlined;
-          default:
-            return selected ? Icons.star : Icons.star_outline;
-        }
-    }
-  }
-
-  static String _label(String id, dynamic s) {
-    switch (id) {
-      case 'home':
-        return s.t('tabHome');
-      case 'records':
-        return s.t('tabRecords');
-      case 'library':
-        return s.t('tabLibrary');
-      case 'tools':
-        return s.t('tabTools');
-      case 'settings':
-        return s.t('tabSettings');
-      case 'extra':
-        return s.t('tabExtra');
-      default:
-        return s.t('tabSignature');
-    }
-  }
+  DateTime? _lastBack;
 
   @override
   Widget build(BuildContext context) {
-    final c = AppScope.of(context);
-    final s = c.strings;
-    final nav = c.spec.nav.isEmpty
-        ? const ['signature', 'records', 'library', 'tools', 'settings']
-        : c.spec.nav;
-    if (_index >= nav.length) _index = 0;
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: Column(
+    final s = ref.s;
+    final pages = [
+      const HomePage(),
+      const UnitsPage(),
+      const MoneyPage(),
+      const ReportsPage(),
+      const SettingsPage(),
+    ];
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        if (_index != 0) {
+          setState(() => _index = 0);
+          return;
+        }
+        final now = DateTime.now();
+        if (_lastBack != null &&
+            now.difference(_lastBack!) < const Duration(seconds: 2)) {
+          SystemNavigator.pop();
+          return;
+        }
+        _lastBack = now;
+        toast(context, s.pressBackAgain);
+      },
+      child: Scaffold(
+        body: SafeArea(
+          bottom: false,
+          child: IndexedStack(index: _index, children: pages),
+        ),
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Expanded(
-              child: IndexedStack(
-                index: _index,
-                children: [
-                  for (final id in nav) _pages[id] ?? _pages[nav.first] ?? const SizedBox.shrink(),
-                ],
-              ),
+            const BannerSlot(),
+            NavigationBar(
+              height: 64,
+              selectedIndex: _index,
+              onDestinationSelected: (i) => setState(() => _index = i),
+              destinations: [
+                NavigationDestination(
+                  icon: const Icon(Icons.home_outlined),
+                  selectedIcon: const Icon(Icons.home),
+                  label: s.home,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.apartment_outlined),
+                  selectedIcon: const Icon(Icons.apartment),
+                  label: s.units,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.payments_outlined),
+                  selectedIcon: const Icon(Icons.payments),
+                  label: s.money,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.insights_outlined),
+                  selectedIcon: const Icon(Icons.insights),
+                  label: s.reports,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.settings_outlined),
+                  selectedIcon: const Icon(Icons.settings),
+                  label: s.settings,
+                ),
+              ],
             ),
           ],
         ),
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: [
-          for (final id in nav)
-            NavigationDestination(
-              icon: Icon(_icon(id, c.spec.signatureIcon, false)),
-              selectedIcon: Icon(_icon(id, c.spec.signatureIcon, true)),
-              label: _label(id, s),
-            ),
-        ],
       ),
     );
   }
