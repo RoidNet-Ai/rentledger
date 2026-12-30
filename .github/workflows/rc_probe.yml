@@ -1,7 +1,7 @@
 name: RevenueCat probe
 on: workflow_dispatch
 permissions:
-  contents: read
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -10,3 +10,10 @@ jobs:
       - run: python3 .github/scripts/rc_probe.py
         env:
           REVENUECAT_DEV_KEY: ${{ secrets.REVENUECAT_DEV_KEY }}
+      - name: Commit pinned keys
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add lib/core/billing_keys.dart 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Pin public RevenueCat SDK keys from live project"
+          git push || true

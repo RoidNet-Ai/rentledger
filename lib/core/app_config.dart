@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'billing_keys.dart';
+
 /// Single source for every app value. Nothing is hardcoded in screens.
 class AppConfig {
   AppConfig._();
@@ -87,7 +89,13 @@ class AppConfig {
 
   static const String _rcAndroid = String.fromEnvironment('RC_ANDROID_KEY');
   static const String _rcIos = String.fromEnvironment('RC_IOS_KEY');
-  static String get revenueCatKey =>
-      (defaultTargetPlatform == TargetPlatform.iOS ? _rcIos : _rcAndroid)
-          .trim();
+  static String get revenueCatKey {
+    final fromEnv =
+        (defaultTargetPlatform == TargetPlatform.iOS ? _rcIos : _rcAndroid)
+            .trim();
+    if (fromEnv.isNotEmpty) return fromEnv;
+    return defaultTargetPlatform == TargetPlatform.iOS
+        ? BillingKeys.ios
+        : BillingKeys.android;
+  }
 }

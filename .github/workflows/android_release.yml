@@ -49,4 +49,5 @@ jobs:
       build_type: ${{ inputs.build_type }}
       send_telegram: ${{ inputs.send_telegram }}
       notify_on_failure: ${{ inputs.notify_on_failure }}
+      key_in_build: true
     secrets: inherit
