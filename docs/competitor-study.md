@@ -42,3 +42,12 @@ repeated complaint patterns for landlord apps; no review quotes are invented.
 Best value, not cheapest blindly: free covers a small landlord fully; yearly
 29.99 is below landlord-suite subscriptions while lifetime 39.99 ends payment
 forever, matching the offline/no-server cost structure.
+
+## Clarity refinement 1.2.0 (Muhammad test feedback)
+Competitor patterns adopted (Stessa/TurboTenant/Landlord Studio home):
+month expected vs collected vs still-to-collect first, late list before
+due-soon, properties/tenants counts, one obvious record-payment action,
+plain tabs (Properties / Payments). Beat them on: natural Arabic identity
+in 5 seconds, WhatsApp receipt/reminder, partial-payment honesty, offline
+no account. No contractor/renovation terminology anywhere (guard test);
+earlier understandable structure kept, only ordering/shapes/graphics polished.

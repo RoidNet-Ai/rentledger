@@ -224,9 +224,12 @@ class HomePage extends ConsumerWidget {
     final overdue = LedgerMath.overdueTotal(state.entries, now);
     final expenses =
         LedgerMath.expensesIn(state.entries, now.year, now.month);
+    final late = state.entries.where((e) => e.isOverdue(now)).toList()
+      ..sort((a, b) => a.dueDate.compareTo(b.dueDate));
     final dueSoon = state.entries
         .where((e) =>
             !e.isPaid &&
+            !e.isOverdue(now) &&
             e.dueDate.isBefore(now.add(const Duration(days: 14))))
         .toList()
       ..sort((a, b) => a.dueDate.compareTo(b.dueDate));
@@ -265,8 +268,11 @@ class HomePage extends ConsumerWidget {
             ],
           ),
         ),
-        const SizedBox(height: 14),
-        const SkylineArt(height: 140),
+        const SizedBox(height: 12),
+        Text(
+          '${state.units.length} ${s.flatsWord} · ${state.units.where((u) => u.occupied).length} ${s.tenantsWord}',
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+        ),
         SectionTitle(s.quickActions),
         Row(
           children: [
@@ -358,13 +364,13 @@ class HomePage extends ConsumerWidget {
               icon: Icons.warning_amber,
             ),
             StatCard(
-              label: s.depositsHeld,
+              label: s.stillToCollect,
               value: money(
-                LedgerMath.depositsHeld(state.units),
+                (expected - collected).clamp(0, double.infinity),
                 state.currency,
               ),
               color: palette[4],
-              icon: Icons.savings,
+              icon: Icons.hourglass_bottom,
             ),
             StatCard(
               label: s.netMonth,
@@ -374,6 +380,10 @@ class HomePage extends ConsumerWidget {
             ),
           ],
         ),
+        if (late.isNotEmpty) ...[
+          SectionTitle(s.lateList),
+          for (final e in late.take(5)) EntryTile(entry: e),
+        ],
         SectionTitle(s.dueSoon),
         if (dueSoon.isEmpty)
           Card(

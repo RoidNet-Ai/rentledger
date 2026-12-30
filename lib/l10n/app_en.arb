@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
   "appName": "Rent Ledger",
-  "tagline": "Rent, deposits and expenses, clear and simple",
+  "tagline": "For landlords: track your flats and tenants, see who paid and who is late",
   "home": "Home",
   "units": "Units",
   "money": "Money",
@@ -80,7 +80,7 @@
   "freeUnitsLeft": "Free units left",
   "watchAdExtraUnit": "Watch a video, open 1 extra unit",
   "proTitle": "Rent Ledger Pro",
-  "proBody": "Unlimited units, PDF statements, backup import and no ads. Your records stay on your phone.",
+  "proBody": "Unlimited properties, PDF statements, backup import and no ads. Your records stay on your phone.",
   "discountTitle": "A smaller price, just now",
   "restore": "Restore purchase",
   "pricesLoading": "Prices load from the store. Check your connection and try again.",
@@ -156,5 +156,9 @@
   "sortBy": "Sort by",
   "sortName": "Name",
   "sortRent": "Rent",
-  "sortBalance": "Balance"
+  "sortBalance": "Balance",
+  "stillToCollect": "Still to collect this month",
+  "lateList": "Late paying rent",
+  "flatsWord": "properties",
+  "tenantsWord": "tenants"
 }
