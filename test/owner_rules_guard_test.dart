@@ -91,4 +91,30 @@ void main() {
     expect(screens, contains('Text(s.edit)'));
     expect(screens, contains('Text(s.delete'));
   });
+
+  test('no-ads wording only as a Pro benefit, never app-level', () {
+    // The free app has ads and purchases. "No ads" may appear only in the
+    // Pro-benefit line (proBody / README Pro line), nowhere else.
+    final pattern = RegExp(
+      r'بدون إعلانات|بدون اعلانات|no ads|ad-free|ad free|without ads',
+      caseSensitive: false,
+    );
+    for (final dir in ['lib', 'docs', 'store']) {
+      for (final f in Directory(dir).listSync(recursive: true).whereType<File>()) {
+        if (!RegExp(r'\.(dart|arb|md|txt)$').hasMatch(f.path)) continue;
+        for (final line in f.readAsStringSync().split('\n')) {
+          if (pattern.hasMatch(line)) {
+            expect(line, contains('proBody'),
+                reason: 'app-level ad-free claim in ${f.path}: $line');
+          }
+        }
+      }
+    }
+    for (final line in read('README.md').split('\n')) {
+      if (pattern.hasMatch(line)) {
+        expect(line.toLowerCase(), contains('pro'),
+            reason: 'app-level ad-free claim in README: $line');
+      }
+    }
+  });
 }
