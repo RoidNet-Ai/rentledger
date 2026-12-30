@@ -127,4 +127,14 @@ void main() {
     expect(art.contains('sun'), isFalse);
     expect(art.contains('0xFFFFC65C'), isFalse);
   });
+
+  test('no contractor/renovation contamination, plain rent labels', () {
+    for (final bad in ['مقاول', 'contractor', 'renovation', 'ترميم', 'هدم', 'bathroom regrout', 'المكتبة']) {
+      expect(lib.toLowerCase().contains(bad), isFalse, reason: bad);
+    }
+    final strings = read('lib/core/strings.dart');
+    expect(strings, contains('الشقق'));
+    expect(strings, contains('الدفعات'));
+    expect(strings, contains('مين دفع ومين تأخر'));
+  });
 }
