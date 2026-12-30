@@ -1,0 +1,143 @@
+name: Release proof (emulator)
+on:
+  workflow_dispatch:
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - name: Analyze and test
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos lib test
+          flutter test
+      - name: Build release APK (x86_64 for emulator)
+        run: >-
+          flutter build apk --release --target-platform android-x64
+          --dart-define=RC_ANDROID_KEY=${{ secrets.RC_ANDROID_KEY }}
+          --dart-define=RC_IOS_KEY=${{ secrets.RC_IOS_KEY }}
+      - name: Icon inside the APK
+        run: |
+          APK=build/app/outputs/flutter-apk/app-release.apk
+          AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt2 $ANDROID_HOME/build-tools/*/aapt 2>/dev/null | head -1)
+          $AAPT dump badging "$APK" | grep -E "package:|application-label:|application-icon|launchable" || true
+          unzip -l "$APK" | grep -E 'ic_launcher' | head
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Emulator walkthrough
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: Nexus 6
+          script: |
+            adb install -r build/app/outputs/flutter-apk/app-release.apk
+            adb shell pm clear com.roidnet.rentledger || true
+            adb shell input keyevent 3
+            sleep 3
+            adb shell input swipe 700 2000 700 600 400
+            sleep 3
+            python3 .github/scripts/tap.py shot 00_launcher
+            adb shell monkey -p com.roidnet.rentledger -c android.intent.category.LAUNCHER 1
+            sleep 15
+            adb shell pidof com.roidnet.rentledger
+            python3 .github/scripts/tap.py shot 01_onboarding
+            python3 .github/scripts/tap.py tap "Next"
+            python3 .github/scripts/tap.py tap "Next"
+            python3 .github/scripts/tap.py tap "Next"
+            python3 .github/scripts/tap.py tap "Next"
+            python3 .github/scripts/tap.py shot 02_currency
+            python3 .github/scripts/tap.py tap "Start"
+            sleep 8
+            python3 .github/scripts/tap.py shot 03_paywall
+            python3 .github/scripts/tap.py dump > paywall_ui.txt || true
+            adb shell input tap 90 170
+            sleep 4
+            python3 .github/scripts/tap.py shot 04_discount
+            adb shell input tap 90 170
+            sleep 5
+            python3 .github/scripts/tap.py shot 05_home
+            python3 .github/scripts/tap.py dump > home_ui.txt || true
+            python3 .github/scripts/tap.py tap "Add a unit"
+            sleep 3
+            python3 .github/scripts/tap.py shot 06_first_unit_help
+            python3 .github/scripts/tap.py tap "Got it"
+            sleep 2
+            adb shell input text "Flat2"
+            python3 .github/scripts/tap.py tap "Next"
+            adb shell input text "Omar"
+            python3 .github/scripts/tap.py tap "Next"
+            adb shell input text "500"
+            python3 .github/scripts/tap.py tap "Next"
+            python3 .github/scripts/tap.py tap "Next"
+            adb shell input text "1000"
+            python3 .github/scripts/tap.py tap "Next"
+            python3 .github/scripts/tap.py tap "Next"
+            python3 .github/scripts/tap.py shot 07_unit_review
+            python3 .github/scripts/tap.py tap "Save"
+            sleep 4
+            python3 .github/scripts/tap.py shot 08_home_with_unit
+            python3 .github/scripts/tap.py tap "Add a payment"
+            sleep 3
+            python3 .github/scripts/tap.py tap "Flat2"
+            python3 .github/scripts/tap.py tap "Next"
+            python3 .github/scripts/tap.py tap "Next"
+            adb shell input text "500"
+            python3 .github/scripts/tap.py tap "Next"
+            python3 .github/scripts/tap.py tap "Next"
+            adb shell input text "200"
+            python3 .github/scripts/tap.py tap "Next"
+            python3 .github/scripts/tap.py tap "Next"
+            python3 .github/scripts/tap.py shot 09_payment_review
+            python3 .github/scripts/tap.py tap "Save"
+            sleep 5
+            python3 .github/scripts/tap.py shot 10_partial_home
+            python3 .github/scripts/tap.py tap "Units"
+            sleep 3
+            python3 .github/scripts/tap.py shot 11_units
+            python3 .github/scripts/tap.py tap "Money"
+            sleep 3
+            python3 .github/scripts/tap.py shot 12_money
+            python3 .github/scripts/tap.py tap "Reports"
+            sleep 3
+            python3 .github/scripts/tap.py shot 13_reports
+            python3 .github/scripts/tap.py tap "Settings"
+            sleep 3
+            python3 .github/scripts/tap.py shot 14_settings
+            python3 .github/scripts/tap.py tap "Home"
+            sleep 3
+            adb shell input keyevent 4
+            sleep 1
+            adb shell screencap -p /sdcard/15_back_notice.png
+            adb shell input keyevent 4
+            adb pull /sdcard/15_back_notice.png 15_back_notice.png || true
+            sleep 3
+            python3 .github/scripts/tap.py shot 16_after_second_back
+            adb shell pidof com.roidnet.rentledger && echo "STILL_RUNNING_AFTER_SECOND_BACK" || echo "EXITED_AFTER_SECOND_BACK"
+            adb shell logcat -d > logcat_full.txt
+            grep -E "ADS:" logcat_full.txt | head -40 || true
+            grep -q "FATAL EXCEPTION" logcat_full.txt && exit 1 || echo "no fatal crash"
+            echo "PROOF PASS"
+      - name: Upload proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-proof
+          path: |
+            [0-9]*.png
+            *_ui.txt
+            logcat_full.txt
+          if-no-files-found: ignore
