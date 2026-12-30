@@ -314,22 +314,8 @@ class _WavePainter extends CustomPainter {
     for (var y = size.height * 0.2; y < size.height; y += size.height * 0.2) {
       canvas.drawLine(Offset(0, y), Offset(size.width, y), line);
     }
-    // Rising ledger bars in the corner, kept inside the card.
-    final barW = size.width * 0.035;
-    for (var i = 0; i < 4; i++) {
-      final h = size.height * (0.18 + i * 0.11);
-      final x = size.width * 0.80 + i * (barW + 6);
-      if (x + barW > size.width - 10) break;
-      canvas.drawRRect(
-        RRect.fromRectAndCorners(
-          Rect.fromLTWH(x, size.height - 12 - h, barW, h),
-          topLeft: const Radius.circular(2),
-          topRight: const Radius.circular(2),
-        ),
-        Paint()
-          ..color = const Color(0xFFC5A880).withValues(alpha: 0.55 + i * 0.12),
-      );
-    }
+    // No corner bars: in Arabic the amount text starts at the right,
+    // exactly where bars would sit behind it.
   }
 
   @override
