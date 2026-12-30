@@ -56,10 +56,10 @@ class _RentLedgerAppState extends ConsumerState<RentLedgerApp> {
         useMaterial3: true,
         fontFamily: 'Almarai',
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF0E7C66),
+          seedColor: const Color(0xFF14532D),
           brightness: Brightness.light,
         ),
-        scaffoldBackgroundColor: const Color(0xFFFFFBF2),
+        scaffoldBackgroundColor: const Color(0xFFF7F5F0),
         cardTheme: CardThemeData(
           elevation: 0,
           shape: RoundedRectangleBorder(
@@ -76,7 +76,7 @@ class _RentLedgerAppState extends ConsumerState<RentLedgerApp> {
         useMaterial3: true,
         fontFamily: 'Almarai',
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF0E7C66),
+          seedColor: const Color(0xFF14532D),
           brightness: Brightness.dark,
         ),
         cardTheme: CardThemeData(

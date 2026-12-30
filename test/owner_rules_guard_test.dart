@@ -117,4 +117,14 @@ void main() {
       }
     }
   });
+
+  test('artwork is mature and clipped inside its frame', () {
+    final art = read('lib/ui/artwork.dart');
+    expect(art, contains('clipRRect'));
+    expect(art, contains('clipRect'));
+    // No childish sun/cloud/cartoon-roof drawing.
+    expect(art.contains('cloud'), isFalse);
+    expect(art.contains('sun'), isFalse);
+    expect(art.contains('0xFFFFC65C'), isFalse);
+  });
 }

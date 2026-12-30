@@ -401,6 +401,7 @@ class UnitsPage extends ConsumerStatefulWidget {
 class _UnitsPageState extends ConsumerState<UnitsPage> {
   String _query = '';
   String _filter = 'all';
+  String _sort = 'name';
 
   @override
   Widget build(BuildContext context) {
@@ -422,7 +423,13 @@ class _UnitsPageState extends ConsumerState<UnitsPage> {
         _ => true,
       };
       return matches && filterOk && balance >= 0;
-    }).toList();
+    }).toList()
+      ..sort((a, b) => switch (_sort) {
+            'rent' => b.monthlyRent.compareTo(a.monthlyRent),
+            'balance' => LedgerMath.unitBalance(state.entries, b.id)
+                .compareTo(LedgerMath.unitBalance(state.entries, a.id)),
+            _ => a.name.compareTo(b.name),
+          });
     return Scaffold(
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -449,6 +456,23 @@ class _UnitsPageState extends ConsumerState<UnitsPage> {
             ],
             selected: _filter,
             onPick: (v) => setState(() => _filter = v),
+          ),
+          const SizedBox(height: 8),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(s.sortBy,
+                style: const TextStyle(
+                    fontSize: 15, fontWeight: FontWeight.w800)),
+          ),
+          const SizedBox(height: 6),
+          ChoiceChips(
+            options: [
+              ('name', s.sortName),
+              ('rent', s.sortRent),
+              ('balance', s.sortBalance),
+            ],
+            selected: _sort,
+            onPick: (v) => setState(() => _sort = v),
           ),
           const SizedBox(height: 12),
           if (units.isEmpty)
