@@ -130,9 +130,9 @@ class S {
   String get lateList => arabic ? 'دفعات متأخرة' : 'Overdue payments';
   String get flatsWord => arabic ? 'شقة' : 'properties';
   String get tenantsWord => arabic ? 'مستأجر' : 'tenants';
-  String get createMonthRent => arabic ? 'إنشاء إيجار هذا الشهر لكل الشقق' : 'Create this month's rent for all properties';
-  String get monthRentDone => arabic ? 'تم إنشاء إيجار هذا الشهر' : 'This month's rent created';
-  String get monthRentExists => arabic ? 'إيجار هذا الشهر موجود بالفعل' : 'This month's rent already exists';
+  String get createMonthRent => arabic ? 'إنشاء إيجار هذا الشهر لكل الشقق' : 'Create rent for this month for all properties';
+  String get monthRentDone => arabic ? 'تم إنشاء إيجار هذا الشهر' : 'Rent for this month created';
+  String get monthRentExists => arabic ? 'إيجار هذا الشهر موجود بالفعل' : 'Rent for this month already exists';
   String get contractsEnding => arabic ? 'عقود تنتهي قريبًا' : 'Leases ending soon';
   String get balanceOwed => arabic ? 'المبلغ المستحق' : 'Amount owed';
   String get leaseEnds => arabic ? 'ينتهي العقد' : 'Lease ends';
