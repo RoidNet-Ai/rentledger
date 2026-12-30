@@ -31,6 +31,10 @@ import 'package:rentledger/ui/wizards.dart';
 const _subdir = String.fromEnvironment('CAPTURE_SUBDIR', defaultValue: 'captures');
 const _shotSize = String.fromEnvironment('SHOT_SIZE', defaultValue: '');
 
+// The iPad pass shoots at dpr 2 so a 2064x2752 surface is the 13-inch iPad's own
+// 1032x1376 points. Every other pass keeps dpr 3.
+const _shotDpr = String.fromEnvironment('SHOT_DPR', defaultValue: '3.0');
+
 /// Where the captures go: the first ancestor that holds a store/ directory.
 String captureDir() {
   var d = Directory.current;
@@ -229,7 +233,7 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
   final path = '${captureDir()}/$name.png';
   final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   await tester.runAsync(() async {
-    final image = await boundary.toImage(pixelRatio: 3.0);
+    final image = await boundary.toImage(pixelRatio: double.parse(_shotDpr));
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
     File(path).writeAsBytesSync(bytes!.buffer.asUint8List());
     image.dispose();
@@ -264,7 +268,7 @@ void main() {
     debugDisableShadows = false;
     addTearDown(() => debugDisableShadows = true);
     tester.view.physicalSize = _physicalSize();
-    tester.view.devicePixelRatio = 3.0;
+    tester.view.devicePixelRatio = double.parse(_shotDpr);
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 

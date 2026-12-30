@@ -1,0 +1,69 @@
+name: store frames once
+
+# One shot, for this branch only: capture the app's real screens, render the
+# store set from them, and commit the images back. Deleted as soon as the set is
+# on the branch. It runs on a push that touches the lane and on a manual
+# dispatch, never on an ordinary push to the app.
+on:
+  push:
+    paths:
+      - ".github/workflows/store_frames_once.yml"
+      - "store/screenshots/tools/**"
+      - "test/store_shots_test.dart"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: store-frames-once
+  cancel-in-progress: true
+
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      # The renderer imports set_config; a __pycache__ beside it must not end up
+      # in the commit.
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.50.4"
+          cache: true
+
+      - name: Dependencies
+        run: flutter pub get
+
+      # Apple pass: 480x1043 logical at dpr 3, one screenful per capture. The
+      # width is what gives the expense legend room to draw "Maintenance" on one
+      # line; at 412 and at 440 it wrapped.
+      - name: Apple captures
+        run: flutter test test/store_shots_test.dart
+
+      # Play pass: 16:9 at the same 440 logical width, so a Play frame shows the
+      # layout the app draws on a 9:16 phone.
+      - name: Play captures
+        run: flutter test test/store_shots_test.dart --dart-define=CAPTURE_SUBDIR=captures_play --dart-define=SHOT_SIZE=1440x2560
+
+      # iPad pass: the app supports iPad, so the set needs an iPad size too. The
+      # 13-inch iPad is 1032x1376 points at dpr 2, which is 2064x2752 pixels.
+      - name: iPad captures
+        run: flutter test test/store_shots_test.dart --dart-define=CAPTURE_SUBDIR=captures_ipad --dart-define=SHOT_SIZE=2064x2752 --dart-define=SHOT_DPR=2.0
+
+      - name: Commit the set
+        run: |
+          git config user.name "store frames"
+          git config user.email "store-frames@users.noreply.github.com"
+          find store -name __pycache__ -type d -prune -exec rm -rf {} +
+          git add -A store
+          if git diff --cached --quiet; then
+            echo "the set is already up to date"
+          else
+            git commit -m "store art: re-render the set after a frame-by-frame review"
+            git push
+          fi
