@@ -71,7 +71,7 @@ jobs:
             sleep 5
             python3 .github/scripts/tap.py shot 05_home
             python3 .github/scripts/tap.py dump > home_ui.txt || true
-            python3 .github/scripts/tap.py tap "Add a unit"
+            python3 .github/scripts/tap.py tap "Add a flat or shop"
             sleep 3
             python3 .github/scripts/tap.py shot 06_first_unit_help
             python3 .github/scripts/tap.py tap "Got it"
@@ -90,7 +90,7 @@ jobs:
             python3 .github/scripts/tap.py tap "Save"
             sleep 4
             python3 .github/scripts/tap.py shot 08_home_with_unit
-            python3 .github/scripts/tap.py tap "Add a payment"
+            python3 .github/scripts/tap.py tap "Record a rent payment"
             sleep 3
             python3 .github/scripts/tap.py tap "Flat2"
             python3 .github/scripts/tap.py tap "Next"
@@ -105,10 +105,10 @@ jobs:
             python3 .github/scripts/tap.py tap "Save"
             sleep 5
             python3 .github/scripts/tap.py shot 10_partial_home
-            python3 .github/scripts/tap.py tap "Units"
+            python3 .github/scripts/tap.py tap "Properties"
             sleep 3
             python3 .github/scripts/tap.py shot 11_units
-            python3 .github/scripts/tap.py tap "Money"
+            python3 .github/scripts/tap.py tap "Payments"
             sleep 3
             python3 .github/scripts/tap.py shot 12_money
             python3 .github/scripts/tap.py tap "Reports"
