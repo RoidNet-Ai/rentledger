@@ -20,4 +20,4 @@ jobs:
           TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
           TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 .github/scripts/send_to_telegram.py rentledger-1.1.0.apk "rentledger 1.1.0 (2) - APK for Muhammad test"
+        run: python3 .github/scripts/telegram_cleanup.py
