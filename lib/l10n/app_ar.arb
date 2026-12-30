@@ -160,5 +160,9 @@
   "stillToCollect": "لسا ما اندفع هالشهر",
   "lateList": "متأخرين عن الدفع",
   "flatsWord": "شقة",
-  "tenantsWord": "مستأجر"
+  "tenantsWord": "مستأجر",
+  "createMonthRent": "أنشئ إيجار هالشهر لكل الشقق",
+  "monthRentDone": "تم إنشاء إيجار هالشهر",
+  "monthRentExists": "إيجار هالشهر موجود أصلًا",
+  "contractsEnding": "عقود قربت تخلص"
 }
