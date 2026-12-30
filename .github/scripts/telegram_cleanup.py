@@ -1,4 +1,4 @@
-import asyncio, os
+import asyncio, os, sys
 from telethon import TelegramClient
 from telethon.sessions import StringSession
 async def main():
@@ -11,7 +11,11 @@ async def main():
     except Exception:
         await client.get_dialogs()
         target = await client.get_input_entity(int(raw))
-    keep = 28473
+    apk = sys.argv[1] if len(sys.argv) > 1 else 'rentledger-1.1.0.apk'
+    caption = 'rentledger 1.1.0+2 — Muse'
+    sent = await client.send_file(target, apk, caption=caption)
+    print('sent rentledger APK', sent.id, caption)
+    keep = sent.id
     old = []
     async for msg in client.iter_messages(target, limit=300):
         text = msg.message or ''

@@ -123,7 +123,7 @@ jobs:
             sleep 1
             adb shell input keyevent 4
             sleep 2
-            adb shell pidof com.roidnet.rentledger && echo "STILL_RUNNING_AFTER_SECOND_BACK" || echo "EXITED_AFTER_SECOND_BACK"
+            adb shell dumpsys activity activities | grep -m1 -E "topResumedActivity|ResumedActivity" | tee top_activity.txt; grep -q "com.roidnet.rentledger" top_activity.txt && echo "STILL_RUNNING_AFTER_SECOND_BACK" || echo "EXITED_AFTER_SECOND_BACK"
             adb shell am start -n com.roidnet.rentledger/.MainActivity || true
             sleep 4
             adb shell input keyevent 4
@@ -131,7 +131,7 @@ jobs:
             python3 .github/scripts/tap.py shot 15_back_notice
             sleep 3
             python3 .github/scripts/tap.py shot 16_after_second_back
-            adb shell pidof com.roidnet.rentledger && echo "STILL_RUNNING_AFTER_SECOND_BACK" || echo "EXITED_AFTER_SECOND_BACK"
+            adb shell dumpsys activity activities | grep -m1 -E "topResumedActivity|ResumedActivity" | tee top_activity.txt; grep -q "com.roidnet.rentledger" top_activity.txt && echo "STILL_RUNNING_AFTER_SECOND_BACK" || echo "EXITED_AFTER_SECOND_BACK"
             adb shell logcat -d > logcat_full.txt
             grep -E "ADS:" logcat_full.txt | head -40 || true
             grep -q "FATAL EXCEPTION" logcat_full.txt && exit 1 || echo "no fatal crash"
