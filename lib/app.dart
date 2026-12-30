@@ -16,30 +16,41 @@ import 'ui/paywall.dart';
 import 'ui/screens.dart';
 import 'ui/wizards.dart';
 
-class RentLedgerApp extends ConsumerWidget {
+class RentLedgerApp extends ConsumerStatefulWidget {
   const RentLedgerApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(appStoreProvider);
-    final arabic = state.language == 'ar' ||
-        (state.language == 'system' &&
-            WidgetsBinding.instance.platformDispatcher.locale.languageCode ==
-                'ar');
-    final router = GoRouter(
-      routes: [
-        GoRoute(
-          path: '/',
-          builder: (context, _) => !state.loaded
+  ConsumerState<RentLedgerApp> createState() => _RentLedgerAppState();
+}
+
+class _RentLedgerAppState extends ConsumerState<RentLedgerApp> {
+  // Created once: recreating the router on a state change would reset the
+  // navigation stack and pop any open wizard.
+  late final GoRouter _router = GoRouter(
+    routes: [
+      GoRoute(
+        path: '/',
+        builder: (context, _) {
+          final state = ref.watch(appStoreProvider);
+          return !state.loaded
               ? const Scaffold(
                   body: Center(child: CircularProgressIndicator()),
                 )
               : state.onboardingDone
                   ? const RootShell()
-                  : const OnboardingPage(),
-        ),
-      ],
-    );
+                  : const OnboardingPage();
+        },
+      ),
+    ],
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final state = ref.watch(appStoreProvider);
+    final arabic = state.language == 'ar' ||
+        (state.language == 'system' &&
+            WidgetsBinding.instance.platformDispatcher.locale.languageCode ==
+                'ar');
     return MaterialApp.router(
       title: arabic ? AppConfig.appNameAr : AppConfig.appNameEn,
       debugShowCheckedModeBanner: false,
@@ -84,7 +95,7 @@ class RentLedgerApp extends ConsumerWidget {
           ),
         ),
       ),
-      routerConfig: router,
+      routerConfig: _router,
     );
   }
 }

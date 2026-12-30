@@ -171,9 +171,16 @@ class BigButton extends StatelessWidget {
           ),
           onPressed: onPressed,
           icon: icon == null ? const SizedBox.shrink() : Icon(icon, size: 26),
-          label: Text(
-            label,
-            style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+          label: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              maxLines: 1,
+              style: const TextStyle(
+                fontSize: 19,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
           ),
         ),
       );
