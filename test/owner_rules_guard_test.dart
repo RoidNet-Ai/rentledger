@@ -162,4 +162,13 @@ void main() {
       }
     }
   });
+
+  test('unit money is labeled rows, never one joined line', () {
+    // Store ar03 (2026-12-30): tenant + rent + owed in one Text wrapped in
+    // Arabic and stranded TRY on its own line. Labeled MoneyRow only.
+    final screens = read('lib/ui/screens.dart');
+    expect(screens, contains('class MoneyRow'));
+    expect(screens.contains(r'${s.balanceOwed}: ${money'), isFalse);
+    expect(screens.contains(r'${money(units[i].monthlyRent'), isFalse);
+  });
 }
