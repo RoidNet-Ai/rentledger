@@ -295,7 +295,7 @@ void main() {
       const names = ['home', 'units', 'money', 'reports', 'settings'];
       // Tapped by label, never by x: the Arabic nav runs right to left, so a
       // fraction of the width lands on the wrong tab.
-      const navLabels = <List<String>>[['Home', 'الرئيسية'], ['Units', 'الوحدات'], ['Money', 'المال'], ['Reports', 'التقارير'], ['Settings', 'الإعدادات']];
+      const navLabels = <List<String>>[['Home', 'الرئيسية'], ['Properties', 'الشقق'], ['Payments', 'الدفعات'], ['Reports', 'التقارير'], ['Settings', 'الإعدادات']];
       for (var i = 0; i < names.length; i++) {
         if (i > 0) {
           final width = tester.view.physicalSize.width / tester.view.devicePixelRatio;
@@ -386,7 +386,7 @@ void main() {
           // The unit detail frame shows the top of this page. This one shows the
           // ledger itself, aligned on the money heading so the card's top edge
           // lands on a title instead of through a row of text.
-          final moneyTitle = find.text(arabic ? 'المال' : 'Money');
+          final moneyTitle = find.text(arabic ? 'الدفعات' : 'Payments');
           await tester.scrollUntilVisible(moneyTitle, 220, maxScrolls: 40);
           await tester.pump(const Duration(milliseconds: 200));
           await tester.ensureVisible(moneyTitle.first);
