@@ -145,11 +145,32 @@ class EntryTile extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 10),
-            Text(
-              '${money(entry.paidAmount, state.currency)} / ${money(entry.amount, state.currency)}'
-              '${entry.remaining > 0 ? ' · ${s.remaining}: ${money(entry.remaining, state.currency)}' : ''}',
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-            ),
+            // Labeled rows, never a bare "paid / total" line: in Arabic the
+            // slash order reads backwards and confuses which amount is which.
+            for (final row in [
+              (s.paidAmount, entry.paidAmount),
+              (s.amount, entry.amount),
+              if (entry.remaining > 0) (s.remaining, entry.remaining),
+            ])
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Row(
+                  children: [
+                    Text(row.$1, style: const TextStyle(fontSize: 15)),
+                    const Spacer(),
+                    Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: Text(
+                        money(row.$2, state.currency),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             if (entry.note.isNotEmpty) Text(entry.note),
             Row(
               children: [
