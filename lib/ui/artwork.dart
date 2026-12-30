@@ -2,16 +2,17 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-/// Programmatic artwork: colorful houses, skyline and charts drawn in code.
+/// Programmatic artwork for adult landlords: apartment buildings, ledger
+/// lines and charts. Every painter clips to its own bounds.
 const palette = <Color>[
-  Color(0xFF0E7C66),
-  Color(0xFFF2A541),
-  Color(0xFF3E7CB1),
-  Color(0xFFD64550),
-  Color(0xFF7B5EA7),
-  Color(0xFF2A9D8F),
-  Color(0xFFE76F51),
-  Color(0xFF4361EE),
+  Color(0xFF14532D),
+  Color(0xFF1E3A5F),
+  Color(0xFF0F766E),
+  Color(0xFF92400E),
+  Color(0xFF334155),
+  Color(0xFF7C2D12),
+  Color(0xFF155E75),
+  Color(0xFF3F3F46),
 ];
 
 Color seedColor(int seed) => palette[seed.abs() % palette.length];
@@ -21,99 +22,87 @@ class SkylineArt extends StatelessWidget {
   final double height;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-        height: height,
-        width: double.infinity,
-        child: CustomPaint(painter: _SkylinePainter()),
+  Widget build(BuildContext context) => ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: SizedBox(
+          height: height,
+          width: double.infinity,
+          child: CustomPaint(painter: _SkylinePainter()),
+        ),
       );
 }
 
 class _SkylinePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final sky = Paint()
-      ..shader = const LinearGradient(
-        colors: [Color(0xFFBFE8DD), Color(0xFFFFF3D6)],
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-      ).createShader(Offset.zero & size);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(24)),
-      sky,
+    canvas.clipRRect(
+      RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(20)),
     );
-    final sun = Offset(size.width * 0.82, size.height * 0.28);
-    final ray = Paint()
-      ..color = const Color(0xFFF2A541)
-      ..strokeWidth = 4
-      ..strokeCap = StrokeCap.round;
-    for (var i = 0; i < 8; i++) {
-      final a = i * math.pi / 4;
-      canvas.drawLine(
-        sun + Offset(math.cos(a) * 26, math.sin(a) * 26),
-        sun + Offset(math.cos(a) * 36, math.sin(a) * 36),
-        ray,
+    final bg = Paint()
+      ..shader = const LinearGradient(
+        colors: [Color(0xFF102A43), Color(0xFF14532D)],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ).createShader(Offset.zero & size);
+    canvas.drawRect(Offset.zero & size, bg);
+    // Fine ledger grid, fully inside the frame.
+    final grid = Paint()
+      ..color = Colors.white.withValues(alpha: 0.07)
+      ..strokeWidth = 1;
+    for (var x = size.width * 0.08; x < size.width; x += size.width * 0.08) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), grid);
+    }
+    for (var y = size.height * 0.16; y < size.height; y += size.height * 0.16) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
+    }
+    final ground = size.height * 0.88;
+    final specs = <(double, double, Color)>[
+      (0.06, 0.52, const Color(0xFF1E3A5F)),
+      (0.24, 0.72, const Color(0xFF0F766E)),
+      (0.44, 0.60, const Color(0xFF334155)),
+      (0.62, 0.80, const Color(0xFF14532D)),
+      (0.82, 0.56, const Color(0xFF155E75)),
+    ];
+    for (final (fx, fh, color) in specs) {
+      final w = size.width * 0.15;
+      final h = size.height * fh;
+      final r = Rect.fromLTWH(size.width * fx, ground - h, w, h);
+      canvas.drawRRect(
+        RRect.fromRectAndCorners(r,
+            topLeft: const Radius.circular(4),
+            topRight: const Radius.circular(4)),
+        Paint()..color = color,
       );
-    }
-    canvas.drawCircle(sun, 22, Paint()..color = const Color(0xFFFFC65C));
-    final cloud = Paint()..color = Colors.white.withValues(alpha: 0.9);
-    for (final c in [
-      Offset(size.width * 0.18, size.height * 0.22),
-      Offset(size.width * 0.55, size.height * 0.14),
-    ]) {
-      canvas.drawCircle(c, 16, cloud);
-      canvas.drawCircle(c + const Offset(18, 4), 13, cloud);
-      canvas.drawCircle(c + const Offset(-18, 5), 12, cloud);
-    }
-    final ground = size.height * 0.92;
-    final widths = [0.16, 0.2, 0.15, 0.22, 0.17];
-    var x = size.width * 0.04;
-    for (var i = 0; i < widths.length; i++) {
-      final w = size.width * widths[i];
-      final h = size.height * (0.34 + (i % 3) * 0.09);
-      _house(canvas, Rect.fromLTWH(x, ground - h, w, h), palette[i]);
-      x += w + size.width * 0.025;
+      // Brass roofline inside the building width.
+      canvas.drawRect(
+        Rect.fromLTWH(r.left, r.top, r.width, 3),
+        Paint()..color = const Color(0xFFC5A880),
+      );
+      final win = Paint()..color = const Color(0xFFF5E6C8);
+      final dim = Paint()..color = Colors.white.withValues(alpha: 0.28);
+      final cols = 3;
+      final rows = (h / 26).floor().clamp(2, 8);
+      for (var c = 0; c < cols; c++) {
+        for (var row = 0; row < rows; row++) {
+          final wx = r.left + r.width * (0.14 + c * 0.28);
+          final wy = r.top + 12 + row * ((h - 24) / rows);
+          if (wy + 9 > r.bottom - 4) continue;
+          canvas.drawRRect(
+            RRect.fromRectAndRadius(
+                Rect.fromLTWH(wx, wy, r.width * 0.16, 9),
+                const Radius.circular(1.5)),
+            (c + row) % 3 == 0 ? win : dim,
+          );
+        }
+      }
     }
     canvas.drawRect(
       Rect.fromLTWH(0, ground, size.width, size.height - ground),
-      Paint()..color = const Color(0xFF0E7C66),
+      Paint()..color = const Color(0xFF0B1F33),
     );
-  }
-
-  void _house(Canvas canvas, Rect r, Color color) {
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(r, const Radius.circular(6)),
-      Paint()..color = color,
-    );
-    final roof = Path()
-      ..moveTo(r.left - 5, r.top + 4)
-      ..lineTo(r.center.dx, r.top - r.height * 0.32)
-      ..lineTo(r.right + 5, r.top + 4)
-      ..close();
-    canvas.drawPath(roof, Paint()..color = const Color(0xFF5B3A29));
-    final win = Paint()..color = const Color(0xFFFFE9A8);
-    final ww = r.width * 0.2;
-    for (final dx in [0.18, 0.62]) {
-      for (final dy in [0.18, 0.48]) {
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(r.left + r.width * dx, r.top + r.height * dy, ww, ww),
-            const Radius.circular(3),
-          ),
-          win,
-        );
-      }
-    }
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(
-          r.center.dx - r.width * 0.11,
-          r.bottom - r.height * 0.3,
-          r.width * 0.22,
-          r.height * 0.3,
-        ),
-        const Radius.circular(4),
-      ),
-      Paint()..color = Colors.white,
+    canvas.drawRect(
+      Rect.fromLTWH(0, ground, size.width, 2),
+      Paint()..color = const Color(0xFFC5A880),
     );
   }
 
@@ -134,7 +123,10 @@ class HouseBadge extends StatelessWidget {
           color: seedColor(seed).withValues(alpha: 0.16),
           borderRadius: BorderRadius.circular(16),
         ),
-        child: CustomPaint(painter: _HousePainter(seedColor(seed))),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: CustomPaint(painter: _HousePainter(seedColor(seed))),
+        ),
       );
 }
 
@@ -144,35 +136,45 @@ class _HousePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    canvas.clipRect(Offset.zero & size);
     final body = Rect.fromLTWH(
-      size.width * 0.24,
-      size.height * 0.42,
-      size.width * 0.52,
-      size.height * 0.42,
+      size.width * 0.28,
+      size.height * 0.18,
+      size.width * 0.44,
+      size.height * 0.68,
     );
     canvas.drawRRect(
-      RRect.fromRectAndRadius(body, const Radius.circular(5)),
+      RRect.fromRectAndCorners(body,
+          topLeft: const Radius.circular(3),
+          topRight: const Radius.circular(3)),
       Paint()..color = color,
     );
-    final roof = Path()
-      ..moveTo(size.width * 0.16, size.height * 0.44)
-      ..lineTo(size.width * 0.5, size.height * 0.16)
-      ..lineTo(size.width * 0.84, size.height * 0.44)
-      ..close();
-    canvas.drawPath(roof, Paint()..color = const Color(0xFF5B3A29));
-    canvas.drawCircle(
-      Offset(size.width * 0.5, size.height * 0.6),
-      size.width * 0.09,
-      Paint()..color = const Color(0xFFFFC65C),
-    );
     canvas.drawRect(
-      Rect.fromLTWH(
-        size.width * 0.44,
-        size.height * 0.7,
-        size.width * 0.12,
-        size.height * 0.14,
-      ),
-      Paint()..color = Colors.white,
+      Rect.fromLTWH(body.left, body.top, body.width, 3),
+      Paint()..color = const Color(0xFFC5A880),
+    );
+    final win = Paint()..color = const Color(0xFFF5E6C8);
+    final dim = Paint()..color = Colors.white.withValues(alpha: 0.35);
+    for (var c = 0; c < 2; c++) {
+      for (var row = 0; row < 3; row++) {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(
+              body.left + body.width * (0.16 + c * 0.42),
+              body.top + body.height * (0.16 + row * 0.24),
+              body.width * 0.24,
+              body.height * 0.13,
+            ),
+            const Radius.circular(1.5),
+          ),
+          (c + row) % 2 == 0 ? win : dim,
+        );
+      }
+    }
+    canvas.drawRect(
+      Rect.fromLTWH(size.width * 0.18, size.height * 0.86,
+          size.width * 0.64, 2.5),
+      Paint()..color = color.withValues(alpha: 0.65),
     );
   }
 
@@ -298,35 +300,36 @@ class WaveBand extends StatelessWidget {
 class _WavePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = const Color(0xFF0E7C66));
-    for (var i = 0; i < 3; i++) {
-      final path = Path()..moveTo(0, size.height * (0.55 + i * 0.16));
-      for (var x = 0.0; x <= size.width; x += 10) {
-        path.lineTo(
-          x,
-          size.height * (0.55 + i * 0.16) + math.sin(x / 46 + i) * 12,
-        );
-      }
-      path
-        ..lineTo(size.width, size.height)
-        ..lineTo(0, size.height)
-        ..close();
-      canvas.drawPath(
-        path,
+    canvas.clipRect(Offset.zero & size);
+    final bg = Paint()
+      ..shader = const LinearGradient(
+        colors: [Color(0xFF102A43), Color(0xFF14532D)],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ).createShader(Offset.zero & size);
+    canvas.drawRect(Offset.zero & size, bg);
+    final line = Paint()
+      ..color = Colors.white.withValues(alpha: 0.08)
+      ..strokeWidth = 1;
+    for (var y = size.height * 0.2; y < size.height; y += size.height * 0.2) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), line);
+    }
+    // Rising ledger bars in the corner, kept inside the card.
+    final barW = size.width * 0.035;
+    for (var i = 0; i < 4; i++) {
+      final h = size.height * (0.18 + i * 0.11);
+      final x = size.width * 0.80 + i * (barW + 6);
+      if (x + barW > size.width - 10) break;
+      canvas.drawRRect(
+        RRect.fromRectAndCorners(
+          Rect.fromLTWH(x, size.height - 12 - h, barW, h),
+          topLeft: const Radius.circular(2),
+          topRight: const Radius.circular(2),
+        ),
         Paint()
-          ..color = [
-            const Color(0xFF14A085),
-            const Color(0xFFF2A541),
-            const Color(0xFF3E7CB1),
-          ][i]
-              .withValues(alpha: 0.55),
+          ..color = const Color(0xFFC5A880).withValues(alpha: 0.55 + i * 0.12),
       );
     }
-    canvas.drawCircle(
-      Offset(size.width * 0.88, size.height * 0.24),
-      26,
-      Paint()..color = const Color(0xFFFFC65C).withValues(alpha: 0.9),
-    );
   }
 
   @override

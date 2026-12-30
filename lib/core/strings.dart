@@ -122,6 +122,10 @@ class S {
   String get shareReceipt => arabic ? 'مشاركة الإيصال' : 'Share receipt';
   String get remindTenant => arabic ? 'تذكير المستأجر' : 'Remind tenant';
   String get callTenant => arabic ? 'اتصال بالمستأجر' : 'Call tenant';
+  String get sortBy => arabic ? 'رتّب حسب' : 'Sort by';
+  String get sortName => arabic ? 'الاسم' : 'Name';
+  String get sortRent => arabic ? 'الإيجار' : 'Rent';
+  String get sortBalance => arabic ? 'المتبقّي' : 'Balance';
   String get balanceOwed => arabic ? 'الرصيد المستحق' : 'Balance owed';
   String get leaseEnds => arabic ? 'ينتهي العقد' : 'Lease ends';
   String get deleteConfirm => arabic ? 'حذف هذا؟ لا يمكن التراجع.' : 'Delete this? This cannot be undone.';
