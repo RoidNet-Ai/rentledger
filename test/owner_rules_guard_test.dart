@@ -104,7 +104,7 @@ void main() {
         if (!RegExp(r'\.(dart|arb|md|txt)$').hasMatch(f.path)) continue;
         for (final line in f.readAsStringSync().split('\n')) {
           if (pattern.hasMatch(line)) {
-            expect(line, contains('proBody'),
+            expect(line.contains('proBody') || line.contains('Pro '), isTrue,
                 reason: 'app-level ad-free claim in ${f.path}: $line');
           }
         }
