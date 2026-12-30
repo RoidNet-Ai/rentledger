@@ -25,7 +25,9 @@ def tap_text(text, tries=8):
         except Exception:
             root = None
         if root is not None:
-            for n in root.iter("node"):
+            nodes = list(root.iter("node"))
+            nodes.sort(key=lambda n: 0 if (n.get("text") or "").strip().lower() == text.lower() else 1)
+            for n in nodes:
                 label = (n.get("text") or "") + " " + (n.get("content-desc") or "")
                 if text.lower() in label.lower():
                     b = n.get("bounds", "").replace("][", ",").strip("[]").split(",")
