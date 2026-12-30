@@ -222,8 +222,7 @@ class HomePage extends ConsumerWidget {
     final expected =
         LedgerMath.expectedIn(state.entries, now.year, now.month);
     final overdue = LedgerMath.overdueTotal(state.entries, now);
-    final expenses =
-        LedgerMath.expensesIn(state.entries, now.year, now.month);
+    final remaining = (expected - collected).clamp(0, double.infinity);
     final late = state.entries.where((e) => e.isOverdue(now)).toList()
       ..sort((a, b) => a.dueDate.compareTo(b.dueDate));
     final dueSoon = state.entries
@@ -233,221 +232,305 @@ class HomePage extends ConsumerWidget {
             e.dueDate.isBefore(now.add(const Duration(days: 14))))
         .toList()
       ..sort((a, b) => a.dueDate.compareTo(b.dueDate));
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        WaveBand(
+    final ending = state.units
+        .where((u) =>
+            u.leaseEnd != null &&
+            u.leaseEnd!.isBefore(now.add(const Duration(days: 60))) &&
+            u.leaseEnd!.isAfter(now.subtract(const Duration(days: 1))))
+        .toList();
+    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
+
+    Widget summaryStat(String label, double value) => Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                s.appName,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 30,
-                  fontWeight: FontWeight.w900,
+                label,
+                maxLines: 2,
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.75),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
-              Text(
-                s.tagline,
-                style: const TextStyle(color: Colors.white, fontSize: 16),
-              ),
-              const SizedBox(height: 14),
-              Text(
-                money(collected, state.currency),
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 34,
-                  fontWeight: FontWeight.w900,
+              const SizedBox(height: 4),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  money(value, state.currency),
+                  maxLines: 1,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w900,
+                  ),
                 ),
-              ),
-              Text(
-                s.thisMonthCollected,
-                style: const TextStyle(color: Colors.white, fontSize: 15),
               ),
             ],
           ),
-        ),
-        const SizedBox(height: 12),
-        Text(
-          '${state.units.length} ${s.flatsWord} · ${state.units.where((u) => u.occupied).length} ${s.tenantsWord}',
-          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
-        ),
-        SectionTitle(s.quickActions),
-        Row(
-          children: [
-            Expanded(
-              child: BigButton(
-                label: s.addPayment,
-                icon: Icons.payments,
-                color: palette[0],
-                onPressed: state.units.isEmpty
-                    ? () => addUnitFlow(context, ref)
-                    : () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const EntryWizard(),
+        );
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
+      children: [
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  s.appName,
+                  style: const TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  s.tagline,
+                  style: TextStyle(fontSize: 15, color: muted, height: 1.4),
+                ),
+                const SizedBox(height: 20),
+                // One clean summary card: collected first, then the three
+                // numbers a landlord checks, in the same visual system.
+                Container(
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFF102A43), Color(0xFF14532D)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        s.summaryTitle,
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.8),
+                          fontSize: 15,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          money(collected, state.currency),
+                          maxLines: 1,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 34,
+                            fontWeight: FontWeight.w900,
                           ),
                         ),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: BigButton(
-                label: s.addUnit,
-                icon: Icons.home_work,
-                color: palette[2],
-                onPressed: () => addUnitFlow(context, ref),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        BigButton(
-          label: s.createMonthRent,
-          icon: Icons.playlist_add_check,
-          color: palette[5],
-          onPressed: state.units.isEmpty
-              ? () => addUnitFlow(context, ref)
-              : () {
-                  var created = 0;
-                  for (final u in state.units.where((u) => u.occupied)) {
-                    final exists = state.entries.any((e) =>
-                        e.unitId == u.id &&
-                        e.kind == EntryKind.rent &&
-                        e.dueDate.year == now.year &&
-                        e.dueDate.month == now.month);
-                    if (exists || u.monthlyRent <= 0) continue;
-                    final lastDay = DateTime(now.year, now.month + 1, 0).day;
-                    ref.read(appStoreProvider.notifier).upsertEntry(
-                          MoneyEntry(
-                            id: '${newId()}-$created',
-                            unitId: u.id,
-                            kind: EntryKind.rent,
-                            amount: u.monthlyRent,
-                            dueDate: DateTime(now.year, now.month,
-                                u.dueDay.clamp(1, lastDay)),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        s.thisMonthCollected,
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.8),
+                          fontSize: 14,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Divider(
+                        color: Colors.white.withValues(alpha: 0.25),
+                        height: 1,
+                      ),
+                      const SizedBox(height: 16),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          summaryStat(s.expected, expected),
+                          const SizedBox(width: 12),
+                          summaryStat(s.stillToCollect, remaining),
+                          const SizedBox(width: 12),
+                          summaryStat(s.overdue, overdue),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    Chip(
+                      avatar: const Icon(Icons.apartment, size: 18),
+                      label: Text(
+                        '${s.propertiesCount}: ${state.units.length}',
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                    Chip(
+                      avatar: const Icon(Icons.person_outline, size: 18),
+                      label: Text(
+                        '${s.tenantsCount}: ${state.units.where((u) => u.occupied).length}',
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                  ],
+                ),
+                SectionTitle(s.quickActions),
+                BigButton(
+                  label: s.addPayment,
+                  icon: Icons.payments,
+                  color: palette[0],
+                  onPressed: state.units.isEmpty
+                      ? () => addUnitFlow(context, ref)
+                      : () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const EntryWizard(),
+                            ),
                           ),
-                        );
-                    created++;
-                  }
-                  toast(context,
-                      created > 0 ? s.monthRentDone : s.monthRentExists);
-                },
-        ),
-        const SizedBox(height: 10),
-        BigButton(
-          label: s.addExpense,
-          icon: Icons.build_circle,
-          color: palette[1],
-          onPressed: state.units.isEmpty
-              ? () => addUnitFlow(context, ref)
-              : () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const EntryWizard(
-                        presetKind: EntryKind.expense,
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                      child: SecondaryButton(
+                        label: s.addUnit,
+                        icon: Icons.home_work_outlined,
+                        onPressed: () => addUnitFlow(context, ref),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: SecondaryButton(
+                        label: s.addExpense,
+                        icon: Icons.receipt_long_outlined,
+                        onPressed: state.units.isEmpty
+                            ? () => addUnitFlow(context, ref)
+                            : () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => const EntryWizard(
+                                      presetKind: EntryKind.expense,
+                                    ),
+                                  ),
+                                ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                TextButton.icon(
+                  onPressed: state.units.isEmpty
+                      ? () => addUnitFlow(context, ref)
+                      : () {
+                          var created = 0;
+                          for (final u
+                              in state.units.where((u) => u.occupied)) {
+                            final exists = state.entries.any((e) =>
+                                e.unitId == u.id &&
+                                e.kind == EntryKind.rent &&
+                                e.dueDate.year == now.year &&
+                                e.dueDate.month == now.month);
+                            if (exists || u.monthlyRent <= 0) continue;
+                            final lastDay =
+                                DateTime(now.year, now.month + 1, 0).day;
+                            ref.read(appStoreProvider.notifier).upsertEntry(
+                                  MoneyEntry(
+                                    id: '${newId()}-$created',
+                                    unitId: u.id,
+                                    kind: EntryKind.rent,
+                                    amount: u.monthlyRent,
+                                    dueDate: DateTime(now.year, now.month,
+                                        u.dueDay.clamp(1, lastDay)),
+                                  ),
+                                );
+                            created++;
+                          }
+                          toast(context,
+                              created > 0 ? s.monthRentDone : s.monthRentExists);
+                        },
+                  icon: const Icon(Icons.playlist_add_check),
+                  label: Text(
+                    s.createMonthRent,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                if (!state.isPro) ...[
+                  const SizedBox(height: 8),
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.ondemand_video, size: 30),
+                      title: Text(
+                        s.watchAdExtraUnit,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      subtitle: Text(
+                        '${s.freeUnitsLeft}: ${(state.unitLimit - state.units.length).clamp(0, 99)}',
+                      ),
+                      onTap: () => Ads.showRewarded(
+                        onReward: () {
+                          ref.read(appStoreProvider.notifier).grantExtraUnit();
+                          toast(context, s.saved);
+                        },
+                        onUnavailable: () => openPaywall(context),
                       ),
                     ),
                   ),
-        ),
-        if (!state.isPro) ...[
-          const SizedBox(height: 12),
-          Card(
-            color: palette[4].withValues(alpha: 0.14),
-            child: ListTile(
-              leading: const Icon(Icons.ondemand_video, size: 34),
-              title: Text(
-                s.watchAdExtraUnit,
-                style: const TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-              subtitle: Text(
-                '${s.freeUnitsLeft}: ${(state.unitLimit - state.units.length).clamp(0, 99)}',
-              ),
-              onTap: () => Ads.showRewarded(
-                onReward: () {
-                  ref.read(appStoreProvider.notifier).grantExtraUnit();
-                  toast(context, s.saved);
-                },
-                onUnavailable: () => openPaywall(context),
-              ),
+                ],
+                if (late.isNotEmpty) ...[
+                  SectionTitle(s.lateList),
+                  for (final e in late.take(5)) EntryTile(entry: e),
+                ],
+                SectionTitle(s.dueSoonTitle),
+                if (dueSoon.isEmpty)
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(18),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.check_circle_outline, size: 26),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              s.emptyDue,
+                              style: const TextStyle(fontSize: 16),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                else ...[
+                  for (final e in dueSoon.take(5)) EntryTile(entry: e),
+                  const NativeSlot(),
+                ],
+                if (ending.isNotEmpty) ...[
+                  SectionTitle(s.contractsEnding),
+                  for (final u in ending)
+                    Card(
+                      child: ListTile(
+                        leading: const Icon(Icons.description_outlined),
+                        title: Text(u.name,
+                            style:
+                                const TextStyle(fontWeight: FontWeight.w900)),
+                        subtitle: Text(
+                            '${u.tenant} · ${s.leaseEnds}: ${dateLabel(u.leaseEnd!)}'),
+                      ),
+                    ),
+                ],
+              ],
             ),
           ),
-        ],
-        const SizedBox(height: 16),
-        GridView.count(
-          crossAxisCount: 2,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          childAspectRatio: 1.25,
-          children: [
-            StatCard(
-              label: s.expected,
-              value: money(expected, state.currency),
-              color: palette[2],
-              icon: Icons.event_note,
-            ),
-            StatCard(
-              label: s.overdue,
-              value: money(overdue, state.currency),
-              color: palette[3],
-              icon: Icons.warning_amber,
-            ),
-            StatCard(
-              label: s.stillToCollect,
-              value: money(
-                (expected - collected).clamp(0, double.infinity),
-                state.currency,
-              ),
-              color: palette[4],
-              icon: Icons.hourglass_bottom,
-            ),
-            StatCard(
-              label: s.netMonth,
-              value: money(collected - expenses, state.currency),
-              color: palette[0],
-              icon: Icons.trending_up,
-            ),
-          ],
         ),
-        if (state.units.any((u) =>
-            u.leaseEnd != null &&
-            u.leaseEnd!.isBefore(now.add(const Duration(days: 60))) &&
-            u.leaseEnd!.isAfter(now.subtract(const Duration(days: 1))))) ...[
-          SectionTitle(s.contractsEnding),
-          for (final u in state.units.where((u) =>
-              u.leaseEnd != null &&
-              u.leaseEnd!.isBefore(now.add(const Duration(days: 60))) &&
-              u.leaseEnd!.isAfter(now.subtract(const Duration(days: 1)))))
-            Card(
-              child: ListTile(
-                leading: const Icon(Icons.description_outlined),
-                title: Text(u.name,
-                    style: const TextStyle(fontWeight: FontWeight.w900)),
-                subtitle: Text(
-                    '${u.tenant} · ${s.leaseEnds}: ${dateLabel(u.leaseEnd!)}'),
-              ),
-            ),
-        ],
-        if (late.isNotEmpty) ...[
-          SectionTitle(s.lateList),
-          for (final e in late.take(5)) EntryTile(entry: e),
-        ],
-        SectionTitle(s.dueSoon),
-        if (dueSoon.isEmpty)
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: Text(s.emptyDue, style: const TextStyle(fontSize: 17)),
-            ),
-          )
-        else ...[
-          for (final e in dueSoon.take(5)) EntryTile(entry: e),
-          const NativeSlot(),
-        ],
       ],
     );
   }

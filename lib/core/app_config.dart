@@ -10,7 +10,7 @@ class AppConfig {
   static const String appNameAr = 'دفتر الإيجار: سجلات المالك';
   static const String packageName = 'com.roidnet.rentledger';
   static const String packageSuffix = 'rentledger';
-  static const String versionLabel = '1.2.1';
+  static const String versionLabel = '1.3.0';
 
   static const String privacyUrl =
       'https://roidnet.com/links/app-privacy.html?utm_source=rentledger';

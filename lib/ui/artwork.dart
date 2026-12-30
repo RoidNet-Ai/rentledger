@@ -289,7 +289,7 @@ class WaveBand extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(16),
         child: CustomPaint(
           painter: _WavePainter(),
           child: Padding(padding: const EdgeInsets.all(20), child: child),

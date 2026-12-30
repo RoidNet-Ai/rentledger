@@ -161,7 +161,7 @@ class BigButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SizedBox(
         width: double.infinity,
-        height: 58,
+        height: 56,
         child: FilledButton.icon(
           style: FilledButton.styleFrom(
             backgroundColor: color,
@@ -169,7 +169,7 @@ class BigButton extends StatelessWidget {
             disabledBackgroundColor: Colors.grey.shade600,
             disabledForegroundColor: Colors.white,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(14),
             ),
           ),
           onPressed: onPressed,
@@ -180,7 +180,7 @@ class BigButton extends StatelessWidget {
               label,
               maxLines: 1,
               style: const TextStyle(
-                fontSize: 19,
+                fontSize: 18,
                 fontWeight: FontWeight.w800,
               ),
             ),
@@ -195,10 +195,54 @@ class SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: 22, bottom: 10),
+        padding: const EdgeInsets.only(top: 24, bottom: 12),
         child: Text(
           text,
-          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+        ),
+      );
+}
+
+/// Secondary action: same shape and height as [BigButton], quieter color so
+/// the one primary action on a screen stays obvious.
+class SecondaryButton extends StatelessWidget {
+  const SecondaryButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        height: 52,
+        child: OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+            side: BorderSide(
+              color: Theme.of(context).colorScheme.outlineVariant,
+              width: 1.4,
+            ),
+          ),
+          onPressed: onPressed,
+          icon: icon == null ? const SizedBox.shrink() : Icon(icon, size: 24),
+          label: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              maxLines: 1,
+              style: const TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
         ),
       );
 }
