@@ -41,6 +41,7 @@ APP = {
 # card's bottom edge would slice a row of text in half. Both carry a cut that
 # lands in the gap under a row, measured off the capture; the renderer refuses a
 # cut that crosses a line of the app's own text.
+# iPad rows: the statement and unit frames carry their action line inside the card.
 FRAMES = [
     ("home", "Who paid this month?",
              "مَن دفع هذا الشهر؟"),
