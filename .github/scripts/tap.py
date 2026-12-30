@@ -26,7 +26,10 @@ def tap_text(text, tries=8):
             root = None
         if root is not None:
             nodes = list(root.iter("node"))
-            nodes.sort(key=lambda n: 0 if (n.get("text") or "").strip().lower() == text.lower() else 1)
+            def rank(n):
+                exact = (n.get("text") or "").strip().lower() == text.lower() or (n.get("content-desc") or "").strip().lower() == text.lower()
+                return (0 if exact else 1, 0 if n.get("clickable") == "true" else 1)
+            nodes.sort(key=rank)
             for n in nodes:
                 label = (n.get("text") or "") + " " + (n.get("content-desc") or "")
                 if text.lower() in label.lower():
