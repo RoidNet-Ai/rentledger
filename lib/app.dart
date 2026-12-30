@@ -60,10 +60,18 @@ class _RentLedgerAppState extends ConsumerState<RentLedgerApp> {
           brightness: Brightness.light,
         ),
         scaffoldBackgroundColor: const Color(0xFFF7F5F0),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            foregroundColor: Colors.white,
+            disabledBackgroundColor: Colors.grey.shade600,
+            disabledForegroundColor: Colors.white,
+          ),
+        ),
+
         cardTheme: CardThemeData(
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(16),
             side: BorderSide(color: Colors.grey.shade200),
           ),
         ),
@@ -79,10 +87,18 @@ class _RentLedgerAppState extends ConsumerState<RentLedgerApp> {
           seedColor: const Color(0xFF14532D),
           brightness: Brightness.dark,
         ),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            foregroundColor: Colors.white,
+            disabledBackgroundColor: Colors.grey.shade600,
+            disabledForegroundColor: Colors.white,
+          ),
+        ),
         cardTheme: CardThemeData(
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(16),
+            side: BorderSide(color: Colors.grey.shade800),
           ),
         ),
       ),
@@ -194,7 +210,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                         margin: const EdgeInsets.symmetric(horizontal: 3),
                         decoration: BoxDecoration(
                           color: i <= _step
-                              ? palette[i % palette.length]
+                              ? palette[0]
                               : Colors.grey.shade300,
                           borderRadius: BorderRadius.circular(99),
                         ),

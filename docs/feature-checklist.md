@@ -21,3 +21,13 @@ houses, sun or clouds (guard test). One question per wizard page, large bold.
 | Free vs Pro | Free 3 units + rewarded extra slot; Pro unlimited/PDF/import/no ads (Pro benefit only) |
 | Ads | 5 formats, real AdMob ids, Pro removes all |
 | Clarity | Natural Arabic, simple English, status/amount/date on every entry |
+
+## Final audit 1.2.1 vs competitors
+Added after audit: one-tap create this-month rent for all occupied
+properties (no duplicates), contracts-ending-soon list on home (60 days),
+button contrast fix (white foreground, light+dark).
+Intentionally absent (competitor heaviness, not promised): bank feed,
+online rent collection, tenant screening, push notifications. Everything
+else above is implemented and emulator-proven; value = Arabic clarity,
+partial-payment honesty, WhatsApp receipt/reminder, offline no account,
+generous free tier vs suite subscriptions.

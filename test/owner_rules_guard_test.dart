@@ -127,4 +127,39 @@ void main() {
     expect(art.contains('sun'), isFalse);
     expect(art.contains('0xFFFFC65C'), isFalse);
   });
+
+  test('no contractor/renovation contamination, plain rent labels', () {
+    for (final bad in ['مقاول', 'contractor', 'renovation', 'ترميم', 'هدم', 'bathroom regrout', 'المكتبة']) {
+      expect(lib.toLowerCase().contains(bad), isFalse, reason: bad);
+    }
+    final strings = read('lib/core/strings.dart');
+    expect(strings, contains('الشقق'));
+    expect(strings, contains('الدفعات'));
+    expect(strings, contains('تابع الشقق والمستأجرين'));
+  });
+
+  test('buttons have white foreground on colored backgrounds', () {
+    expect(read('lib/ui/helpers.dart'), contains('foregroundColor: Colors.white'));
+    expect(read('lib/app.dart'), contains('filledButtonTheme'));
+  });
+
+  test('Arabic copy is simple Fusha, no dialect words', () {
+    // Muhammad 2026-12-30: فصحى بسيطة واضحة, short common app words,
+    // never colloquial. Exact-token check so تأمين does not trip مين.
+    const dialect = {
+      'مين', 'هالشهر', 'لسا', 'شو', 'بدك', 'فاضية', 'متأخرين',
+      'قربت', 'تخلص', 'بثواني', 'شققك', 'مستأجريك', 'يندفع', 'اندفع',
+    };
+    for (final dir in ['lib', 'docs', 'store']) {
+      for (final f in Directory(dir).listSync(recursive: true).whereType<File>()) {
+        if (!RegExp(r'\.(dart|arb|md|txt)$').hasMatch(f.path)) continue;
+        final words = RegExp(r'[\u0600-\u06FF]+')
+            .allMatches(f.readAsStringSync())
+            .map((m) => m.group(0))
+            .toSet();
+        expect(words.intersection(dialect), isEmpty,
+            reason: 'dialect in ${f.path}: ${words.intersection(dialect)}');
+      }
+    }
+  });
 }

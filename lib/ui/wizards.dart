@@ -138,14 +138,16 @@ class ChoiceChips extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                 child: Text(
                   options[i].$2,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 19,
                     fontWeight: FontWeight.w800,
+                    color: selected == options[i].$1 ? Colors.white : null,
                   ),
                 ),
               ),
               selected: selected == options[i].$1,
-              selectedColor: palette[i % palette.length].withValues(alpha: 0.35),
+              selectedColor: palette[i % palette.length],
+              checkmarkColor: Colors.white,
               onSelected: (_) => onPick(options[i].$1),
             ),
         ],
