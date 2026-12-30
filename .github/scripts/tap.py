@@ -17,7 +17,7 @@ def dump():
     return out.decode("utf-8", "replace")
 
 
-def tap_text(text, tries=12):
+def tap_text(text, tries=8):
     for _ in range(tries):
         xml = dump()
         try:

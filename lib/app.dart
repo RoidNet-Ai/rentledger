@@ -30,16 +30,7 @@ class _RentLedgerAppState extends ConsumerState<RentLedgerApp> {
     routes: [
       GoRoute(
         path: '/',
-        builder: (context, _) {
-          final state = ref.watch(appStoreProvider);
-          return !state.loaded
-              ? const Scaffold(
-                  body: Center(child: CircularProgressIndicator()),
-                )
-              : state.onboardingDone
-                  ? const RootShell()
-                  : const OnboardingPage();
-        },
+        builder: (context, _) => const _RootGate(),
       ),
     ],
   );
@@ -341,5 +332,23 @@ class _RootShellState extends ConsumerState<RootShell> {
         ),
       ),
     );
+  }
+}
+
+
+/// Watches the store itself so finishing onboarding swaps to the shell
+/// without recreating the router.
+class _RootGate extends ConsumerWidget {
+  const _RootGate();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(appStoreProvider);
+    if (!state.loaded) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    return state.onboardingDone
+        ? const RootShell()
+        : const OnboardingPage();
   }
 }
