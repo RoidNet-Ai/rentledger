@@ -90,7 +90,7 @@ Future<bool> confirmDelete(BuildContext context, S s, String name) async {
           child: Text(s.cancel),
         ),
         FilledButton(
-          style: FilledButton.styleFrom(backgroundColor: Colors.red),
+          style: FilledButton.styleFrom(backgroundColor: Colors.red, foregroundColor: Colors.white),
           onPressed: () => Navigator.pop(context, true),
           child: Text(s.delete),
         ),
@@ -165,6 +165,9 @@ class BigButton extends StatelessWidget {
         child: FilledButton.icon(
           style: FilledButton.styleFrom(
             backgroundColor: color,
+            foregroundColor: Colors.white,
+            disabledBackgroundColor: Colors.grey.shade600,
+            disabledForegroundColor: Colors.white,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
             ),

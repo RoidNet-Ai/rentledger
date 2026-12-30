@@ -60,6 +60,14 @@ class _RentLedgerAppState extends ConsumerState<RentLedgerApp> {
           brightness: Brightness.light,
         ),
         scaffoldBackgroundColor: const Color(0xFFF7F5F0),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            foregroundColor: Colors.white,
+            disabledBackgroundColor: Colors.grey.shade600,
+            disabledForegroundColor: Colors.white,
+          ),
+        ),
+
         cardTheme: CardThemeData(
           elevation: 0,
           shape: RoundedRectangleBorder(
@@ -78,6 +86,13 @@ class _RentLedgerAppState extends ConsumerState<RentLedgerApp> {
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF14532D),
           brightness: Brightness.dark,
+        ),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            foregroundColor: Colors.white,
+            disabledBackgroundColor: Colors.grey.shade600,
+            disabledForegroundColor: Colors.white,
+          ),
         ),
         cardTheme: CardThemeData(
           elevation: 0,

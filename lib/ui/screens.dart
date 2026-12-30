@@ -304,6 +304,39 @@ class HomePage extends ConsumerWidget {
         ),
         const SizedBox(height: 10),
         BigButton(
+          label: s.createMonthRent,
+          icon: Icons.playlist_add_check,
+          color: palette[5],
+          onPressed: state.units.isEmpty
+              ? () => addUnitFlow(context, ref)
+              : () {
+                  var created = 0;
+                  for (final u in state.units.where((u) => u.occupied)) {
+                    final exists = state.entries.any((e) =>
+                        e.unitId == u.id &&
+                        e.kind == EntryKind.rent &&
+                        e.dueDate.year == now.year &&
+                        e.dueDate.month == now.month);
+                    if (exists || u.monthlyRent <= 0) continue;
+                    final lastDay = DateTime(now.year, now.month + 1, 0).day;
+                    ref.read(appStoreProvider.notifier).upsertEntry(
+                          MoneyEntry(
+                            id: '${newId()}-$created',
+                            unitId: u.id,
+                            kind: EntryKind.rent,
+                            amount: u.monthlyRent,
+                            dueDate: DateTime(now.year, now.month,
+                                u.dueDay.clamp(1, lastDay)),
+                          ),
+                        );
+                    created++;
+                  }
+                  toast(context,
+                      created > 0 ? s.monthRentDone : s.monthRentExists);
+                },
+        ),
+        const SizedBox(height: 10),
+        BigButton(
           label: s.addExpense,
           icon: Icons.build_circle,
           color: palette[1],
@@ -380,6 +413,25 @@ class HomePage extends ConsumerWidget {
             ),
           ],
         ),
+        if (state.units.any((u) =>
+            u.leaseEnd != null &&
+            u.leaseEnd!.isBefore(now.add(const Duration(days: 60))) &&
+            u.leaseEnd!.isAfter(now.subtract(const Duration(days: 1))))) ...[
+          SectionTitle(s.contractsEnding),
+          for (final u in state.units.where((u) =>
+              u.leaseEnd != null &&
+              u.leaseEnd!.isBefore(now.add(const Duration(days: 60))) &&
+              u.leaseEnd!.isAfter(now.subtract(const Duration(days: 1)))))
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.description_outlined),
+                title: Text(u.name,
+                    style: const TextStyle(fontWeight: FontWeight.w900)),
+                subtitle: Text(
+                    '${u.tenant} · ${s.leaseEnds}: ${dateLabel(u.leaseEnd!)}'),
+              ),
+            ),
+        ],
         if (late.isNotEmpty) ...[
           SectionTitle(s.lateList),
           for (final e in late.take(5)) EntryTile(entry: e),

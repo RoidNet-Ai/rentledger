@@ -137,4 +137,9 @@ void main() {
     expect(strings, contains('الدفعات'));
     expect(strings, contains('مين دفع ومين تأخر'));
   });
+
+  test('buttons have white foreground on colored backgrounds', () {
+    expect(read('lib/ui/helpers.dart'), contains('foregroundColor: Colors.white'));
+    expect(read('lib/app.dart'), contains('filledButtonTheme'));
+  });
 }

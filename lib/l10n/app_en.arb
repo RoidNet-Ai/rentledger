@@ -160,5 +160,9 @@
   "stillToCollect": "Still to collect this month",
   "lateList": "Late paying rent",
   "flatsWord": "properties",
-  "tenantsWord": "tenants"
+  "tenantsWord": "tenants",
+  "createMonthRent": "Create this month rent for all properties",
+  "monthRentDone": "This month rent created",
+  "monthRentExists": "This month rent already exists",
+  "contractsEnding": "Contracts ending soon"
 }
