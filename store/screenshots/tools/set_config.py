@@ -51,7 +51,7 @@ FRAMES = [
               "كل وحدة ومَن يسكنها"),
     ("unit_detail", "One unit, the whole story",
                     "وحدة واحدة، القصة كاملة",
-     {"all": (0, 2794), "play": (0, 2299), "ipad": (0, 2600)}),
+     {"all": (0, 2794), "play": (0, 2299), "ipad": (0, 2665)}),
     ("money", "Where the money went",
               "أين ذهب المال"),
     ("entry_wizard", "Record a payment in three taps",
@@ -62,7 +62,7 @@ FRAMES = [
                       "مَن تأخر هذا الشهر؟"),
     ("unit_statement", "Every payment, in one statement",
                        "كل دفعة في كشف حساب",
-     {"all": (0, 2790), "play": (0, 2290), "ipad": (0, 2650)}),
+     {"all": (0, 2790), "play": (0, 2290), "ipad": (0, 2705)}),
     ("onboarding", "Start with one unit",
                    "ابدأ بوحدة واحدة"),
 ]
