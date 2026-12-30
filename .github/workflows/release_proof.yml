@@ -71,10 +71,10 @@ jobs:
             sleep 5
             python3 .github/scripts/tap.py shot 05_home
             python3 .github/scripts/tap.py dump > home_ui.txt || true
-            python3 .github/scripts/tap.py tap "Add a flat or shop"
+            python3 .github/scripts/tap.py tap "Add property"
             sleep 3
             python3 .github/scripts/tap.py shot 06_first_unit_help
-            python3 .github/scripts/tap.py tap "Got it"
+            python3 .github/scripts/tap.py tap "OK"
             sleep 2
             adb shell input text "Flat2"
             python3 .github/scripts/tap.py tap "Next"
@@ -132,6 +132,24 @@ jobs:
             sleep 3
             python3 .github/scripts/tap.py shot 16_after_second_back
             adb shell dumpsys activity activities | grep -m1 -E "topResumedActivity|ResumedActivity" | tee top_activity.txt; grep -q "com.roidnet.rentledger" top_activity.txt && echo "STILL_RUNNING_AFTER_SECOND_BACK" || echo "EXITED_AFTER_SECOND_BACK"
+            adb shell pm clear com.roidnet.rentledger || true
+            adb shell cmd locale set-app-locales com.roidnet.rentledger --locales ar || true
+            adb shell monkey -p com.roidnet.rentledger -c android.intent.category.LAUNCHER 1 || true
+            sleep 10
+            python3 .github/scripts/tap.py shot 17_arabic_onboarding || true
+            python3 .github/scripts/tap.py tap "التالي" || true
+            python3 .github/scripts/tap.py tap "التالي" || true
+            python3 .github/scripts/tap.py tap "التالي" || true
+            python3 .github/scripts/tap.py tap "التالي" || true
+            python3 .github/scripts/tap.py tap "ابدأ" || true
+            sleep 6
+            python3 .github/scripts/tap.py shot 18_arabic_paywall || true
+            adb shell input tap 90 170 || true
+            sleep 4
+            adb shell input tap 90 170 || true
+            sleep 5
+            python3 .github/scripts/tap.py shot 19_arabic_home || true
+            python3 .github/scripts/tap.py dump > arabic_home_ui.txt || true
             adb shell logcat -d > logcat_full.txt
             grep -E "ADS:" logcat_full.txt | head -40 || true
             grep -q "FATAL EXCEPTION" logcat_full.txt && exit 1 || echo "no fatal crash"
