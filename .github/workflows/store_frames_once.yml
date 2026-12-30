@@ -7,6 +7,8 @@ on:
   push:
     paths:
       - ".github/workflows/store_frames_once.yml"
+      - "store/screenshots/tools/**"
+      - "test/store_shots_test.dart"
   workflow_dispatch:
 
 permissions:
