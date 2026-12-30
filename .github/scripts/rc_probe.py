@@ -37,7 +37,7 @@ for typ, body in [
 keys = {}
 for typ, a in apps.items():
     aid = a['id']
-    for path in [f'/v2/projects/{pid}/apps/{aid}/api_keys', f'/v2/projects/{pid}/apps/{aid}']:
+    for path in [f'/v2/projects/{pid}/apps/{aid}/public_api_keys', f'/v2/projects/{pid}/apps/{aid}/keys', f'/v2/projects/{pid}/api_keys', f'/v2/projects/{pid}/apps/{aid}']:
         s,d = call('GET', path)
         print('keys probe', typ, path.rsplit('/',1)[-1], s, list(d.keys()) if isinstance(d,dict) else type(d))
         items = d.get('items',[]) if isinstance(d,dict) else []
