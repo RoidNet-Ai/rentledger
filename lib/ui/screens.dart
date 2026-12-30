@@ -222,7 +222,8 @@ class HomePage extends ConsumerWidget {
     final expected =
         LedgerMath.expectedIn(state.entries, now.year, now.month);
     final overdue = LedgerMath.overdueTotal(state.entries, now);
-    final remaining = (expected - collected).clamp(0, double.infinity);
+    final remaining =
+        (expected - collected).clamp(0, double.infinity).toDouble();
     final late = state.entries.where((e) => e.isOverdue(now)).toList()
       ..sort((a, b) => a.dueDate.compareTo(b.dueDate));
     final dueSoon = state.entries
