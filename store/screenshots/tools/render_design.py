@@ -41,17 +41,28 @@ def repo_root(explicit=None):
 ROOT = None
 
 # ---------------------------------------------------------------------------
-# The design: green, orange and blue, coloured houses, one question a page.
+# The design: the app's own mature artwork. Navy ground, residential buildings in
+# dark green, teal and slate, brass rooflines, cream windows. No cartoon houses,
+# no sun, no clouds. Every drawing sits fully inside its frame at every size.
 # ---------------------------------------------------------------------------
 
-GREEN = "#0E7A5C"
-GREEN_DEEP = "#0A5741"
-ORANGE = "#F08A24"
-ORANGE_DEEP = "#C9681A"
-BLUE = "#1F6FD0"
-BLUE_DEEP = "#164F98"
-PAPER = "#F5F8F3"
-INK = "#102A33"
+NAVY = "#102A43"
+NAVY_DEEP = "#0B1F33"
+NAVY_INK = "#07182A"
+FOREST = "#14532D"
+FOREST_DEEP = "#0E3B20"
+TEAL = "#0F766E"
+STEEL = "#1E3A5F"
+SLATE = "#334155"
+CYAN = "#155E75"
+COPPER = "#C5A880"
+COPPER_DEEP = "#92400E"
+CREAM = "#F5E6C8"
+PALE = "#B4C8D7"
+INK = "#102A43"
+
+# The buildings, in the order they stand: navy, teal, slate, green, steel.
+TOWERS = [STEEL, TEAL, SLATE, FOREST, CYAN]
 
 PROFILES = {
     # apple-6.9 is the required class; apple-6.7 is the other accepted canvas.
@@ -66,6 +77,10 @@ PROFILES = {
     "play": dict(W=1080, H=1920, margin=74, head_top=238, head_max=830,
                  sizes=(78, 70, 62, 56), radius=44, border=8,
                  street_h=250, chip=104, gap=64),
+    # The 13-inch iPad, 2064x2752: the app runs on iPad, so the set needs it.
+    "ipad": dict(W=2064, H=2752, margin=150, head_top=380, head_max=1400,
+                 sizes=(150, 132, 116, 104), radius=92, border=14,
+                 street_h=370, chip=196, gap=120),
 }
 
 
@@ -81,68 +96,78 @@ def fonts_css(rtl):
 """
 
 
-def house_svg(x, y, w, colour, roof, k=1.0):
-    """One house: a body, a pitched roof and two windows. Read at 200 px wide."""
-    h = w * 0.78
-    body_h = h * 0.62
-    roof_h = h * 0.38
-    body_y = roof_h
+def tower_svg(x, y, w, h, colour, k=1.0):
+    """One residential building: a body, a brass roofline, a grid of windows.
+
+    Drawn from its own top-left corner, so the caller owns where it stands and
+    the caller can prove it stands inside the canvas.
+    """
+    roof = max(3.0, 5.0 * k)
+    win_w = w * 0.15
+    win_h = win_w * 1.2
+    cols = max(2, int(w / (win_w * 1.75)))
+    gapx = (w - cols * win_w) / (cols + 1)
+    rows = max(2, int((h - roof * 3) / (win_h * 2.0)))
+    gapy = (h - roof * 2 - rows * win_h) / (rows + 1)
+    wins = []
+    for c in range(cols):
+        for r in range(rows):
+            wx = gapx + c * (win_w + gapx)
+            wy = roof * 1.6 + gapy + r * (win_h + gapy)
+            lit = (c * 2 + r) % 3 == 0
+            wins.append(
+                '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" '
+                'fill="%s" opacity="%s"/>'
+                % (wx, wy, win_w, win_h, max(1.5, win_w * 0.18),
+                   CREAM if lit else "#FFFFFF", ".92" if lit else ".22"))
     return f"""
-<svg style="position:absolute;left:{x}px;top:{y}px" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
-  <path d="M0 {roof_h} L{w/2} 0 L{w} {roof_h} Z" fill="{roof}"/>
-  <rect x="{w*0.10}" y="{body_y}" width="{w*0.80}" height="{body_h}" rx="{w*0.05}" fill="{colour}"/>
-  <rect x="{w*0.20}" y="{body_y+body_h*0.16}" width="{w*0.18}" height="{body_h*0.24}" rx="{w*0.03}" fill="#FFFFFF" opacity=".92"/>
-  <rect x="{w*0.44}" y="{body_y+body_h*0.16}" width="{w*0.18}" height="{body_h*0.24}" rx="{w*0.03}" fill="#FFFFFF" opacity=".92"/>
-  <rect x="{w*0.36}" y="{body_y+body_h*0.56}" width="{w*0.20}" height="{body_h*0.44}" rx="{w*0.03}" fill="{roof}" opacity=".92"/>
+<svg style="position:absolute;left:{x:.1f}px;top:{y:.1f}px" width="{w:.1f}" height="{h:.1f}" viewBox="0 0 {w:.1f} {h:.1f}">
+  <rect x="0" y="0" width="{w:.1f}" height="{h:.1f}" rx="{max(2.0, 5*k):.1f}" fill="{colour}"/>
+  <rect x="0" y="0" width="{w:.1f}" height="{roof:.1f}" rx="{roof/2:.1f}" fill="{COPPER}"/>
+  {''.join(wins)}
 </svg>"""
 
 
-def street(p, card_bottom):
-    """A street of five coloured houses under the card, all of it on the canvas."""
+def skyline(p, card_bottom):
+    """Six residential buildings standing on one ground line, every one of them
+    fully inside the canvas: the tallest is measured against the room the frame
+    actually has below the card, not against a fixed height."""
     W, H = p["W"], p["H"]
     k = W / 1320.0
     band = p["street_h"]
-    house_w = 168 * k
-    gap = 22 * k
-    total = 5 * house_w + 4 * gap
-    x = (W - total) / 2.0
-    top = card_bottom + int(34 * k)
-    house_h = house_w * 0.78
-    if top + house_h > H - int(30 * k):
-        raise SystemExit("street does not fit under the card: needs %d px, has %d"
-                         % (int(house_h), int(H - int(30 * k) - top)))
-    y = top + (band - house_h) / 2.0
-    specs = [
-        (GREEN, GREEN_DEEP), (BLUE, BLUE_DEEP), (ORANGE, ORANGE_DEEP),
-        (BLUE, BLUE_DEEP), (GREEN, GREEN_DEEP),
-    ]
-    out = []
-    for i, (c, r) in enumerate(specs):
-        lift = 26 * k if i == 2 else 0
-        out.append(house_svg(x + i * (house_w + gap), y - lift, house_w, c, r))
+    ground = H - int(34 * k)
+    n = 6
+    gap = 24 * k
+    tw = (W - 2 * int(56 * k) - (n - 1) * gap) / n
+    room = band - int(34 * k)
+    fracs = [0.58, 0.84, 0.68, 1.0, 0.62, 0.78]
+    tallest = room * 0.92
+    x0 = (W - (n * tw + (n - 1) * gap)) / 2.0
+    out = [f"""<svg style="position:absolute;left:0;top:{ground}px" width="{W}" height="{H-ground}" viewBox="0 0 {W} {H-ground}">
+  <rect x="0" y="0" width="{W}" height="{H-ground}" fill="{NAVY_INK}"/>
+  <rect x="0" y="0" width="{W}" height="{max(2.0, 3*k):.1f}" fill="{COPPER}"/>
+</svg>"""]
+    for i, f in enumerate(fracs):
+        h = tallest * f
+        y = ground - h
+        if y < card_bottom + int(34 * k):
+            raise SystemExit(
+                "the skyline runs into the card on %s: buildings need %d px, the "
+                "frame has %d" % (p.get("name", "canvas"), int(h),
+                                  int(ground - card_bottom - int(34 * k))))
+        out.append(tower_svg(x0 + i * (tw + gap), y, tw, h, TOWERS[i % len(TOWERS)], k))
     return "".join(out)
 
 
-def coin_svg(size, x, y, colour=ORANGE, ring="#FFFFFF"):
-    r = size / 2.0
-    return f"""
-<svg style="position:absolute;left:{x}px;top:{y}px" width="{size}" height="{size}" viewBox="0 0 {size} {size}">
-  <circle cx="{r}" cy="{r}" r="{r-2}" fill="{colour}"/>
-  <circle cx="{r}" cy="{r}" r="{r*0.66}" fill="none" stroke="{ring}" stroke-width="{size*0.055}" opacity=".9"/>
-  <rect x="{r*0.44}" y="{r*0.42}" width="{size*0.12}" height="{size*0.40}" rx="{size*0.05}" fill="{ring}"/>
-  <rect x="{r*0.62}" y="{r*0.56}" width="{size*0.12}" height="{size*0.26}" rx="{size*0.05}" fill="{ring}"/>
-</svg>"""
-
-
-def ledger_svg(size, x, y, colour=BLUE, paper="#FFFFFF"):
-    r = size * 0.22
-    return f"""
-<svg style="position:absolute;left:{x}px;top:{y}px" width="{size}" height="{size}" viewBox="0 0 {size} {size}">
-  <rect x="0" y="{size*0.08}" width="{size}" height="{size*0.84}" rx="{r}" fill="{colour}"/>
-  <rect x="{size*0.14}" y="{size*0.22}" width="{size*0.72}" height="{size*0.56}" rx="{r*0.5}" fill="{paper}" opacity=".95"/>
-  <rect x="{size*0.24}" y="{size*0.34}" width="{size*0.30}" height="{size*0.07}" rx="{size*0.035}" fill="{colour}" opacity=".55"/>
-  <rect x="{size*0.24}" y="{size*0.47}" width="{size*0.52}" height="{size*0.07}" rx="{size*0.035}" fill="{colour}" opacity=".38"/>
-  <rect x="{size*0.24}" y="{size*0.60}" width="{size*0.40}" height="{size*0.07}" rx="{size*0.035}" fill="{colour}" opacity=".38"/>
+def mark_svg(size):
+    """The pill's mark: one building with a brass roof, read at 30 px."""
+    return f"""<svg style="position:static;display:block" width="{size}" height="{size}" viewBox="0 0 100 100">
+  <rect x="24" y="16" width="52" height="70" rx="7" fill="{COPPER}"/>
+  <rect x="24" y="16" width="52" height="9" rx="4" fill="{CREAM}"/>
+  <rect x="33" y="34" width="13" height="15" rx="2" fill="{NAVY_DEEP}"/>
+  <rect x="54" y="34" width="13" height="15" rx="2" fill="{NAVY_DEEP}"/>
+  <rect x="33" y="58" width="13" height="15" rx="2" fill="{NAVY_DEEP}"/>
+  <rect x="54" y="58" width="13" height="15" rx="2" fill="{NAVY_DEEP}"/>
 </svg>"""
 
 
@@ -188,7 +213,7 @@ def canvas_html(lang, headline, phone_inner, cap_ratio, profile):
 
     size = headline_size(headline, p["sizes"], p["head_max"])
     nlines = wrap_lines(headline, size, p["head_max"], rtl)
-    lh = size * (1.34 if rtl else 1.18)
+    lh = size * (1.32 if rtl else 1.16)
     head_h = int(lh * nlines)
 
     card_top = p["head_top"] + head_h + int(p["gap"] * 0.6)
@@ -209,37 +234,45 @@ def canvas_html(lang, headline, phone_inner, cap_ratio, profile):
     card_bottom = card_top + card_h
 
     pill_size = int(44 * k)
-    chip = p["chip"]
+    rule_w = int(132 * k)
+    rule_top = p["head_top"] + head_h + int(p["gap"] * 0.34)
+    grid = int(96 * k)
     return f"""<!doctype html><html lang="{lang}" dir="{'rtl' if rtl else 'ltr'}"><head>
 <meta charset="utf-8"><style>{fonts_css(rtl)}
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{width:{W}px;height:{H}px;overflow:hidden;background:{PAPER}}}
+body{{width:{W}px;height:{H}px;overflow:hidden;background:{NAVY_DEEP}}}
 .canvas{{position:relative;width:{W}px;height:{H}px;overflow:hidden;
-  background:linear-gradient(178deg,#FFFFFF 0%,{PAPER} 52%,#E9F3EC 100%);font-family:{fam};color:{INK}}}
-.blob{{position:absolute;border-radius:50%}}
+  background:linear-gradient(168deg,#12304D 0%,{NAVY} 44%,{NAVY_DEEP} 100%);
+  font-family:{fam};color:#FFFFFF}}
+/* The app's own ledger grid, at the same weight it draws it in the skyline art. */
+.grid{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px {grid}px),
+                   repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px {grid}px)}}
+.glow{{position:absolute;width:{int(1100*k)}px;height:{int(1100*k)}px;left:-{int(330*k)}px;top:-{int(320*k)}px;
+  background:radial-gradient(circle,rgba(197,168,128,.20) 0%,rgba(197,168,128,0) 68%)}}
 .brand{{position:absolute;top:{int(84*k)}px;left:0;right:0;display:flex;justify-content:center}}
-.brand span{{display:inline-flex;align-items:center;gap:{int(14*k)}px;background:#FFFFFF;
-  border:1px solid rgba(16,42,51,.09);border-radius:{int(999*k)}px;
+.brand span{{display:inline-flex;align-items:center;gap:{int(14*k)}px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(197,168,128,.45);border-radius:{int(999*k)}px;
   padding:{int(12*k)}px {int(30*k)}px;font-size:{int(32*k)}px;font-weight:700;
-  letter-spacing:.01em;color:{INK};box-shadow:0 10px 26px rgba(16,42,51,.07)}}
+  letter-spacing:.01em;color:{CREAM};box-shadow:0 10px 26px rgba(0,0,0,.28)}}
 .headline{{position:absolute;top:{p['head_top']}px;left:{m}px;right:{m}px;text-align:center;
-  font-weight:800;font-size:{size}px;line-height:{lh/size:.3f};letter-spacing:-0.012em}}
+  font-weight:800;font-size:{size}px;line-height:{lh/size:.3f};letter-spacing:-0.012em;color:#FFFFFF}}
+.rule{{position:absolute;top:{rule_top}px;left:{(W-rule_w)//2}px;width:{rule_w}px;
+  height:{max(3,int(4*k))}px;border-radius:{int(2*k)}px;background:{COPPER}}}
 .phone{{position:absolute;left:{card_left}px;top:{card_top}px;width:{card_w}px;
   height:{card_h}px;border-radius:{p['radius']}px;overflow:hidden;background:#FFFFFF;
-  border:{p['border']}px solid #FFFFFF;box-shadow:0 44px 104px rgba(16,42,51,.20)}}
+  border:{p['border']}px solid #FFFFFF;box-shadow:0 44px 104px rgba(0,0,0,.45)}}
 .scaler{{position:absolute;top:0;left:0;width:396px;transform-origin:top left;transform:scale({scale:.5f})}}
 .screen{{width:396px;position:relative;line-height:0}}
 .screen img{{display:block;width:396px}}
 </style></head><body><div class="canvas">
-<div class="blob" style="width:{int(900*k)}px;height:{int(900*k)}px;left:-{int(300*k)}px;top:-{int(260*k)}px;background:radial-gradient(circle,{GREEN}22 0%,{GREEN}00 70%)"></div>
-<div class="blob" style="width:{int(860*k)}px;height:{int(860*k)}px;right:-{int(320*k)}px;top:{int(90*k)}px;background:radial-gradient(circle,{BLUE}1E 0%,{BLUE}00 70%)"></div>
-<div class="blob" style="width:{int(760*k)}px;height:{int(760*k)}px;left:-{int(220*k)}px;top:{int(620*k)}px;background:radial-gradient(circle,{ORANGE}1C 0%,{ORANGE}00 70%)"></div>
-<div class="brand"><span>{inline(ledger_svg(pill_size, 0, 0, colour=GREEN))}{name}</span></div>
-{coin_svg(chip, int(64*k), int(168*k))}
-{ledger_svg(int(chip*0.92), W - int(64*k) - int(chip*0.92), int(178*k), colour=BLUE)}
+<div class="grid"></div>
+<div class="glow"></div>
+<div class="brand"><span>{mark_svg(pill_size)}{name}</span></div>
 <div class="headline">{headline.replace(chr(10), '<br>')}</div>
+<div class="rule"></div>
 <div class="phone"><div class="scaler"><div class="screen"><img src="{phone_inner}"></div></div></div>
-{street(p, card_bottom)}
+{skyline(p, card_bottom)}
 </div></body></html>"""
 
 
@@ -264,7 +297,8 @@ def shot(html, path, size):
 
 
 def capture_path(name, lang, profile):
-    key = "captures_dir_play" if profile == "play" else "captures_dir"
+    key = {"play": "captures_dir_play", "ipad": "captures_dir_ipad"}.get(
+        profile, "captures_dir")
     d = cfg.APP.get(key) or "store/captures"
     return os.path.join(ROOT, d, name + ("_ar" if lang == "ar" else "") + ".png")
 
@@ -317,7 +351,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True, help="absolute output root, e.g. $PWD/store/screenshots")
     ap.add_argument("--langs", default="en,ar")
-    ap.add_argument("--only", default="apple-6.9,apple-6.7,play")
+    ap.add_argument("--only", default="apple-6.9,apple-6.7,play,ipad")
     ap.add_argument("--repo")
     a = ap.parse_args()
     global ROOT
@@ -354,6 +388,8 @@ def main():
                     dest = os.path.join(out_root, "google-play", lang, "%02d.png" % i)
                 elif profile == "apple-6.9":
                     dest = os.path.join(out_root, "app-store", lang, "%02d.png" % i)
+                elif profile == "ipad":
+                    dest = os.path.join(out_root, "app-store", "ipad", lang, "%02d.png" % i)
                 else:
                     dest = os.path.join(out_root, "app-store", "1290", lang, "%02d.png" % i)
                 written.append(frame(entry, lang, dest, profile))
@@ -365,82 +401,73 @@ def main():
 # The icon and the three marketing images
 # ---------------------------------------------------------------------------
 
-def icon_html(size):
-    """House, ledger and coin in one mark: a roof, a page with ruled lines and a
-    coin. Read at 48 px, so it is three shapes and no detail."""
-    k = size / 1024.0
-    return f"""<!doctype html><html><head><meta charset="utf-8"><style>
-*{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:{size}px;height:{size}px;overflow:hidden}}
-.i{{position:relative;width:{size}px;height:{size}px;border-radius:{int(224*k)}px;overflow:hidden;
-  background:linear-gradient(155deg,{GREEN} 0%,{GREEN_DEEP} 100%)}}
-.sun{{position:absolute;left:{int(120*k)}px;top:{int(110*k)}px;width:{int(250*k)}px;height:{int(250*k)}px;
-  border-radius:50%;background:{ORANGE};opacity:.30}}
-.house{{position:absolute;left:{int(196*k)}px;top:{int(250*k)}px;width:{int(632*k)}px}}
-.coin{{position:absolute;left:{int(600*k)}px;top:{int(560*k)}px;width:{int(330*k)}px;height:{int(330*k)}px;
-  border-radius:50%;background:{ORANGE};border:{int(26*k)}px solid #FFFFFF;
-  box-shadow:0 {int(18*k)}px {int(40*k)}px rgba(0,0,0,.22)}}
-.coin i{{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:{int(120*k)}px;height:{int(150*k)}px;border-radius:{int(16*k)}px;background:#FFFFFF;opacity:.92}}
-.coin i.b{{left:62%;top:58%;width:{int(70*k)}px;height:{int(96*k)}px;opacity:.75}}
-</style></head><body><div class="i">
-<div class="sun"></div>
-<div class="house">
-<svg width="100%" viewBox="0 0 632 470">
-  <path d="M0 196 L316 0 L632 196 Z" fill="#FFFFFF"/>
-  <rect x="58" y="196" width="516" height="274" rx="44" fill="#FFFFFF"/>
-  <rect x="150" y="268" width="332" height="202" rx="24" fill="{PAPER}"/>
-  <rect x="196" y="312" width="240" height="20" rx="10" fill="{GREEN}" opacity=".55"/>
-  <rect x="196" y="360" width="180" height="20" rx="10" fill="{GREEN}" opacity=".38"/>
-  <rect x="196" y="408" width="210" height="20" rx="10" fill="{GREEN}" opacity=".38"/>
-</svg>
-</div>
-<div class="coin"><i></i><i class="b"></i></div>
-</div></body></html>"""
-
-
 def icon(out_dir, size, name):
-    return shot(icon_html(size), os.path.join(out_dir, name), (size, size))
+    """The store icon is the app's own launcher icon, resized.
+
+    store/icon-1024.png is the mark the app ships, so the store and the home
+    screen cannot drift apart. Nothing is redrawn here.
+    """
+    from PIL import Image
+    src = os.path.join(ROOT, "store", "icon-1024.png")
+    if not os.path.exists(src):
+        raise SystemExit("the app's own icon is missing: %s" % src)
+    im = Image.open(src).convert("RGBA")
+    if im.size != (size, size):
+        im = im.resize((size, size), Image.LANCZOS)
+    path = os.path.join(out_dir, name)
+    d = os.path.dirname(path)
+    if d:
+        os.makedirs(d, exist_ok=True)
+    im.save(path)
+    return path
 
 
 def feature_html(lang):
+    """1024x500. One centred block of words over one skyline that spans the whole
+    width, so neither half of the banner is empty and nothing sits off centre in
+    either language."""
     rtl = lang == "ar"
     fam = "'Almarai', sans-serif" if rtl else "'Noto Sans', 'Almarai', sans-serif"
     name = cfg.APP["name_ar"] if rtl else cfg.APP["name_en"]
     promise = cfg.COPY["promise_ar"] if rtl else cfg.COPY["promise_en"]
-    # The words own one half of the banner and the street owns the other: the
-    # coin sits over the middle house, never over a letter. The last version put
-    # the coin at x=420, which is inside the headline block, and it covered the
-    # end of the second line.
-    text_w = 540
-    text_left = 64 if not rtl else 1024 - 64 - text_w
-    hw, gap = 92, 18
-    total = 5 * hw + 4 * gap
-    sx = 470 if not rtl else 1024 - 470 - total
-    hh = hw * 0.78
-    sy = 500 - 30 - hh
-    coin = 104
-    coin_x = sx + 2 * (hw + gap) + (hw - coin) / 2.0
-    coin_y = sy - coin - 26
-    specs = [(GREEN, GREEN_DEEP), (BLUE, BLUE_DEEP), (ORANGE, ORANGE_DEEP),
-             (BLUE, BLUE_DEEP), (GREEN, GREEN_DEEP)]
-    houses = "".join(
-        house_svg(sx + i * (hw + gap), sy - (14 if i == 2 else 0), hw, c, r)
-        for i, (c, r) in enumerate(specs))
+    W, H = 1024, 500
+    ground = H - 26
+    n = 6
+    gap = 18
+    tw = (W - 2 * 46 - (n - 1) * gap) / n
+    fracs = [0.56, 0.86, 0.66, 1.0, 0.60, 0.76]
+    tallest = 196.0
+    x0 = (W - (n * tw + (n - 1) * gap)) / 2.0
+    towers = "".join(
+        tower_svg(x0 + i * (tw + gap), ground - tallest * f, tw, tallest * f,
+                  TOWERS[i % len(TOWERS)], 0.78)
+        for i, f in enumerate(fracs))
     return f"""<!doctype html><html lang="{lang}" dir="{'rtl' if rtl else 'ltr'}"><head><meta charset="utf-8"><style>
 {fonts_css(rtl)}
 *{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:1024px;height:500px;overflow:hidden}}
-.f{{position:relative;width:1024px;height:500px;overflow:hidden;font-family:{fam};color:{INK};
-  background:linear-gradient(120deg,#FFFFFF 0%,{PAPER} 55%,#E7F2EA 100%)}}
-.txt{{position:absolute;top:104px;left:{text_left}px;width:{text_w}px;
-  text-align:{'right' if rtl else 'left'}}}
-h1{{font-size:44px;line-height:1.15;font-weight:800;letter-spacing:-0.01em}}
-p{{margin-top:18px;font-size:26px;line-height:1.35;font-weight:400;color:#33505A;white-space:pre-line}}
+body{{width:{W}px;height:{H}px;overflow:hidden}}
+.f{{position:relative;width:{W}px;height:{H}px;overflow:hidden;font-family:{fam};color:#FFFFFF;
+  background:linear-gradient(168deg,#12304D 0%,{NAVY} 46%,{NAVY_DEEP} 100%)}}
+.grid{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 64px),
+                   repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 64px)}}
+.glow{{position:absolute;width:760px;height:760px;left:-190px;top:-330px;
+  background:radial-gradient(circle,rgba(197,168,128,.22) 0%,rgba(197,168,128,0) 68%)}}
+.txt{{position:absolute;top:52px;left:60px;right:60px;text-align:center}}
+.pill{{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(197,168,128,.45);border-radius:999px;padding:8px 22px;
+  font-size:22px;font-weight:700;color:{CREAM}}}
+h1{{margin-top:20px;font-size:46px;line-height:1.14;font-weight:800;letter-spacing:-0.01em;color:#FFFFFF}}
+p{{margin-top:12px;font-size:24px;line-height:1.3;font-weight:400;color:{PALE};white-space:pre-line}}
+.rule{{margin:16px auto 0;width:96px;height:4px;border-radius:2px;background:{COPPER}}}
+.ground{{position:absolute;left:0;top:{ground}px;width:{W}px;height:{H-ground}px;background:{NAVY_INK}}}
+.ground i{{position:absolute;left:0;top:0;width:{W}px;height:3px;background:{COPPER}}}
 </style></head><body><div class="f">
-<div class="txt"><h1>{name}</h1><p>{promise}</p></div>
-{houses}
-{coin_svg(coin, int(coin_x), int(coin_y))}
+<div class="grid"></div>
+<div class="glow"></div>
+<div class="txt"><span class="pill">{mark_svg(22)}{name}</span><h1>{cfg.COPY['promise_head_ar' if rtl else 'promise_head_en']}</h1><div class="rule"></div><p>{promise}</p></div>
+{towers}
+<div class="ground"><i></i></div>
 </div></body></html>"""
 
 
@@ -472,25 +499,28 @@ def marketing_html(lang, w, h, headline, card_w):
     return f"""<!doctype html><html lang="{lang}" dir="{'rtl' if rtl else 'ltr'}"><head><meta charset="utf-8"><style>
 {fonts_css(rtl)}
 *{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:{w}px;height:{h}px;overflow:hidden}}
-.m{{position:relative;width:{w}px;height:{h}px;overflow:hidden;font-family:{fam};color:{INK};
-  background:linear-gradient(120deg,#FFFFFF 0%,{PAPER} 52%,#E7F2EA 100%)}}
+body{{width:{w}px;height:{h}px;overflow:hidden;background:{NAVY_DEEP}}}
+.m{{position:relative;width:{w}px;height:{h}px;overflow:hidden;font-family:{fam};color:#FFFFFF;
+  background:linear-gradient(168deg,#12304D 0%,{NAVY} 46%,{NAVY_DEEP} 100%)}}
+.grid{{position:absolute;left:0;top:0;width:{w}px;height:{h}px;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px {int(96*k)}px),
+                   repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px {int(96*k)}px)}}
 .pill{{position:absolute;top:{int(h*0.5 - 330*k)}px;left:{text_left}px;width:{text_w}px}}
-.pill span{{display:inline-flex;align-items:center;gap:{int(16*k)}px;background:#FFFFFF;
-  border:1px solid rgba(16,42,51,.09);border-radius:{int(999*k)}px;padding:{int(16*k)}px {int(40*k)}px;
-  font-size:{int(40*k)}px;font-weight:700;box-shadow:0 {int(10*k)}px {int(26*k)}px rgba(16,42,51,.07)}}
+.pill span{{display:inline-flex;align-items:center;gap:{int(16*k)}px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(197,168,128,.45);border-radius:{int(999*k)}px;padding:{int(16*k)}px {int(40*k)}px;
+  font-size:{int(40*k)}px;font-weight:700;color:{CREAM};box-shadow:0 {int(10*k)}px {int(26*k)}px rgba(0,0,0,.28)}}
 h1{{position:absolute;top:{int(h*0.5 - 210*k)}px;left:{text_left}px;width:{text_w}px;
-  font-size:{head_size}px;line-height:1.12;font-weight:800;letter-spacing:-0.015em}}
+  font-size:{head_size}px;line-height:1.12;font-weight:800;letter-spacing:-0.015em;color:#FFFFFF}}
 .phone{{position:absolute;left:{card_left}px;top:{card_top}px;width:{card_w}px;
   height:{card_h}px;border-radius:{int(72*k)}px;overflow:hidden;background:#FFFFFF;border:8px solid #FFFFFF;
-  box-shadow:0 {int(50*k)}px {int(120*k)}px rgba(16,42,51,.22)}}
+  box-shadow:0 {int(50*k)}px {int(120*k)}px rgba(0,0,0,.45)}}
 .scaler{{position:absolute;top:0;left:0;width:396px;transform-origin:top left;transform:scale({inner/396.0:.5f})}}
 .scaler img{{display:block;width:396px}}
 </style></head><body><div class="m">
-<div class="pill"><span>{inline(ledger_svg(int(40*k), 0, 0, colour=GREEN))}{name}</span></div>
+<div class="grid"></div>
+<div class="pill"><span>{mark_svg(int(44*k))}{name}</span></div>
 <h1>{headline}</h1>
 <div class="phone"><div class="scaler"><img src="{src}"></div></div>
-{coin_svg(int(150*k), text_left - int(120*k) if not rtl else text_left + text_w + int(30*k), int(h*0.5 + 60*k))}
 </div></body></html>"""
 
 

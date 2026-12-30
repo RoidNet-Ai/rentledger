@@ -26,10 +26,12 @@ phone screen and ends where the screen ends.
 APP = {
     "name_en": "Rent Ledger: Landlord Records",
     "name_ar": "دفتر الإيجار: سجلات المالك",
-    "palette": dict(green="#0E7A5C", orange="#F08A24", blue="#1F6FD0",
-                    paper="#F5F8F3", ink="#102A33"),
+    "palette": dict(navy="#102A43", navy_deep="#0B1F33", forest="#14532D",
+                    teal="#0F766E", slate="#334155", copper="#C5A880",
+                    cream="#F5E6C8"),
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures_play",
+    "captures_dir_ipad": "store/captures_ipad",
 }
 
 # capture, headline en, headline ar[, cut]
@@ -43,12 +45,13 @@ FRAMES = [
     ("home", "Who paid this month?",
              "مَن دفع هذا الشهر؟"),
     ("reports", "What the year looks like",
-                "كيف تبدو السنة"),
+                "سنتك كلها بلمحة",
+     {"all": (0, 2830), "ipad": (0, 1850), "play": (0, 2340)}),
     ("units", "Every unit, and who is in it",
               "كل وحدة ومَن يسكنها"),
     ("unit_detail", "One unit, the whole story",
                     "وحدة واحدة، القصة كاملة",
-     {"all": (0, 2794), "play": (0, 2299)}),
+     {"all": (0, 2794), "play": (0, 2299), "ipad": (0, 2600)}),
     ("money", "Where the money went",
               "أين ذهب المال"),
     ("entry_wizard", "Record a payment in three taps",
@@ -59,7 +62,7 @@ FRAMES = [
                       "مَن تأخر هذا الشهر؟"),
     ("unit_statement", "Every payment, in one statement",
                        "كل دفعة في كشف حساب",
-     {"all": (0, 2790), "play": (0, 2290)}),
+     {"all": (0, 2790), "play": (0, 2290), "ipad": (0, 2650)}),
     ("onboarding", "Start with one unit",
                    "ابدأ بوحدة واحدة"),
 ]
@@ -72,6 +75,9 @@ SKIP_PLAY = {"unit_statement", "onboarding"}
 COPY = {
     "promise_en": "Rent, deposits and repairs,\nunit by unit, month by month",
     "promise_ar": "الإيجار والتأمينات والإصلاحات،\nوحدة وحدة وشهر شهر",
+    # The feature graphic's one line: short enough to stand at 46 px in 1024.
+    "promise_head_en": "Every unit, every payment, one ledger",
+    "promise_head_ar": "كل وحدة وكل دفعة في دفتر واحد",
     "header_en": "One ledger for every unit you rent out",
     "header_ar": "دفتر واحد لكل وحدة تؤجّرها",
     "search_en": "Know who paid, and who is behind",
