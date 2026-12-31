@@ -153,19 +153,6 @@ Map<String, Object?> _seed(bool arabic) {
       'colorSeed': 5,
       'notes': '',
     },
-    {
-      'id': 'u7',
-      'name': arabic ? 'ستوديو 6' : 'Studio 6',
-      'tenant': arabic ? 'ريم قاسم' : 'Reem Qasem',
-      'tenantPhone': '',
-      'monthlyRent': 15000,
-      'dueDay': 10,
-      'deposit': 1500,
-      'leaseStart': '2026-01-01T00:00:00.000',
-      'leaseEnd': '2026-12-31T00:00:00.000',
-      'colorSeed': 6,
-      'notes': '',
-    },
   ];
   final entries = <Map<String, Object?>>[];
   var n = 0;
