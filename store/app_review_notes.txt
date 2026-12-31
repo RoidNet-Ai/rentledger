@@ -10,9 +10,12 @@ remaining balance. Reports show monthly bars, expense donut, per-unit totals,
 calculators, CSV export and backup. Free tier: 3 units, unlimited records,
 reports and CSV. A rewarded ad opens one extra unit slot.
 
-Pro (weekly, monthly, yearly with 7-day trial, lifetime, plus discount
-yearly/lifetime on the discount offer) unlocks unlimited units, PDF
-statements, backup import and removes all ads. Purchases use RevenueCat;
+Pro unlocks unlimited units, PDF statements, backup import and removes
+all ads. Products (USD base, stores localize): pro_weekly 2.99,
+pro_monthly 5.99, pro_yearly 29.99 with 7-day free trial, pro_lifetime
+39.99; discount offer: pro_yearly_discount 19.99, pro_lifetime_discount
+29.99. Apple product ids carry the com.roidnet.rentledger prefix.
+Restore Purchases is on the paywall. Purchases use RevenueCat;
 ads use Google AdMob, non-personalized, no App Tracking Transparency prompt
 and no tracking. Data stays on the device; there is no server and no bank
 connection. The app is in English and Arabic with full RTL and Latin digits.
