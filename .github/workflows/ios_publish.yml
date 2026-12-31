@@ -27,11 +27,11 @@ on:
       build_name:
         description: 'CFBundleShortVersionString (ASC version)'
         required: false
-        default: '1.3.2'
+        default: '1.3.3'
       build_number:
         description: 'CFBundleVersion (build number)'
         required: false
-        default: '8'
+        default: '9'
       upload:
         description: 'Upload to ASC/TestFlight after building (false: build + verify only)'
         type: boolean
