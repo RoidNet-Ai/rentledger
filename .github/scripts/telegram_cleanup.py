@@ -11,8 +11,8 @@ async def main():
     except Exception:
         await client.get_dialogs()
         target = await client.get_input_entity(int(raw))
-    apk = sys.argv[1] if len(sys.argv) > 1 else 'rentledger-1.3.1.apk'
-    caption = 'دفتر الإيجار rentledger 1.3.1+7 — Muse'
+    apk = sys.argv[1] if len(sys.argv) > 1 else 'rentledger-1.3.3.apk'
+    caption = 'دفتر الإيجار rentledger 1.3.3+9 — Muse'
     sent = await client.send_file(target, apk, caption=caption)
     print('sent rentledger APK', sent.id, caption)
     keep = sent.id
