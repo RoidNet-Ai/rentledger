@@ -135,6 +135,14 @@ String _seed({required bool empty}) {
             'note': '', 'receiptPath': '',
           },
           {
+            // Last month, unpaid: this is the entry that makes "Who is behind
+            // this month?" a picture with something in it.
+            'id': 'e7', 'unitId': 'u3', 'kind': 'rent', 'amount': 9500.0,
+            'dueDate': _iso(DateTime(y, m - 1, 5)), 'paidAmount': 0.0,
+            'method': 'cash', 'category': 'rent', 'note': '',
+            'receiptPath': '',
+          },
+          {
             'id': 'e6', 'unitId': 'u2', 'kind': 'expense', 'amount': 640.0,
             'dueDate': _iso(day(14)), 'paidAmount': 640.0,
             'paidDate': _iso(day(14)), 'method': 'card', 'category': 'repair',
@@ -159,7 +167,12 @@ String _seed({required bool empty}) {
 }
 
 Future<ProviderContainer> _boot(String lang, {bool empty = false}) async {
-  SharedPreferences.setMockInitialValues({'rentledger_state_v2': _seed(empty: empty)});
+  SharedPreferences.setMockInitialValues({
+    'rentledger_state_v2': _seed(empty: empty),
+    // load() reads Pro from this key, not from the state JSON: without it the
+    // free-tier card comes back even though the seed says isPro.
+    'pro_entitlement': true,
+  });
   final c = ProviderContainer();
   await c.read(appStoreProvider.notifier).load();
   c.read(appStoreProvider.notifier).setLanguage(lang);
