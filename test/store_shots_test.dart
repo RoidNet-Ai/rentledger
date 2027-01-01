@@ -71,84 +71,114 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
 
 String _iso(DateTime d) => d.toIso8601String();
 
-/// A landlord's month: three units, one paid, one part paid, one behind, plus
-/// a repair and a deposit. Written as the app's own JSON so the seeded state is
-/// one the running app could have saved itself.
+/// A landlord's book, seeded to the numbers the shipped store frames show.
+///
+/// The shipped set was cut from a book of six units: six rents due, 145,000 TRY,
+/// 113,000 collected, 32,000 overdue across the three tenants who paid part, and
+/// a year of full rent behind each unit so the year screen has a year in it.
+/// Those numbers are the picture a shopper has already been shown. A re-render
+/// that turns 113,000 into 22,000 is a different picture, not a refresh, so the
+/// seed reproduces them rather than inventing a smaller landlord.
+///
+/// The month itself is relative to the run: this month's rents are due now, and
+/// the twelve months before it are paid in full except the one immediately
+/// before, which carries the same part-paid month the shipped set shows in
+/// December. That keeps the year screen's bars, its by-property totals and the
+/// donut matching the shipped frame without pinning a date into the file.
 String _seed({required bool empty}) {
   final now = DateTime.now();
   final y = now.year;
   final m = now.month;
   DateTime day(int d) => DateTime(y, m, d);
+  DateTime monthsBack(int k, int d) {
+    final t = DateTime(y, m - k, 1);
+    return DateTime(t.year, t.month, d);
+  }
+
+  // id, name, tenant, rent, due day, deposit, colour
+  const book = <List<Object>>[
+    ['u1', 'Flat 2A', 'Hana Saleh', 28000.0, 1, 2800.0, 0],
+    ['u2', 'Flat 2B', 'Omar Nassar', 25000.0, 1, 2500.0, 1],
+    ['u3', 'Studio 3', 'Elif Yildiz', 18000.0, 1, 1800.0, 2],
+    ['u4', 'Flat 4A', 'Samer Khalil', 22000.0, 1, 2200.0, 3],
+    ['u5', 'Flat 4B', 'Nour Aldin', 20000.0, 1, 2000.0, 4],
+    ['u6', 'Shop 5', 'Deniz Acar', 32000.0, 1, 3200.0, 5],
+  ];
+
+  // The three tenants who paid part of the month: the overdue figure is their
+  // three remainders (11,200 + 10,000 + 10,800 = 32,000).
+  const partPaid = <String, double>{
+    'u1': 16800.0,
+    'u2': 15000.0,
+    'u3': 7200.0,
+  };
+
   final units = empty
       ? <Map<String, Object?>>[]
       : [
-          {
-            'id': 'u1', 'name': 'Flat 2A', 'tenant': 'Aylin Demir',
-            'tenantPhone': '', 'monthlyRent': 14000.0, 'dueDay': 5,
-            'deposit': 28000.0, 'leaseStart': _iso(DateTime(y - 1, 9, 1)),
-            'leaseEnd': _iso(DateTime(y + 1, 8, 31)), 'colorSeed': 0,
-            'notes': '',
-          },
-          {
-            'id': 'u2', 'name': 'Shop 1', 'tenant': 'Baran Kaya',
-            'tenantPhone': '', 'monthlyRent': 22000.0, 'dueDay': 1,
-            'deposit': 44000.0, 'leaseStart': _iso(DateTime(y - 2, 3, 1)),
-            'leaseEnd': _iso(DateTime(y + 2, 2, 28)), 'colorSeed': 1,
-            'notes': '',
-          },
-          {
-            'id': 'u3', 'name': 'Studio 3', 'tenant': '',
-            'tenantPhone': '', 'monthlyRent': 9500.0, 'dueDay': 10,
-            'deposit': 19000.0, 'colorSeed': 2, 'notes': '',
-          },
+          for (final u in book)
+            {
+              'id': u[0], 'name': u[1], 'tenant': u[2], 'tenantPhone': '',
+              'monthlyRent': u[3], 'dueDay': u[4], 'deposit': u[5],
+              'leaseStart': _iso(DateTime(y - 1, 9, 1)),
+              'leaseEnd': _iso(u[0] == 'u1'
+                  ? DateTime(y, m + 1, 0)
+                  : DateTime(y + 1, 8, 31)),
+              'colorSeed': u[6], 'notes': '',
+            },
         ];
-  final entries = empty
-      ? <Map<String, Object?>>[]
-      : [
-          {
-            'id': 'e1', 'unitId': 'u1', 'kind': 'rent', 'amount': 14000.0,
-            'dueDate': _iso(day(5)), 'paidAmount': 14000.0,
-            'paidDate': _iso(day(3)), 'method': 'bank', 'category': 'rent',
-            'note': '', 'receiptPath': '',
-          },
-          {
-            'id': 'e2', 'unitId': 'u2', 'kind': 'rent', 'amount': 22000.0,
-            'dueDate': _iso(day(1)), 'paidAmount': 8000.0,
-            'paidDate': _iso(day(2)), 'method': 'cash', 'category': 'rent',
-            'note': '', 'receiptPath': '',
-          },
-          {
-            'id': 'e3', 'unitId': 'u3', 'kind': 'rent', 'amount': 9500.0,
-            'dueDate': _iso(day(10)), 'paidAmount': 0.0, 'method': 'cash',
-            'category': 'rent', 'note': '', 'receiptPath': '',
-          },
-          {
-            'id': 'e4', 'unitId': 'u1', 'kind': 'deposit', 'amount': 28000.0,
-            'dueDate': _iso(day(5)), 'paidAmount': 28000.0,
-            'paidDate': _iso(day(3)), 'method': 'bank', 'category': 'deposit',
-            'note': '', 'receiptPath': '',
-          },
-          {
-            'id': 'e5', 'unitId': 'u1', 'kind': 'expense', 'amount': 1850.0,
-            'dueDate': _iso(day(12)), 'paidAmount': 1850.0,
-            'paidDate': _iso(day(12)), 'method': 'card', 'category': 'repair',
-            'note': '', 'receiptPath': '',
-          },
-          {
-            // Last month, unpaid: this is the entry that makes "Who is behind
-            // this month?" a picture with something in it.
-            'id': 'e7', 'unitId': 'u3', 'kind': 'rent', 'amount': 9500.0,
-            'dueDate': _iso(DateTime(y, m - 1, 5)), 'paidAmount': 0.0,
-            'method': 'cash', 'category': 'rent', 'note': '',
-            'receiptPath': '',
-          },
-          {
-            'id': 'e6', 'unitId': 'u2', 'kind': 'expense', 'amount': 640.0,
-            'dueDate': _iso(day(14)), 'paidAmount': 640.0,
-            'paidDate': _iso(day(14)), 'method': 'card', 'category': 'repair',
-            'note': '', 'receiptPath': '',
-          },
-        ];
+
+  final entries = <Map<String, Object?>>[];
+  if (!empty) {
+    // One month of part payments, written twice: as the month just gone (the
+    // short bar in the year chart, the 32,000 overdue a shopper already saw) and
+    // as the month running now (what the home screen's figures are).
+    void month(int k, String tag) {
+      for (final u in book) {
+        final rent = u[3] as double;
+        final paid = partPaid[u[0]] ?? rent;
+        entries.add({
+          'id': 'e_${u[0]}_$tag', 'unitId': u[0], 'kind': 'rent',
+          'amount': rent, 'dueDate': _iso(monthsBack(k, u[4] as int)),
+          'paidAmount': paid, 'paidDate': _iso(monthsBack(k, u[4] as int)),
+          'method': 'bank', 'category': 'rent', 'note': '', 'receiptPath': '',
+        });
+      }
+    }
+
+    // Twelve full months behind it, so the previous year reads as a year of
+    // rent rather than an empty chart.
+    for (var k = 2; k <= 13; k++) {
+      for (final u in book) {
+        final rent = u[3] as double;
+        entries.add({
+          'id': 'e_${u[0]}_h$k', 'unitId': u[0], 'kind': 'rent',
+          'amount': rent, 'dueDate': _iso(monthsBack(k, u[4] as int)),
+          'paidAmount': rent, 'paidDate': _iso(monthsBack(k, u[4] as int)),
+          'method': 'bank', 'category': 'rent', 'note': '', 'receiptPath': '',
+        });
+      }
+    }
+    month(1, 'prev');
+    month(0, 'now');
+
+    // The two expenses the donut and the filtered payments list show.
+    entries.addAll([
+      {
+        'id': 'e_repair', 'unitId': 'u1', 'kind': 'expense', 'amount': 240.0,
+        'dueDate': _iso(monthsBack(10, 14)), 'paidAmount': 240.0,
+        'paidDate': _iso(monthsBack(10, 14)), 'method': 'card',
+        'category': 'repair', 'note': 'Kitchen tap replaced.', 'receiptPath': '',
+      },
+      {
+        'id': 'e_service', 'unitId': 'u2', 'kind': 'expense', 'amount': 380.0,
+        'dueDate': _iso(monthsBack(6, 8)), 'paidAmount': 380.0,
+        'paidDate': _iso(monthsBack(6, 8)), 'method': 'card',
+        'category': 'maintenance', 'note': 'Boiler service.', 'receiptPath': '',
+      },
+    ]);
+  }
+
   return jsonEncode({
     'units': units,
     'entries': entries,
@@ -264,6 +294,15 @@ void main() {
       await _shoot(tester, key, 'money$suffix');
 
       await _tab(tester, 3);
+      // The shipped frame shows a whole year of bars, and the year running now
+      // has one month in it. Step back one year, which the seed fills.
+      final back = find.byIcon(Icons.chevron_left);
+      if (back.evaluate().isNotEmpty) {
+        await tester.tap(back.first);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+        _drain(tester);
+      }
       await _shoot(tester, key, 'year$suffix');
 
       // Who is behind this month: the payments list filtered, not its own screen.
@@ -284,6 +323,21 @@ void main() {
       await _tab(tester, 0);
       await _push(tester, const UnitDetailPage(unitId: 'u1'));
       await _shoot(tester, key, 'unit$suffix');
+
+      // The unit screen scrolled down to its Payments list: the screen behind
+      // "Every payment, in one statement". The harness used to shoot this page
+      // only at the top, which is why that frame had no capture to be cut from.
+      final list = find.descendant(
+        of: find.byType(UnitDetailPage),
+        matching: find.byType(Scrollable),
+      );
+      if (list.evaluate().isNotEmpty) {
+        await tester.drag(list.first, const Offset(0, -620));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+        _drain(tester);
+        await _shoot(tester, key, 'statement$suffix');
+      }
       await _pop(tester, find.byType(UnitDetailPage));
 
       await _push(tester, const EntryWizard(presetUnitId: 'u1'));
