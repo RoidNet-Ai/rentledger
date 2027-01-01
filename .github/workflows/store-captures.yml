@@ -5,6 +5,12 @@ name: store captures
 # touched: the artifact is the deliverable.
 on:
   workflow_dispatch:
+  # A dispatch needs the workflow on the default branch; a push does not, so a
+  # branch can prove its own harness before anything reaches main.
+  push:
+    paths:
+      - test/store_shots_test.dart
+      - .github/workflows/store-captures.yml
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
