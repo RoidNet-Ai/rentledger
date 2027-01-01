@@ -31,6 +31,9 @@ const double _cardWideX = 226, _cardWideW = 867, _cardWideTop = 523;
 const double _headlineTop = 318; // so the cap band lands at 381
 const double _ruleY = 603;
 const double _skylineTop = 2064;
+// The buildings sit in a short strip at the very bottom; the band above them is
+// the sky, not part of the painter.
+const double _skylineH = 300;
 // The card's bottom edge, measured: the capture is cut here and the skyline
 // shows below it.
 const double _cardBottom = 2374;
@@ -140,11 +143,11 @@ Widget _frame(FrameSpec f, ui.Image shot, String lang, List<String> lines) {
       Positioned.fill(child: CustomPaint(painter: _Grid())),
       // the app's own skyline, behind the card
       Positioned(
-        top: _skylineTop,
+        bottom: 0,
         left: 0,
         right: 0,
-        height: kH - _skylineTop,
-        child: SkylineArt(height: kH - _skylineTop),
+        height: _skylineH,
+        child: const SkylineArt(height: _skylineH),
       ),
       // the card
       Positioned(

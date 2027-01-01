@@ -59,3 +59,15 @@ around the screen and draws two corner glows, and these frames have a paper card
 with no bezel and a skyline instead. So the drawer is written for this app, in
 the app's own test suite, so the skyline and the fonts are the app's own code
 rather than a second copy in Python that can drift from it.
+
+## What the first renders found
+
+- **The shipped frames were cut from a 480pt-wide capture**, not a phone-width
+  one: at 1170 and at 1290 the home panel's stats row wraps "Remaining this
+  month" onto two lines and the panel comes out 1.58:1, where the shipped
+  panel is 1.69:1. At 1440x3120 the panel is 1.684:1 and, drawn at the card's
+  width, it lands on the shipped pixels: shipped panel x 255..994, y 713..1150;
+  drawn x 255..988, y 713..1150. So the harness shoots `captures_1290` at
+  1440x3120 and the drawer composes from that set.
+- **The card's bottom edge is y 2374**, not the frame's bottom: the capture is
+  cut there and the skyline shows below it.
