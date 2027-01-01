@@ -85,7 +85,7 @@ String _iso(DateTime d) => d.toIso8601String();
 /// before, which carries the same part-paid month the shipped set shows in
 /// December. That keeps the year screen's bars, its by-property totals and the
 /// donut matching the shipped frame without pinning a date into the file.
-String _seed({required bool empty}) {
+String _seed({required bool empty, bool onboarded = true}) {
   final now = DateTime.now();
   final y = now.year;
   final m = now.month;
@@ -185,7 +185,7 @@ String _seed({required bool empty}) {
     'language': 'en',
     'currency': 'TRY',
     'extraUnitCredits': 0,
-    'onboardingDone': true,
+    'onboardingDone': onboarded,
     'paywallSeen': true,
     // A Pro landlord: the free-tier card ("Watch an ad to open 1 extra
     // property", "Free properties left: 0") is a state a real owner is in, and
@@ -196,9 +196,10 @@ String _seed({required bool empty}) {
   });
 }
 
-Future<ProviderContainer> _boot(String lang, {bool empty = false}) async {
+Future<ProviderContainer> _boot(String lang,
+    {bool empty = false, bool onboarded = true}) async {
   SharedPreferences.setMockInitialValues({
-    'rentledger_state_v2': _seed(empty: empty),
+    'rentledger_state_v2': _seed(empty: empty, onboarded: onboarded),
     // load() reads Pro from this key, not from the state JSON: without it the
     // free-tier card comes back even though the seed says isPro.
     'pro_entitlement': true,
@@ -350,8 +351,11 @@ void main() {
 
       c.dispose();
 
-      // The empty state: a landlord who has not started yet.
-      final e = await _boot(lang, empty: true);
+      // The start frame is not the empty home screen: the shipped frame is the
+      // onboarding welcome, "Rent Ledger for landlords" over the skyline, which
+      // is the first thing a landlord who has not started yet sees. Boot with
+      // onboarding unfinished so the app itself draws that page.
+      final e = await _boot(lang, empty: true, onboarded: false);
       final emptyKey = GlobalKey();
       await _pumpApp(tester, e, emptyKey);
       await _shoot(tester, emptyKey, 'start$suffix');
