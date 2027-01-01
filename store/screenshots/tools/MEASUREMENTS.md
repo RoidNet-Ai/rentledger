@@ -71,3 +71,36 @@ rather than a second copy in Python that can drift from it.
   1440x3120 and the drawer composes from that set.
 - **The card's bottom edge is y 2374**, not the frame's bottom: the capture is
   cut there and the skyline shows below it.
+
+## The card, per frame and per language
+
+The shipped set is not one card repeated. Measured off each shipped frame at
+y 1200, the paper edge inside the rounded corner, converted back to the corner's
+true edge:
+
+| frame | en x / w / top / bottom | ar x / w / top / bottom |
+|---|---|---|
+| 01 | 216 / 886 / 537 / 2393 | 222 / 874 / 563 / 2393 |
+| 02 | 192 / 934 / 627 / 2397 | 180 / 959 / 579 / 2398 |
+| 03 | 237 / 845 / 627 / 2394 | 222 / 874 / 563 / 2393 |
+| 04 | 157 / 1005 / 627 / 2400 | 163 / 992 / 652 / 2401 |
+| 05 | 216 / 886 / 537 / 2393 | 229 / 860 / 594 / 2393 |
+| 06 | 237 / 845 / 627 / 2394 | 219 / 881 / 549 / 2394 |
+| 07 | 237 / 845 / 627 / 2394 | 219 / 881 / 549 / 2394 |
+| 08 | 237 / 845 / 627 / 2394 | 222 / 874 / 563 / 2393 |
+| 09 | 174 / 970 / 627 / 2399 | 157 / 1004 / 563 / 2400 |
+| 10 | 219 / 881 / 549 / 2394 | 226 / 867 / 579 / 2394 |
+
+## The skyline
+
+Six buildings, each 181-182px wide, 25px apart, first at x 56, standing on a
+brass line at y 2834 (3px, #C5A880). Rooflines, measured: 2649, 2567, 2618,
+2516, 2637, 2586 for buildings 1-6. Bodies use the app's palette (#1E3A5F,
+#0F766E, #334155, #14532D, #155E75, #1E3A5F); bright panes are #F5E6C8 at
+0.92, dim panes white at 0.22. Panes are 27x32 in three columns 25, 77 and 130
+from the building's left edge.
+
+The app's `SkylineArt` widget draws five buildings inside a rounded gradient
+card, so it cannot reproduce this. The shipped frames' own drawing tooling is
+in neither this repo nor the musa repo; these measured numbers are the art's
+only source.
