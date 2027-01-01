@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir -p store/captures_1290
           rm -f store/captures_1290/*.png
-          flutter test --dart-define=CAPTURE_SUBDIR=captures_1290 --dart-define=SHOT_SIZE=1290x2796 test/store_shots_test.dart
+          flutter test --dart-define=CAPTURE_SUBDIR=captures_1290 --dart-define=SHOT_SIZE=1440x3120 test/store_shots_test.dart
       - name: Compose the store frames from those captures
         run: |
           flutter test --dart-define=CAPTURES_DIR=captures_1290 test/store_frames_test.dart
