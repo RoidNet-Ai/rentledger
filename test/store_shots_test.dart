@@ -130,9 +130,9 @@ String _seed({required bool empty, bool onboarded = true}) {
 
   final entries = <Map<String, Object?>>[];
   if (!empty) {
-    // One month of part payments, written twice: as the month just gone (the
-    // short bar in the year chart, the 32,000 overdue a shopper already saw) and
-    // as the month running now (what the home screen's figures are).
+    // The month running now: the six rents, three of them part paid, which is
+    // the 145,000 due, 113,000 collected and 32,000 overdue the shipped home
+    // screen shows.
     void month(int k, String tag) {
       for (final u in book) {
         final rent = u[3] as double;
@@ -146,9 +146,9 @@ String _seed({required bool empty, bool onboarded = true}) {
       }
     }
 
-    // Twelve full months behind it, so the previous year reads as a year of
-    // rent rather than an empty chart.
-    for (var k = 2; k <= 13; k++) {
+    // Twelve full months behind it, so the year screen reads as a year of rent
+    // rather than an empty chart.
+    for (var k = 1; k <= 12; k++) {
       for (final u in book) {
         final rent = u[3] as double;
         entries.add({
@@ -159,7 +159,11 @@ String _seed({required bool empty, bool onboarded = true}) {
         });
       }
     }
-    month(1, 'prev');
+    // One part-paid month, not two. The book the shipped set was cut from has
+    // one: its unit screen says 11,200 owed, which is 28,000 less the 16,800
+    // paid. Writing the part-paid month twice made the unit screen say 22,400
+    // while the home screen still said 32,000 overdue, so the two screens
+    // disagreed about the same book.
     month(0, 'now');
 
     // The two expenses the donut and the filtered payments list show.
