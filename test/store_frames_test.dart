@@ -242,9 +242,16 @@ void main() {
       final outDir = Directory('$root/store/frames_out/$lang')
         ..createSync(recursive: true);
       for (final f in entry.value) {
-        final bytes = File('$root/store/captures/${f.capture}$suffix.png').readAsBytesSync();
-        final codec = await ui.instantiateImageCodec(bytes);
-        final shot = (await codec.getNextFrame()).image;
+        // Decoding has to happen inside runAsync: the test's fake async zone
+        // never completes a codec future, and the run hangs with no output.
+        ui.Image? decoded;
+        await tester.runAsync(() async {
+          final bytes =
+              File('$root/store/captures/${f.capture}$suffix.png').readAsBytesSync();
+          final codec = await ui.instantiateImageCodec(bytes);
+          decoded = (await codec.getNextFrame()).image;
+        });
+        final shot = decoded!;
         final key = GlobalKey();
         await tester.pumpWidget(RepaintBoundary(
           key: key,
