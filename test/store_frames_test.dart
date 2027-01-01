@@ -4,8 +4,14 @@
 // nothing could cut them again. This is that drawer. It takes the captures the
 // harness shoots (test/store_shots_test.dart) and composes each store frame
 // from the template measured off the shipped frames
-// (store/screenshots/tools/MEASUREMENTS.md), using the app's own fonts and the
-// app's own SkylineArt, so the artwork cannot drift from the app that sells it.
+// (store/screenshots/tools/MEASUREMENTS.md), using the app's own fonts.
+//
+// The skyline below the card is drawn here, from the geometry measured off the
+// shipped frames, not from the app's SkylineArt widget: the shipped art is six
+// buildings on a brass ground line with no panel behind them, where the widget
+// draws five buildings inside a rounded gradient card. The shipped frames' own
+// drawing tooling is in neither this repo nor the musa repo, so these numbers
+// are the art's only source now. MEASUREMENTS.md records where each came from.
 //
 //   flutter test test/store_frames_test.dart
 //
@@ -18,7 +24,6 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:rentledger/ui/artwork.dart';
 
 const String _captureDir =
     String.fromEnvironment('CAPTURES_DIR', defaultValue: 'captures');
@@ -30,10 +35,6 @@ const double _cardDefaultX = 247, _cardDefaultW = 826, _cardDefaultTop = 613;
 const double _cardWideX = 226, _cardWideW = 867, _cardWideTop = 523;
 const double _headlineTop = 318; // so the cap band lands at 381
 const double _ruleY = 603;
-const double _skylineTop = 2064;
-// The buildings sit in a short strip at the very bottom; the band above them is
-// the sky, not part of the painter.
-const double _skylineH = 300;
 // The card's bottom edge, measured: the capture is cut here and the skyline
 // shows below it.
 const double _cardBottom = 2374;
@@ -141,14 +142,8 @@ Widget _frame(FrameSpec f, ui.Image shot, String lang, List<String> lines) {
         ),
       ),
       Positioned.fill(child: CustomPaint(painter: _Grid())),
-      // the app's own skyline, behind the card
-      Positioned(
-        bottom: 0,
-        left: 0,
-        right: 0,
-        height: _skylineH,
-        child: const SkylineArt(height: _skylineH),
-      ),
+      // the skyline, behind and below the card
+      Positioned.fill(child: CustomPaint(painter: _Skyline())),
       // the card
       Positioned(
         left: cardX,
@@ -285,4 +280,54 @@ void main() {
       }
     }
   });
+}
+
+// The skyline, measured off store/screenshots/app-store/en/01.png: six
+// buildings, 181-182px wide, 25px apart, standing on a brass line at y 2834.
+// Window panes are 27x32, in three columns 25, 77 and 130 from the building's
+// left edge; the rows below are each building's measured pane tops.
+class _Skyline extends CustomPainter {
+  static const List<(double x, double w, double top, int colour, List<double> rows)>
+      _buildings = [
+    (56, 181, 2649, 0xFF0C2238, [45, 114]),
+    (261, 182, 2567, 0xFF2E867C, [48, 121, 193]),
+    (467, 181, 2618, 0xFF50565E, [35, 95, 155]),
+    (672, 181, 2516, 0xFF3F704D, [44, 112, 180, 248]),
+    (877, 182, 2637, 0xFF317082, [49, 122]),
+    (1083, 181, 2586, 0xFF0C2136, [43, 111, 179]),
+  ];
+
+  static const double _ground = 2834;
+  static const double _paneW = 27, _paneH = 32;
+  static const List<double> _paneX = [25, 77, 130];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    for (final (x, w, top, colour, rows) in _buildings) {
+      final body = Rect.fromLTWH(x, top, w, _ground - top);
+      canvas.drawRect(body, Paint()..color = Color(colour));
+      // brass roofline
+      canvas.drawRect(Rect.fromLTWH(x, top, w, 4),
+          Paint()..color = const Color(0xFFC5A880));
+      for (var r = 0; r < rows.length; r++) {
+        for (var c = 0; c < _paneX.length; c++) {
+          final pane = Rect.fromLTWH(
+              x + _paneX[c], top + rows[r], _paneW, _paneH);
+          if ((c + r) % 3 == 0) {
+            canvas.drawRect(pane, Paint()..color = const Color(0xFFF5E6C8));
+          } else {
+            canvas.drawRect(
+                pane, Paint()..color = Colors.white.withValues(alpha: 0.28));
+          }
+        }
+      }
+    }
+    canvas.drawRect(
+      Rect.fromLTWH(0, _ground, size.width, 3),
+      Paint()..color = const Color(0xFFC5A880),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
