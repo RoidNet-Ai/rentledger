@@ -48,4 +48,5 @@ jobs:
           path: |
             store/captures/
             store/captures_play/
+            store/frames_out/
           if-no-files-found: error
