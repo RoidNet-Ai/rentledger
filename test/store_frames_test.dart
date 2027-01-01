@@ -230,7 +230,7 @@ void main() {
   testWidgets('compose the store frames', (tester) async {
     debugDisableShadows = false;
     addTearDown(() => debugDisableShadows = true);
-    tester.view.physicalSize = const Size(kW.toDouble(), kH.toDouble());
+    tester.view.physicalSize = Size(kW.toDouble(), kH.toDouble());
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
