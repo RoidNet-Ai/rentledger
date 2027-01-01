@@ -20,6 +20,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:rentledger/ui/artwork.dart';
 
+const String _captureDir =
+    String.fromEnvironment('CAPTURES_DIR', defaultValue: 'captures');
 const int kW = 1320;
 const int kH = 2868;
 
@@ -254,7 +256,7 @@ void main() {
         ui.Image? decoded;
         await tester.runAsync(() async {
           final bytes =
-              File('$root/store/captures/${f.capture}$suffix.png').readAsBytesSync();
+              File('$root/store/$_captureDir/${f.capture}$suffix.png').readAsBytesSync();
           final codec = await ui.instantiateImageCodec(bytes);
           decoded = (await codec.getNextFrame()).image;
         });

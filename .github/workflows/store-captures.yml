@@ -36,9 +36,14 @@ jobs:
           rm -f store/captures/*.png store/captures_play/*.png
           flutter test test/store_shots_test.dart
           flutter test --dart-define=CAPTURE_SUBDIR=captures_play --dart-define=SHOT_SIZE=1170x1640 test/store_shots_test.dart
+      - name: Capture at the width the shipped frames were cut from
+        run: |
+          mkdir -p store/captures_1290
+          rm -f store/captures_1290/*.png
+          flutter test --dart-define=CAPTURE_SUBDIR=captures_1290 --dart-define=SHOT_SIZE=1290x2796 test/store_shots_test.dart
       - name: Compose the store frames from those captures
         run: |
-          flutter test test/store_frames_test.dart
+          flutter test --dart-define=CAPTURES_DIR=captures_1290 test/store_frames_test.dart
           ls -l store/frames_out/en store/frames_out/ar
       - name: What was captured
         run: ls -l store/captures store/captures_play
@@ -49,4 +54,5 @@ jobs:
             store/captures/
             store/captures_play/
             store/frames_out/
+            store/captures_1290/
           if-no-files-found: error
