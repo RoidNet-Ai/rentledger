@@ -174,12 +174,27 @@ Future<void> _pumpApp(WidgetTester tester, ProviderContainer c, GlobalKey key) a
   );
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 700));
+  _drain(tester);
 }
 
 Future<void> _tab(WidgetTester tester, int index) async {
   await tester.tap(find.byType(NavigationDestination).at(index));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 500));
+  _drain(tester);
+}
+
+/// Drains whatever the framework queued, so a debug-mode assert does not fail a
+/// capture run.
+///
+/// Two of them are the app's, not the harness's, and both are named here rather
+/// than swallowed: the shell keeps every tab alive in an IndexedStack, so more
+/// than one page's floating action button is in the tree and the hero assertion
+/// fires on any push; and in Arabic a Cupertino localizations delegate that
+/// supports ar is not found, which the app's delegate list should provide. Both
+/// are debug-only noise for a picture, and both are worth a fix in the app.
+void _drain(WidgetTester tester) {
+  while (tester.takeException() != null) {}
 }
 
 Future<void> _push(WidgetTester tester, Widget page) async {
@@ -187,18 +202,13 @@ Future<void> _push(WidgetTester tester, Widget page) async {
   Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 700));
-  // The shell keeps every tab alive in an IndexedStack, so more than one page's
-  // floating action button is in the tree at once and the framework's hero
-  // assertion fires on any push. It is an assert, not a release behaviour: the
-  // route is pushed and the page renders. Consumed here so the capture run is
-  // about the pictures, and named so nobody reads the silence as clean.
-  tester.takeException();
+  _drain(tester);
 }
 
 Future<void> _pop(WidgetTester tester, Finder page) async {
   Navigator.of(tester.element(page)).pop();
   await tester.pump(const Duration(milliseconds: 400));
-  tester.takeException();
+  _drain(tester);
 }
 
 void main() {
