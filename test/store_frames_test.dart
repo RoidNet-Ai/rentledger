@@ -34,22 +34,34 @@ const int kH = 2868;
 const double _headlineTop = 318; // so the cap band lands at 381
 const double _ruleY = 603;
 
-// The card, per frame, measured off the shipped frames: (x, width, top,
-// bottom). The shipped set is not one card repeated: frames 03, 06, 07 and 08
-// are 845 wide, 02 is 934, 04 is 1005, 09 is 970, 10 is 881, and 01 and 05 are
-// 886. Each measurement is the card's paper edge inside the rounded corner,
-// converted back to the corner's true edge (+8 on the top, +9 on the bottom).
+// The card, per frame and per language, measured off the shipped frames:
+// (x, width, top, bottom). The shipped set is not one card repeated: the
+// English frames run 845 to 1005 wide, and the Arabic frame of the same number
+// is its own card again (ar/09 is 1004 wide where en/09 is 970, and ar/04 sits
+// 25px lower). Each measurement is the card's paper edge inside the rounded
+// corner, converted back to the corner's true edge (-8 on the top, +9 on the
+// bottom, from measuring this drawer's own render the same way).
 const Map<String, (double, double, double, double)> _cards = {
-  '01': (216, 886, 537, 2393),
-  '02': (192, 934, 627, 2397),
-  '03': (237, 845, 627, 2394),
-  '04': (157, 1005, 627, 2400),
-  '05': (216, 886, 537, 2393),
-  '06': (237, 845, 627, 2394),
-  '07': (237, 845, 627, 2394),
-  '08': (237, 845, 627, 2394),
-  '09': (174, 970, 627, 2399),
-  '10': (219, 881, 549, 2394),
+  'en/01.png': (216, 886, 537, 2393),
+  'en/02.png': (192, 934, 627, 2397),
+  'en/03.png': (237, 845, 627, 2394),
+  'en/04.png': (157, 1005, 627, 2400),
+  'en/05.png': (216, 886, 537, 2393),
+  'en/06.png': (237, 845, 627, 2394),
+  'en/07.png': (237, 845, 627, 2394),
+  'en/08.png': (237, 845, 627, 2394),
+  'en/09.png': (174, 970, 627, 2399),
+  'en/10.png': (219, 881, 549, 2394),
+  'ar/01.png': (222, 874, 563, 2393),
+  'ar/02.png': (180, 959, 579, 2398),
+  'ar/03.png': (222, 874, 563, 2393),
+  'ar/04.png': (163, 992, 652, 2401),
+  'ar/05.png': (229, 860, 594, 2393),
+  'ar/06.png': (219, 881, 549, 2394),
+  'ar/07.png': (219, 881, 549, 2394),
+  'ar/08.png': (222, 874, 563, 2393),
+  'ar/09.png': (157, 1004, 563, 2400),
+  'ar/10.png': (226, 867, 579, 2394),
 };
 
 class FrameSpec {
@@ -134,7 +146,7 @@ class _Grid extends CustomPainter {
 
 Widget _frame(FrameSpec f, ui.Image shot, String lang, List<String> lines) {
   final rtl = lang == 'ar';
-  final (cardX, cardW, cardTop, cardBottom) = _cards[f.i]!;
+  final (cardX, cardW, cardTop, cardBottom) = _cards['$lang/${f.i}.png']!;
   final shotW = cardW;
   final shotH = cardBottom - cardTop;
   return Directionality(
