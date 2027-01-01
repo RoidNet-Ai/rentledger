@@ -31,13 +31,26 @@ const int kW = 1320;
 const int kH = 2868;
 
 // Template, from MEASUREMENTS.md.
-const double _cardDefaultX = 247, _cardDefaultW = 826, _cardDefaultTop = 613;
-const double _cardWideX = 226, _cardWideW = 867, _cardWideTop = 523;
 const double _headlineTop = 318; // so the cap band lands at 381
 const double _ruleY = 603;
-// The card's bottom edge, measured: the capture is cut here and the skyline
-// shows below it.
-const double _cardBottom = 2374;
+
+// The card, per frame, measured off the shipped frames: (x, width, top,
+// bottom). The shipped set is not one card repeated: frames 03, 06, 07 and 08
+// are 845 wide, 02 is 934, 04 is 1005, 09 is 970, 10 is 881, and 01 and 05 are
+// 886. Each measurement is the card's paper edge inside the rounded corner,
+// converted back to the corner's true edge (+8 on the top, +9 on the bottom).
+const Map<String, (double, double, double, double)> _cards = {
+  '01': (216, 886, 537, 2393),
+  '02': (192, 934, 627, 2397),
+  '03': (237, 845, 627, 2394),
+  '04': (157, 1005, 627, 2400),
+  '05': (216, 886, 537, 2393),
+  '06': (237, 845, 627, 2394),
+  '07': (237, 845, 627, 2394),
+  '08': (237, 845, 627, 2394),
+  '09': (174, 970, 627, 2399),
+  '10': (219, 881, 549, 2394),
+};
 
 class FrameSpec {
   const FrameSpec(this.i, this.capture, this.lines,
@@ -121,11 +134,9 @@ class _Grid extends CustomPainter {
 
 Widget _frame(FrameSpec f, ui.Image shot, String lang, List<String> lines) {
   final rtl = lang == 'ar';
-  final cardX = f.wide ? _cardWideX : _cardDefaultX;
-  final cardW = f.wide ? _cardWideW : _cardDefaultW;
-  final cardTop = f.wide ? _cardWideTop : _cardDefaultTop;
+  final (cardX, cardW, cardTop, cardBottom) = _cards[f.i]!;
   final shotW = cardW;
-  final shotH = shotW * shot.height / shot.width;
+  final shotH = cardBottom - cardTop;
   return Directionality(
     textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
     child: Stack(children: [
@@ -149,7 +160,7 @@ Widget _frame(FrameSpec f, ui.Image shot, String lang, List<String> lines) {
         left: cardX,
         top: cardTop,
         width: cardW,
-        height: _cardBottom - cardTop,
+        height: cardBottom - cardTop,
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: const Color(0xFFFBF7EE),
@@ -169,6 +180,9 @@ Widget _frame(FrameSpec f, ui.Image shot, String lang, List<String> lines) {
                 left: 0,
                 width: shotW,
                 height: shotH,
+                // The capture fills the card's box: the shipped set magnifies
+                // each frame's capture to its own card, and a frame drawn at
+                // its capture's own size cannot reproduce that.
                 child: RawImage(image: shot, fit: BoxFit.fill),
               ),
             ]),
@@ -289,12 +303,12 @@ void main() {
 class _Skyline extends CustomPainter {
   static const List<(double x, double w, double top, int colour, List<double> rows)>
       _buildings = [
-    (56, 181, 2649, 0xFF0C2238, [45, 114]),
-    (261, 182, 2567, 0xFF2E867C, [48, 121, 193]),
-    (467, 181, 2618, 0xFF50565E, [35, 95, 155]),
-    (672, 181, 2516, 0xFF3F704D, [44, 112, 180, 248]),
-    (877, 182, 2637, 0xFF317082, [49, 122]),
-    (1083, 181, 2586, 0xFF0C2136, [43, 111, 179]),
+    (56, 181, 2649, 0xFF1E3A5F, [45, 114]),
+    (261, 182, 2567, 0xFF0F766E, [48, 121, 193]),
+    (467, 181, 2618, 0xFF334155, [35, 95, 155]),
+    (672, 181, 2516, 0xFF14532D, [44, 112, 180, 248]),
+    (877, 182, 2637, 0xFF155E75, [49, 122]),
+    (1083, 181, 2586, 0xFF1E3A5F, [43, 111, 179]),
   ];
 
   static const double _ground = 2834;
@@ -313,11 +327,15 @@ class _Skyline extends CustomPainter {
         for (var c = 0; c < _paneX.length; c++) {
           final pane = Rect.fromLTWH(
               x + _paneX[c], top + rows[r], _paneW, _paneH);
+          // Measured: bright panes are the app's cream at 0.92 over the body,
+          // dim ones white at 0.22.
           if ((c + r) % 3 == 0) {
-            canvas.drawRect(pane, Paint()..color = const Color(0xFFF5E6C8));
+            canvas.drawRect(
+                pane,
+                Paint()..color = const Color(0xFFF5E6C8).withValues(alpha: 0.92));
           } else {
             canvas.drawRect(
-                pane, Paint()..color = Colors.white.withValues(alpha: 0.28));
+                pane, Paint()..color = Colors.white.withValues(alpha: 0.22));
           }
         }
       }
