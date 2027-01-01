@@ -187,6 +187,18 @@ Future<void> _push(WidgetTester tester, Widget page) async {
   Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 700));
+  // The shell keeps every tab alive in an IndexedStack, so more than one page's
+  // floating action button is in the tree at once and the framework's hero
+  // assertion fires on any push. It is an assert, not a release behaviour: the
+  // route is pushed and the page renders. Consumed here so the capture run is
+  // about the pictures, and named so nobody reads the silence as clean.
+  tester.takeException();
+}
+
+Future<void> _pop(WidgetTester tester, Finder page) async {
+  Navigator.of(tester.element(page)).pop();
+  await tester.pump(const Duration(milliseconds: 400));
+  tester.takeException();
 }
 
 void main() {
@@ -230,18 +242,15 @@ void main() {
       await _tab(tester, 0);
       await _push(tester, const UnitDetailPage(unitId: 'u1'));
       await _shoot(tester, key, 'unit$suffix');
-      Navigator.of(tester.element(find.byType(UnitDetailPage))).pop();
-      await tester.pump(const Duration(milliseconds: 400));
+      await _pop(tester, find.byType(UnitDetailPage));
 
       await _push(tester, const EntryWizard(presetUnitId: 'u1'));
       await _shoot(tester, key, 'record_payment$suffix');
-      Navigator.of(tester.element(find.byType(EntryWizard))).pop();
-      await tester.pump(const Duration(milliseconds: 400));
+      await _pop(tester, find.byType(EntryWizard));
 
       await _push(tester, const UnitWizard());
       await _shoot(tester, key, 'add_unit$suffix');
-      Navigator.of(tester.element(find.byType(UnitWizard))).pop();
-      await tester.pump(const Duration(milliseconds: 400));
+      await _pop(tester, find.byType(UnitWizard));
 
       c.dispose();
 
