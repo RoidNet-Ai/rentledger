@@ -149,6 +149,10 @@ String _seed({required bool empty}) {
     'extraUnitCredits': 0,
     'onboardingDone': true,
     'paywallSeen': true,
+    // A Pro landlord: the free-tier card ("Watch an ad to open 1 extra
+    // property", "Free properties left: 0") is a state a real owner is in, and
+    // it is the one that keeps free-tier wording out of a store frame.
+    'isPro': true,
     'firstUnitHelpSeen': true,
     'paymentsSaved': 4,
   });
@@ -248,6 +252,21 @@ void main() {
 
       await _tab(tester, 3);
       await _shoot(tester, key, 'year$suffix');
+
+      // Who is behind this month: the payments list filtered, not its own screen.
+      await _tab(tester, 2);
+      final behind = find.text(arabic ? 'متأخر' : 'Overdue');
+      if (behind.evaluate().isNotEmpty) {
+        await tester.tap(behind.first);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+        _drain(tester);
+        await _shoot(tester, key, 'behind$suffix');
+        await tester.tap(find.text(arabic ? 'الكل' : 'All').first);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+        _drain(tester);
+      }
 
       await _tab(tester, 0);
       await _push(tester, const UnitDetailPage(unitId: 'u1'));
