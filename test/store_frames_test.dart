@@ -31,6 +31,9 @@ const double _cardWideX = 226, _cardWideW = 867, _cardWideTop = 523;
 const double _headlineTop = 318; // so the cap band lands at 381
 const double _ruleY = 603;
 const double _skylineTop = 2064;
+// The card's bottom edge, measured: the capture is cut here and the skyline
+// shows below it.
+const double _cardBottom = 2374;
 
 class FrameSpec {
   const FrameSpec(this.i, this.capture, this.lines,
