@@ -10,6 +10,7 @@ on:
   push:
     paths:
       - test/store_shots_test.dart
+      - test/store_frames_test.dart
       - .github/workflows/store-captures.yml
 
 concurrency:
@@ -35,6 +36,10 @@ jobs:
           rm -f store/captures/*.png store/captures_play/*.png
           flutter test test/store_shots_test.dart
           flutter test --dart-define=CAPTURE_SUBDIR=captures_play --dart-define=SHOT_SIZE=1170x1640 test/store_shots_test.dart
+      - name: Compose the store frames from those captures
+        run: |
+          flutter test test/store_frames_test.dart
+          ls -l store/frames_out/en store/frames_out/ar
       - name: What was captured
         run: ls -l store/captures store/captures_play
       - uses: actions/upload-artifact@v4

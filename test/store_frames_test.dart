@@ -1,0 +1,266 @@
+// The store frames, drawn by the app itself.
+//
+// The shipped set had no drawer in this repo: the PNGs were committed and
+// nothing could cut them again. This is that drawer. It takes the captures the
+// harness shoots (test/store_shots_test.dart) and composes each store frame
+// from the template measured off the shipped frames
+// (store/screenshots/tools/MEASUREMENTS.md), using the app's own fonts and the
+// app's own SkylineArt, so the artwork cannot drift from the app that sells it.
+//
+//   flutter test test/store_frames_test.dart
+//
+// Output: store/frames_out/<lang>/<nn>.png at 1320x2868.
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:rentledger/ui/artwork.dart';
+
+const int kW = 1320;
+const int kH = 2868;
+
+// Template, from MEASUREMENTS.md.
+const double _cardDefaultX = 247, _cardDefaultW = 826, _cardDefaultTop = 613;
+const double _cardWideX = 226, _cardWideW = 867, _cardWideTop = 523;
+const double _headlineTop = 318; // so the cap band lands at 381
+const double _ruleY = 603;
+const double _skylineTop = 2064;
+
+class FrameSpec {
+  const FrameSpec(this.i, this.capture, this.lines,
+      {this.wide = false, this.rule = true});
+  final String i;
+  final String capture;
+  final List<String> lines;
+  final bool wide;
+  final bool rule;
+}
+
+const en = <FrameSpec>[
+  FrameSpec('01', 'home', ['Who paid this month?'], wide: true, rule: false),
+  FrameSpec('02', 'year', ['What the year looks like']),
+  FrameSpec('03', 'units', ['Every unit, and who is in it']),
+  FrameSpec('04', 'unit', ['One unit, the whole story']),
+  FrameSpec('05', 'money', ['Where the money went']),
+  FrameSpec('06', 'record_payment', ['Record a payment in three taps']),
+  FrameSpec('07', 'add_unit', ['Add a unit without a form']),
+  FrameSpec('08', 'behind', ['Who is behind this month?']),
+  FrameSpec('09', 'statement', ['Every payment, in one statement']),
+  FrameSpec('10', 'start', ['Start with one unit']),
+];
+
+const ar = <FrameSpec>[
+  FrameSpec('01', 'home', ['من دفع هذا الشهر؟'], wide: true, rule: false),
+  FrameSpec('02', 'year', ['كيف تبدو السنة']),
+  FrameSpec('03', 'units', ['كل وحدة، ومن فيها']),
+  FrameSpec('04', 'unit', ['وحدة واحدة، الحكاية كلها']),
+  FrameSpec('05', 'money', ['إلى أين ذهب المال']),
+  FrameSpec('06', 'record_payment', ['سجّل دفعة بثلاث لمسات']),
+  FrameSpec('07', 'add_unit', ['أضف وحدة بدون نموذج']),
+  FrameSpec('08', 'behind', ['من تأخر هذا الشهر؟']),
+  FrameSpec('09', 'statement', ['كل دفعة، في كشف واحد']),
+  FrameSpec('10', 'start', ['ابدأ بوحدة واحدة']),
+];
+
+String _root() {
+  var d = Directory.current;
+  for (var i = 0; i < 4; i++) {
+    if (Directory('${d.path}/store').existsSync()) return d.path;
+    d = d.parent;
+  }
+  return Directory.current.path;
+}
+
+Future<void> _loadFonts() async {
+  final ar = FontLoader('Almarai')
+    ..addFont(File('${_root()}/assets/fonts/almarai/Almarai-Regular.ttf')
+        .readAsBytes()
+        .then((b) => ByteData.view(Uint8List.fromList(b).buffer)))
+    ..addFont(File('${_root()}/assets/fonts/almarai/Almarai-Bold.ttf')
+        .readAsBytes()
+        .then((b) => ByteData.view(Uint8List.fromList(b).buffer)))
+    ..addFont(File('${_root()}/assets/fonts/almarai/Almarai-ExtraBold.ttf')
+        .readAsBytes()
+        .then((b) => ByteData.view(Uint8List.fromList(b).buffer)));
+  await ar.load();
+  final icons = FontLoader('MaterialIcons')
+    ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
+  await icons.load();
+}
+
+class _Grid extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..color = Colors.white.withValues(alpha: 0.07)
+      ..strokeWidth = 1;
+    for (var x = size.width * 0.08; x < size.width; x += size.width * 0.08) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), p);
+    }
+    for (var y = size.height * 0.16; y < size.height; y += size.height * 0.16) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
+Widget _frame(FrameSpec f, ui.Image shot, String lang, List<String> lines) {
+  final rtl = lang == 'ar';
+  final cardX = f.wide ? _cardWideX : _cardDefaultX;
+  final cardW = f.wide ? _cardWideW : _cardDefaultW;
+  final cardTop = f.wide ? _cardWideTop : _cardDefaultTop;
+  final shotW = cardW;
+  final shotH = shotW * shot.height / shot.width;
+  return Directionality(
+    textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+    child: Stack(children: [
+      // ground
+      Positioned.fill(
+        child: DecoratedBox(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF203850), Color(0xFF07182A)],
+            ),
+          ),
+        ),
+      ),
+      Positioned.fill(child: CustomPaint(painter: _Grid())),
+      // the app's own skyline, behind the card
+      Positioned(
+        top: _skylineTop,
+        left: 0,
+        right: 0,
+        height: kH - _skylineTop,
+        child: SkylineArt(height: kH - _skylineTop),
+      ),
+      // the card
+      Positioned(
+        left: cardX,
+        top: cardTop,
+        width: cardW,
+        height: kH - cardTop,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: const Color(0xFFFBF7EE),
+            borderRadius: BorderRadius.circular(28),
+            boxShadow: const [
+              BoxShadow(color: Color(0x57000000), blurRadius: 60, offset: Offset(0, 26)),
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(28),
+            child: OverflowBox(
+              alignment: Alignment.topCenter,
+              maxHeight: shotH,
+              child: RawImage(image: shot, width: shotW, height: shotH, fit: BoxFit.fill),
+            ),
+          ),
+        ),
+      ),
+      // the pill
+      Positioned(
+        top: 44,
+        left: 0,
+        right: 0,
+        child: Center(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 12),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
+            ),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              const Icon(Icons.apartment, size: 30, color: Color(0xFFC5A880)),
+              const SizedBox(width: 12),
+              Text('Rent Ledger · Landlord Records',
+                  style: const TextStyle(
+                      fontFamily: 'Almarai',
+                      fontSize: 30,
+                      height: 1.0,
+                      color: Colors.white)),
+            ]),
+          ),
+        ),
+      ),
+      // the headline
+      Positioned(
+        top: _headlineTop,
+        left: 90,
+        right: 90,
+        child: Column(children: [
+          Text(
+            lines.join('\n'),
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontFamily: 'Almarai',
+              fontSize: 84,
+              height: 1.16,
+              fontWeight: FontWeight.w800,
+              color: Colors.white,
+              letterSpacing: -0.5,
+            ),
+          ),
+        ]),
+      ),
+      if (f.rule)
+        Positioned(
+          top: _ruleY,
+          left: 0,
+          right: 0,
+          child: Center(
+            child: Container(width: 74, height: 6, color: const Color(0xFFC5A880)),
+          ),
+        ),
+    ]),
+  );
+}
+
+void main() {
+  setUpAll(() async => _loadFonts());
+
+  testWidgets('compose the store frames', (tester) async {
+    debugDisableShadows = false;
+    addTearDown(() => debugDisableShadows = true);
+    tester.view.physicalSize = const Size(kW.toDouble(), kH.toDouble());
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final root = _root();
+    for (final entry in {'en': en, 'ar': ar}.entries) {
+      final lang = entry.key;
+      final suffix = lang == 'ar' ? '_ar' : '';
+      final outDir = Directory('$root/store/frames_out/$lang')
+        ..createSync(recursive: true);
+      for (final f in entry.value) {
+        final bytes = File('$root/store/captures/${f.capture}$suffix.png').readAsBytesSync();
+        final codec = await ui.instantiateImageCodec(bytes);
+        final shot = (await codec.getNextFrame()).image;
+        final key = GlobalKey();
+        await tester.pumpWidget(RepaintBoundary(
+          key: key,
+          child: SizedBox(width: kW.toDouble(), height: kH.toDouble(),
+              child: _frame(f, shot, lang, f.lines)),
+        ));
+        await tester.pump();
+        final boundary =
+            key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+        await tester.runAsync(() async {
+          final img = await boundary.toImage(pixelRatio: 1.0);
+          final data = await img.toByteData(format: ui.ImageByteFormat.png);
+          File('${outDir.path}/${f.i}.png').writeAsBytesSync(data!.buffer.asUint8List());
+          img.dispose();
+        });
+      }
+    }
+  });
+}
