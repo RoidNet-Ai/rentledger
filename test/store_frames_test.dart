@@ -148,7 +148,7 @@ Widget _frame(FrameSpec f, ui.Image shot, String lang, List<String> lines) {
         left: cardX,
         top: cardTop,
         width: cardW,
-        height: kH - cardTop,
+        height: _cardBottom - cardTop,
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: const Color(0xFFFBF7EE),
@@ -181,19 +181,19 @@ Widget _frame(FrameSpec f, ui.Image shot, String lang, List<String> lines) {
         right: 0,
         child: Center(
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 14),
             decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: 0.10),
               borderRadius: BorderRadius.circular(999),
               border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
             ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              const Icon(Icons.apartment, size: 30, color: Color(0xFFC5A880)),
-              const SizedBox(width: 12),
+              const Icon(Icons.apartment, size: 34, color: Color(0xFFC5A880)),
+              const SizedBox(width: 14),
               Text('Rent Ledger · Landlord Records',
                   style: const TextStyle(
                       fontFamily: 'Almarai',
-                      fontSize: 30,
+                      fontSize: 34,
                       height: 1.0,
                       color: Colors.white)),
             ]),
