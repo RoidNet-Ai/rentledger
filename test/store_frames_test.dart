@@ -155,13 +155,20 @@ Widget _frame(FrameSpec f, ui.Image shot, String lang, List<String> lines) {
               BoxShadow(color: Color(0x57000000), blurRadius: 60, offset: Offset(0, 26)),
             ],
           ),
+          // The capture is taller than the card and runs off its bottom edge;
+          // a Stack positions it at the top and the ClipRRect cuts it, where an
+          // OverflowBox would hand the child invalid constraints.
           child: ClipRRect(
             borderRadius: BorderRadius.circular(28),
-            child: OverflowBox(
-              alignment: Alignment.topCenter,
-              maxHeight: shotH,
-              child: RawImage(image: shot, width: shotW, height: shotH, fit: BoxFit.fill),
-            ),
+            child: Stack(children: [
+              Positioned(
+                top: 0,
+                left: 0,
+                width: shotW,
+                height: shotH,
+                child: RawImage(image: shot, fit: BoxFit.fill),
+              ),
+            ]),
           ),
         ),
       ),
