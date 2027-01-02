@@ -5,6 +5,9 @@
 // the suite, nothing is painted into the image.
 //
 //   flutter test test/store_shots_test.dart
+//
+// The clock is pinned in setUpAll, so a capture pass is reproducible: the same
+// commit shoots the same month.
 //   flutter test --dart-define=SHOT_SIZE=1080x1920 \
 //                --dart-define=CAPTURE_SUBDIR=captures_play test/store_shots_test.dart
 //
