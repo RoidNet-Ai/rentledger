@@ -9,9 +9,13 @@
 //                --dart-define=CAPTURE_SUBDIR=captures_play test/store_shots_test.dart
 //
 // Records are seeded through the same prefs key the app reads, so every screen
-// shows a landlord's real month: three units, rent paid, part paid and overdue.
-// The day is relative to the run, so the frames always show the current month -
-// there is no pinned date here, and a frame cut in March must not say February.
+// shows a landlord's real month: six units, rent paid, part paid and overdue.
+// The day is pinned to 15 December 2026, which is the month the shipped set was
+// cut in: its unit screen says "Due date: 2026-12-01" and its year screen is a
+// full calendar year with the running month short. Relative dates made the set
+// show whatever month the run happened in, which turned the overdue figures to
+// zero and left the year chart with one bar. The pin is one constant, and the
+// whole set moves with it.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -25,6 +29,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:rentledger/app.dart';
+import 'package:rentledger/core/clock.dart';
 import 'package:rentledger/core/store.dart';
 import 'package:rentledger/ui/screens.dart';
 import 'package:rentledger/ui/wizards.dart';
@@ -71,6 +76,11 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
 
 String _iso(DateTime d) => d.toIso8601String();
 
+/// The month the store set is cut in. One constant for the whole set: the
+/// shipped frames are a December capture, so the seed and the app's clock agree
+/// on December 2026 and every date on every frame is the same one.
+final DateTime _shotDay = DateTime(2026, 12, 15);
+
 /// A landlord's book, seeded to the numbers the shipped store frames show.
 ///
 /// The shipped set was cut from a book of six units: six rents due, 145,000 TRY,
@@ -80,13 +90,14 @@ String _iso(DateTime d) => d.toIso8601String();
 /// that turns 113,000 into 22,000 is a different picture, not a refresh, so the
 /// seed reproduces them rather than inventing a smaller landlord.
 ///
-/// The month itself is relative to the run: this month's rents are due now, and
-/// the twelve months before it are paid in full except the one immediately
-/// before, which carries the same part-paid month the shipped set shows in
-/// December. That keeps the year screen's bars, its by-property totals and the
-/// donut matching the shipped frame without pinning a date into the file.
+/// The month itself is pinned to the shot day, and the app's clock is pinned
+/// with it (test/store_shots_test.dart sets appClock), so "this month" is
+/// December 2026 on every screen: the six December rents are due on the 1st,
+/// three of them part paid, and the twelve months behind them are paid in full.
+/// That is the shipped frame's own book - 145,000 due, 113,000 collected, 32,000
+/// overdue - and the year screen's twelve bars with the running month short.
 String _seed({required bool empty, bool onboarded = true}) {
-  final now = DateTime.now();
+  final now = _shotDay;
   final y = now.year;
   final m = now.month;
   DateTime day(int d) => DateTime(y, m, d);
@@ -265,6 +276,8 @@ Future<void> _pop(WidgetTester tester, Finder page) async {
 
 void main() {
   setUpAll(() async {
+    // Pin the app's clock to the month the set is cut in, before anything boots.
+    appClock = () => _shotDay;
     Directory(captureDir()).createSync(recursive: true);
     await _loadFonts();
   });
@@ -299,15 +312,9 @@ void main() {
       await _shoot(tester, key, 'money$suffix');
 
       await _tab(tester, 3);
-      // The shipped frame shows a whole year of bars, and the year running now
-      // has one month in it. Step back one year, which the seed fills.
-      final back = find.byIcon(Icons.chevron_left);
-      if (back.evaluate().isNotEmpty) {
-        await tester.tap(back.first);
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 500));
-        _drain(tester);
-      }
+      // No step back a year: with the clock pinned to December the running year
+      // has twelve months in it, the running one short, which is the shipped
+      // frame. Stepping back would show a year the app was never in.
       await _shoot(tester, key, 'year$suffix');
 
       // Who is behind this month: the payments list filtered, not its own screen.

@@ -30,9 +30,26 @@ const String _captureDir =
 const int kW = 1320;
 const int kH = 2868;
 
-// Template, from MEASUREMENTS.md.
-const double _headlineTop = 318; // so the cap band lands at 381
-const double _ruleY = 603;
+// Template, measured off the shipped frames in this repo.
+//
+// The headline's cap band starts at y 381 in every English frame and its width
+// tracks the text, so one size fits them all: at 84 the drawer drew 868 px of
+// "Who paid this month?" where the shipped frame has 797, which is 8% too large
+// and 46 px too high. 77 at top 365 lands the cap band on the shipped row.
+//
+// The Arabic frames are a size larger (the same string is 774 px wide where the
+// drawer drew 743 at 84) and start at 371: the Arabic face sits its cap band
+// lower in the line box.
+const double _headlineTopEn = 365;
+const double _headlineTopAr = 371;
+const double _headlineSizeEn = 77;
+const double _headlineSizeAr = 87;
+
+// The brass rule is not at one fixed y: it sits 35 px above the card's top edge
+// in every shipped frame, and the card top moves frame to frame. Drawing it at a
+// constant y put it inside the card on the tall frames and left frame 10 without
+// one at all.
+const double _ruleAboveCard = 35;
 
 // The card, per frame and per language, measured off the shipped frames:
 // (x, width, top, bottom). The shipped set is not one card repeated: the
@@ -42,40 +59,38 @@ const double _ruleY = 603;
 // corner, converted back to the corner's true edge (-8 on the top, +9 on the
 // bottom, from measuring this drawer's own render the same way).
 const Map<String, (double, double, double, double)> _cards = {
-  'en/01.png': (216, 886, 537, 2393),
-  'en/02.png': (192, 934, 627, 2397),
-  'en/03.png': (237, 845, 627, 2394),
-  'en/04.png': (157, 1005, 627, 2400),
-  'en/05.png': (216, 886, 537, 2393),
-  'en/06.png': (237, 845, 627, 2394),
-  'en/07.png': (237, 845, 627, 2394),
-  'en/08.png': (237, 845, 627, 2394),
-  'en/09.png': (174, 970, 627, 2399),
-  'en/10.png': (219, 881, 549, 2394),
-  'ar/01.png': (222, 874, 563, 2393),
-  'ar/02.png': (180, 959, 579, 2398),
-  'ar/03.png': (222, 874, 563, 2393),
-  'ar/04.png': (163, 992, 652, 2401),
-  'ar/05.png': (229, 860, 594, 2393),
-  'ar/06.png': (219, 881, 549, 2394),
-  'ar/07.png': (219, 881, 549, 2394),
-  'ar/08.png': (222, 874, 563, 2393),
-  'ar/09.png': (157, 1004, 563, 2400),
-  'ar/10.png': (226, 867, 579, 2394),
+  'en/01.png': (216, 886, 537, 2416),
+  'en/02.png': (192, 934, 627, 2420),
+  'en/03.png': (237, 845, 627, 2417),
+  'en/04.png': (157, 1005, 627, 2423),
+  'en/05.png': (216, 886, 537, 2416),
+  'en/06.png': (237, 845, 627, 2417),
+  'en/07.png': (237, 845, 627, 2417),
+  'en/08.png': (237, 845, 627, 2417),
+  'en/09.png': (174, 970, 627, 2422),
+  'en/10.png': (219, 881, 549, 2417),
+  'ar/01.png': (222, 874, 563, 2416),
+  'ar/02.png': (180, 959, 579, 2421),
+  'ar/03.png': (222, 874, 563, 2416),
+  'ar/04.png': (163, 992, 652, 2424),
+  'ar/05.png': (229, 860, 594, 2416),
+  'ar/06.png': (219, 881, 549, 2417),
+  'ar/07.png': (219, 881, 549, 2417),
+  'ar/08.png': (222, 874, 563, 2416),
+  'ar/09.png': (157, 1004, 563, 2423),
+  'ar/10.png': (226, 867, 579, 2417),
 };
 
 class FrameSpec {
-  const FrameSpec(this.i, this.capture, this.lines,
-      {this.wide = false, this.rule = true});
+  const FrameSpec(this.i, this.capture, this.lines, {this.wide = false});
   final String i;
   final String capture;
   final List<String> lines;
   final bool wide;
-  final bool rule;
 }
 
 const en = <FrameSpec>[
-  FrameSpec('01', 'home', ['Who paid this month?'], wide: true, rule: false),
+  FrameSpec('01', 'home', ['Who paid this month?'], wide: true),
   FrameSpec('02', 'year', ['What the year looks like']),
   FrameSpec('03', 'units', ['Every unit, and who is in it']),
   FrameSpec('04', 'unit', ['One unit, the whole story']),
@@ -88,15 +103,15 @@ const en = <FrameSpec>[
 ];
 
 const ar = <FrameSpec>[
-  FrameSpec('01', 'home', ['من دفع هذا الشهر؟'], wide: true, rule: false),
-  FrameSpec('02', 'year', ['كيف تبدو السنة']),
-  FrameSpec('03', 'units', ['كل وحدة، ومن فيها']),
-  FrameSpec('04', 'unit', ['وحدة واحدة، الحكاية كلها']),
-  FrameSpec('05', 'money', ['إلى أين ذهب المال']),
+  FrameSpec('01', 'home', ['مَن دفع هذا الشهر؟'], wide: true),
+  FrameSpec('02', 'year', ['سنتك كلها بلمحة']),
+  FrameSpec('03', 'units', ['كل وحدة ومَن يسكنها']),
+  FrameSpec('04', 'unit', ['وحدة واحدة، القصة كاملة']),
+  FrameSpec('05', 'money', ['أين ذهب المال']),
   FrameSpec('06', 'record_payment', ['سجّل دفعة بثلاث لمسات']),
-  FrameSpec('07', 'add_unit', ['أضف وحدة بدون نموذج']),
-  FrameSpec('08', 'behind', ['من تأخر هذا الشهر؟']),
-  FrameSpec('09', 'statement', ['كل دفعة، في كشف واحد']),
+  FrameSpec('07', 'add_unit', ['أضف وحدة بلا استمارة']),
+  FrameSpec('08', 'behind', ['مَن تأخر هذا الشهر؟']),
+  FrameSpec('09', 'statement', ['كل دفعة في كشف حساب']),
   FrameSpec('10', 'start', ['ابدأ بوحدة واحدة']),
 ];
 
@@ -176,7 +191,7 @@ Widget _frame(FrameSpec f, ui.Image shot, String lang, List<String> lines) {
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: const Color(0xFFFBF7EE),
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(44),
             boxShadow: const [
               BoxShadow(color: Color(0x57000000), blurRadius: 60, offset: Offset(0, 26)),
             ],
@@ -185,7 +200,7 @@ Widget _frame(FrameSpec f, ui.Image shot, String lang, List<String> lines) {
           // a Stack positions it at the top and the ClipRRect cuts it, where an
           // OverflowBox would hand the child invalid constraints.
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(44),
             child: Stack(children: [
               Positioned(
                 top: 0,
@@ -217,7 +232,9 @@ Widget _frame(FrameSpec f, ui.Image shot, String lang, List<String> lines) {
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               const Icon(Icons.apartment, size: 34, color: Color(0xFFC5A880)),
               const SizedBox(width: 14),
-              Text('Rent Ledger · Landlord Records',
+              Text(lang == 'ar'
+                      ? 'دفتر الإيجار: سجلات المالك'
+                      : 'Rent Ledger: Landlord Records',
                   style: const TextStyle(
                       fontFamily: 'Almarai',
                       fontSize: 34,
@@ -229,16 +246,16 @@ Widget _frame(FrameSpec f, ui.Image shot, String lang, List<String> lines) {
       ),
       // the headline
       Positioned(
-        top: _headlineTop,
+        top: rtl ? _headlineTopAr : _headlineTopEn,
         left: 90,
         right: 90,
         child: Column(children: [
           Text(
             lines.join('\n'),
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Almarai',
-              fontSize: 84,
+              fontSize: rtl ? _headlineSizeAr : _headlineSizeEn,
               height: 1.16,
               fontWeight: FontWeight.w800,
               color: Colors.white,
@@ -247,9 +264,8 @@ Widget _frame(FrameSpec f, ui.Image shot, String lang, List<String> lines) {
           ),
         ]),
       ),
-      if (f.rule)
-        Positioned(
-          top: _ruleY,
+      Positioned(
+          top: cardTop - _ruleAboveCard,
           left: 0,
           right: 0,
           child: Center(

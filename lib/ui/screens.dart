@@ -8,6 +8,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../core/ads.dart';
 import '../core/app_config.dart';
+import '../core/clock.dart';
 import '../core/billing.dart';
 import '../core/models.dart';
 import '../core/store.dart';
@@ -144,7 +145,7 @@ class EntryTile extends ConsumerWidget {
     final s = ref.s;
     final state = ref.watch(appStoreProvider);
     final unit = state.units.where((u) => u.id == entry.unitId).firstOrNull;
-    final now = DateTime.now();
+    final now = appNow();
     final status = entry.isPaid
         ? (s.paid, Colors.green)
         : entry.isOverdue(now)
@@ -226,7 +227,7 @@ class EntryTile extends ConsumerWidget {
                         .upsertEntry(
                           entry.copyWith(
                             paidAmount: entry.amount,
-                            paidDate: DateTime.now(),
+                            paidDate: appNow(),
                           ),
                         ),
                     child: Text(s.markPaid),
@@ -282,7 +283,7 @@ class HomePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.s;
     final state = ref.watch(appStoreProvider);
-    final now = DateTime.now();
+    final now = appNow();
     final collected =
         LedgerMath.collectedIn(state.entries, now.year, now.month);
     final expected =
@@ -619,7 +620,7 @@ class _UnitsPageState extends ConsumerState<UnitsPage> {
   Widget build(BuildContext context) {
     final s = ref.s;
     final state = ref.watch(appStoreProvider);
-    final now = DateTime.now();
+    final now = appNow();
     final units = state.units.where((u) {
       final q = _query.toLowerCase();
       final matches = q.isEmpty ||
@@ -976,7 +977,7 @@ class _MoneyPageState extends ConsumerState<MoneyPage> {
   Widget build(BuildContext context) {
     final s = ref.s;
     final state = ref.watch(appStoreProvider);
-    final now = DateTime.now();
+    final now = appNow();
     final entries = state.entries.where((e) {
       final unit =
           state.units.where((u) => u.id == e.unitId).firstOrNull;
@@ -1061,7 +1062,7 @@ class ReportsPage extends ConsumerStatefulWidget {
 }
 
 class _ReportsPageState extends ConsumerState<ReportsPage> {
-  int _year = DateTime.now().year;
+  int _year = appNow().year;
 
   @override
   Widget build(BuildContext context) {

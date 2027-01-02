@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../core/app_config.dart';
+import '../core/clock.dart';
 import '../core/models.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
@@ -120,7 +121,7 @@ Future<void> maybeAskRating(int paymentsSaved) async {
     final count = prefs.getInt('rating_count') ?? 0;
     if (count >= 3) return;
     final last = prefs.getInt('rating_last_ms') ?? 0;
-    final now = DateTime.now().millisecondsSinceEpoch;
+    final now = appNow().millisecondsSinceEpoch;
     if (now - last < const Duration(days: 90).inMilliseconds) return;
     final review = InAppReview.instance;
     if (await review.isAvailable().timeout(const Duration(seconds: 3))) {

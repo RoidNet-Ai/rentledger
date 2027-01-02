@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 
 import 'core/ads.dart';
 import 'core/app_config.dart';
+import 'core/clock.dart';
 import 'core/store.dart';
 import 'ui/artwork.dart';
 import 'ui/helpers.dart';
@@ -294,7 +295,7 @@ class _RootShellState extends ConsumerState<RootShell> {
           setState(() => _index = 0);
           return;
         }
-        final now = DateTime.now();
+        final now = appNow();
         if (_lastBack != null &&
             now.difference(_lastBack!) < const Duration(seconds: 2)) {
           SystemNavigator.pop();

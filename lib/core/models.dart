@@ -172,7 +172,7 @@ class MoneyEntry {
           orElse: () => EntryKind.rent,
         ),
         amount: (j['amount'] as num?)?.toDouble() ?? 0,
-        dueDate: DateTime.tryParse('${j['dueDate'] ?? ''}') ?? DateTime.now(),
+        dueDate: DateTime.tryParse('${j['dueDate'] ?? ''}') ?? appNow(),
         paidAmount: (j['paidAmount'] as num?)?.toDouble() ?? 0,
         paidDate: DateTime.tryParse('${j['paidDate'] ?? ''}'),
         method: '${j['method'] ?? 'cash'}',

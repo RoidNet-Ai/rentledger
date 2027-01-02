@@ -3,6 +3,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/ads.dart';
+import '../core/clock.dart';
 import '../core/models.dart';
 import '../core/store.dart';
 import 'artwork.dart';
@@ -203,7 +204,7 @@ class _UnitWizardState extends ConsumerState<UnitWizard> {
       monthlyRent: parseAmount(_rent.text),
       dueDay: _dueDay,
       deposit: parseAmount(_deposit.text),
-      leaseStart: existing?.leaseStart ?? DateTime.now(),
+      leaseStart: existing?.leaseStart ?? appNow(),
       leaseEnd: _leaseEnd,
       colorSeed: existing?.colorSeed ??
           ref.read(appStoreProvider).units.length,
@@ -295,7 +296,7 @@ class _UnitWizardState extends ConsumerState<UnitWizard> {
                 final picked = await showDatePicker(
                   context: context,
                   initialDate:
-                      _leaseEnd ?? DateTime.now().add(const Duration(days: 365)),
+                      _leaseEnd ?? appNow().add(const Duration(days: 365)),
                   firstDate: DateTime(2020),
                   lastDate: DateTime(2040),
                 );
@@ -390,7 +391,7 @@ class _EntryWizardState extends ConsumerState<EntryWizard> {
         : widget.existing!.paidAmount.toStringAsFixed(0),
   );
   late final _note = TextEditingController(text: widget.existing?.note ?? '');
-  late DateTime _due = widget.existing?.dueDate ?? DateTime.now();
+  late DateTime _due = widget.existing?.dueDate ?? appNow();
   late String _method = widget.existing?.method ?? 'cash';
   late String _category = widget.existing?.category ?? 'repairs';
   late String _receipt = widget.existing?.receiptPath ?? '';
@@ -415,7 +416,7 @@ class _EntryWizardState extends ConsumerState<EntryWizard> {
       amount: amount,
       dueDate: _due,
       paidAmount: paid,
-      paidDate: paid > 0 ? DateTime.now() : null,
+      paidDate: paid > 0 ? appNow() : null,
       method: _method,
       category: _category,
       note: _note.text.trim(),
