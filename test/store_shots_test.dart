@@ -99,7 +99,7 @@ final DateTime _shotDay = DateTime(2026, 12, 15);
 /// three of them part paid, and the twelve months behind them are paid in full.
 /// That is the shipped frame's own book - 145,000 due, 113,000 collected, 32,000
 /// overdue - and the year screen's twelve bars with the running month short.
-String _seed({required bool empty, bool onboarded = true}) {
+String _seed({required bool empty, bool onboarded = true, String lang = 'en'}) {
   final now = _shotDay;
   final y = now.year;
   final m = now.month;
@@ -109,14 +109,19 @@ String _seed({required bool empty, bool onboarded = true}) {
     return DateTime(t.year, t.month, d);
   }
 
+  // The unit names are the landlord's own words, so the Arabic frames carry
+  // Arabic names: the shipped set reads "شقة 2أ" where the seed wrote "Flat 2A",
+  // and a frame whose app name is Arabic but whose units are Latin reads as two
+  // languages on one picture.
+  final ar = lang == 'ar';
   // id, name, tenant, rent, due day, deposit, colour
-  const book = <List<Object>>[
-    ['u1', 'Flat 2A', 'Hana Saleh', 28000.0, 1, 2800.0, 0],
-    ['u2', 'Flat 2B', 'Omar Nassar', 25000.0, 1, 2500.0, 1],
-    ['u3', 'Studio 3', 'Elif Yildiz', 18000.0, 1, 1800.0, 2],
-    ['u4', 'Flat 4A', 'Samer Khalil', 22000.0, 1, 2200.0, 3],
-    ['u5', 'Flat 4B', 'Nour Aldin', 20000.0, 1, 2000.0, 4],
-    ['u6', 'Shop 5', 'Deniz Acar', 32000.0, 1, 3200.0, 5],
+  final book = <List<Object>>[
+    ['u1', ar ? 'شقة 2أ' : 'Flat 2A', ar ? 'هنا صالح' : 'Hana Saleh', 28000.0, 1, 2800.0, 0],
+    ['u2', ar ? 'شقة 2ب' : 'Flat 2B', ar ? 'عمر نصار' : 'Omar Nassar', 25000.0, 1, 2500.0, 1],
+    ['u3', ar ? 'استوديو 3' : 'Studio 3', ar ? 'إليف يلدز' : 'Elif Yildiz', 18000.0, 1, 1800.0, 2],
+    ['u4', ar ? 'شقة 4أ' : 'Flat 4A', ar ? 'سامر خليل' : 'Samer Khalil', 22000.0, 1, 2200.0, 3],
+    ['u5', ar ? 'شقة 4ب' : 'Flat 4B', ar ? 'نور الدين' : 'Nour Aldin', 20000.0, 1, 2000.0, 4],
+    ['u6', ar ? 'محل 5' : 'Shop 5', ar ? 'دنيز أجار' : 'Deniz Acar', 32000.0, 1, 3200.0, 5],
   ];
 
   // The three tenants who paid part of the month: the overdue figure is their
@@ -217,7 +222,7 @@ String _seed({required bool empty, bool onboarded = true}) {
 Future<ProviderContainer> _boot(String lang,
     {bool empty = false, bool onboarded = true}) async {
   SharedPreferences.setMockInitialValues({
-    'rentledger_state_v2': _seed(empty: empty, onboarded: onboarded),
+    'rentledger_state_v2': _seed(empty: empty, onboarded: onboarded, lang: lang),
     // load() reads Pro from this key, not from the state JSON: without it the
     // free-tier card comes back even though the seed says isPro.
     'pro_entitlement': true,
