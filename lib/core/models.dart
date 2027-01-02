@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'clock.dart';
+
 /// One rented place: a flat, a shop, a room.
 class RentUnit {
   const RentUnit({
